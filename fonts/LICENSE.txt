@@ -1,0 +1,7 @@
+display.woff2 is a reduced copy of Science Gothic.
+Copyright 2025 The Science Gothic Project Authors (https://github.com/googlefonts/science-gothic)
+
+text.woff2 is a reduced copy of a typeface by The Mona Sans Project Authors, renamed as its licence asks.
+Copyright 2021 The Mona Sans Project Authors (https://github.com/github/mona-sans)
+
+Both are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org

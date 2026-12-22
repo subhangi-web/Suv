@@ -2,196 +2,403 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Subhangi Das — Civil Engineer Portfolio</title>
-<meta name="claude:search" content="Portfolio website of Subhangi Das, a civil engineer in Kathmandu: about, experience, education, skills, training, site photos and contact, plus a showcase of projects, automation and drafting, design code notes, services with a price calculator and a searchable STAAD.Pro shortcut sheet. Soft green page with serif headings and dark green accents. Also known as a personal website or online CV.">
+<meta name="claude:search" content="Portfolio website of Subhangi Das, a civil engineer in Kathmandu. Each menu item opens its own full-screen page: about, experience, services with a price calculator, projects, design codes, STAAD.Pro shortcuts and contact. One moving line drawing rebuilds itself on every page, from a building frame to a portrait, on deep green, lime and pale green. Also known as a personal website or online CV.">
 <meta name="description" content="Portfolio of an Assistant Civil Engineer specializing in hydropower infrastructure.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap">
+<meta name="theme-color" content="#07331f">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
 <style>
-:root{color-scheme:light;--bg:#f7f9f1;--hero:#dcebc6;--alt:#e8f0db;--ink:#15291c;--soft:#46594a;--green:#2c7539;--green-d:#1d5a2c;--pale:#cfe4b4;--line:#c5d4b3;--deep:#12301f;--lime:#b9e284}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-section,nav,footer{padding:clamp(48px,7vw,96px) max(20px,calc(50vw - 550px))}.alt{background:var(--alt)}
-h1,h2,.logo,.big{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(52px,8vw,76px)}h2{font-size:clamp(32px,4.5vw,42px);margin-bottom:32px}h3{font-size:18px;line-height:1.35;margin:0 0 4px}
-p{margin:0 0 14px;max-width:66ch}.tag{color:var(--green-d);font-weight:500;margin:0 0 6px}.soft{color:var(--soft)}
-a{color:inherit}img{display:block;width:100%;height:auto}:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-ul{margin:0;padding-left:18px}li{margin:4px 0}
-.btn{display:inline-block;font:inherit;font-weight:500;padding:12px 24px;border:1px solid var(--ink);background:none;color:var(--ink);text-decoration:none;cursor:pointer;min-height:48px;text-align:center}
-.btn.p{background:var(--green);border-color:var(--green);color:#fff}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px;align-items:center}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px;display:flex;gap:20px;align-items:center}
-.logo{font-size:21px;text-decoration:none;margin-right:auto;flex:none}.logo i{color:var(--green);font-style:normal}footer .logo i{color:var(--lime)}
-.links{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none}.links a{text-decoration:none;color:var(--soft);font-size:15px;padding:10px 0;flex:none}.links a:hover{color:var(--ink)}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}.chips span{background:var(--bg);color:var(--green-d);font-size:14px;padding:4px 12px}
-.hero{background:var(--hero)}.hero .btn+.btn{margin-left:8px}.face{max-width:340px;margin:auto;box-shadow:16px 16px 0 #57a05c}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:18px;margin-top:22px}.big{font-size:26px;display:block}
-.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:8px 40px;border-top:1px solid var(--line);padding:28px 0}.job b{display:block}
-.row{border-top:1px solid var(--line);padding:16px 0}
-@media(max-width:720px){.g2,.g3,.job{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:1fr 1fr!important;gap:10px!important}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body id="top">
+@font-face{font-family:"SD Display";src:url(fonts/display.woff2) format("woff2");font-weight:200 500;font-stretch:75% 200%;font-display:swap}
+@font-face{font-family:"SD Text";src:url(fonts/text.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* THE THREE GREENS: change a colour here and it changes everywhere */
+[data-t=pine]{--bg:#07331f;--fg:#e4f3d3;--soft:#abd0a3;--rule:#2f6848;--on:#07331f}
+[data-t=lime]{--bg:#b9e284;--fg:#0a3a22;--soft:#1c4f30;--rule:#7bab53;--on:#e9f7d8}
+[data-t=mist]{--bg:#e6f2d6;--fg:#0a3a22;--soft:#3b6248;--rule:#aecb95;--on:#e9f7d8}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;-webkit-text-size-adjust:100%;background:#07331f}
+body{--pad:40px;margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "SD Text",system-ui,sans-serif;min-height:100svh;overflow-x:clip;font-variant-ligatures:no-common-ligatures}
+h1,h2,.logo,.giant,summary,.big,.links a{font-family:"SD Display","SD Text",system-ui,sans-serif}
+h1{font-weight:300;font-stretch:150%;line-height:1;margin:0;outline:0;white-space:nowrap}
+h2{font:400 16px/1.3 "SD Text",system-ui,sans-serif;color:var(--soft);margin:44px 0 10px}h2:first-child{margin-top:0}
+p{margin:0 0 14px;max-width:62ch}a{color:inherit;text-underline-offset:4px}img{display:block;width:100%;height:auto}
+ul{margin:0;padding-left:18px}li{margin:5px 0}small{font-size:15px}.soft{color:var(--soft)}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}h1:focus-visible{outline:0}
+.btn{display:inline-block;font:inherit;font-weight:500;line-height:1.3;padding:14px 24px;border:0;background:var(--fg);color:var(--on);text-decoration:none;cursor:pointer;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
+.btn:focus-visible{outline-color:var(--on);outline-offset:-6px}
+/* layers: colour, big name, drawing, words */
+#fill{position:fixed;inset:0;height:100lvh;z-index:0;transform:translateY(101%)}
+#draw{position:fixed;inset:0;width:100%;height:100svh;z-index:1;touch-action:pan-y;cursor:grab}#draw:active{cursor:grabbing}
+.page{position:relative;color:var(--fg);pointer-events:none}.page>*{position:relative;z-index:2}.page :is(a,button,input,label,summary,li,p,h1,h2,figure,.side){pointer-events:auto}
+.js .page:not(.on,.out){display:none}.page.out{position:absolute;inset:0 0 auto;width:100%}
+/* menu */
+#bar{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);pointer-events:none}#bar>*{pointer-events:auto}#bar.solid{background:var(--bg)}
+.logo{font-size:21px;font-weight:400;font-stretch:140%;text-decoration:none}
+#nav{display:flex;align-items:center;gap:26px}#nav a{text-decoration:none}#nav a:not(.btn){padding:10px 0;border-bottom:1px solid transparent}#nav a:not(.btn):hover,#nav [aria-current]:not(.btn){border-color:currentColor}#nav .home,#menu{display:none}#nav .btn{padding:12px 20px}
+/* covers: Home, About and Contact are one screen each */
+.cover{display:grid;height:100svh;min-height:520px;padding:104px var(--pad) 26px;overflow:clip}
+.word{align-self:end;font-size:calc((100vw - 2*var(--pad))/9.86);margin-left:-.03em}
+.lead{font-size:20px;line-height:1.45;max-width:370px;margin:0 0 24px}
+#home,#contact{grid-template-rows:auto auto 1fr}#home .btn{justify-self:start}
+.hint{position:absolute!important;right:var(--pad);top:104px;margin:0;color:var(--soft)}
+#about{grid-template-columns:1fr 1fr;align-items:end;justify-content:space-between}
+.giant{position:absolute!important;z-index:0!important;left:var(--pad);top:88px;font-size:calc((100vw - 2*var(--pad))/7.1);font-weight:300;font-stretch:165%;line-height:1;margin-left:-.03em;color:#f4ffe6}
+#about h1{font-size:30px;font-weight:340;font-stretch:112%;line-height:1.2;white-space:normal;text-wrap:balance;max-width:min(400px,30vw)}
+#about .note{justify-self:end;max-width:290px}#about .note p{margin-bottom:20px}
+.links{display:grid;justify-items:start;gap:6px;align-content:start}.links a{font-size:clamp(19px,1.9vw,27px);font-weight:340;font-stretch:112%;line-height:1.3;text-decoration:none;padding:7px 0;border-bottom:1px solid var(--rule)}.links a:hover{border-color:currentColor}.links p{margin:12px 0 0}
+/* working pages: title and drawing on the left, a short list on the right */
+.work{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:0 56px;padding:0 var(--pad)}
+.head{position:sticky!important;top:0;height:100svh;display:flex;align-items:flex-end;padding-bottom:30px}.head h1{font-size:calc((54vw - 70px)/8);margin-left:-.03em}
+.side{padding:118px 0 40px}
+details{border-top:1px solid var(--rule)}details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{display:grid;grid-template-columns:minmax(0,1fr) auto 15px;gap:4px 18px;align-items:center;padding:17px 0;cursor:pointer;list-style:none;font-size:20px;font-weight:340;font-stretch:112%;line-height:1.25}summary::-webkit-details-marker{display:none}
+summary small{font-family:"SD Text",system-ui,sans-serif;color:var(--soft);text-align:right}
+summary::after{content:"";grid-column:3;width:15px;height:15px;background:linear-gradient(currentColor 0 0) center/100% 1.5px no-repeat,linear-gradient(currentColor 0 0) center/1.5px 100% no-repeat;transition:background-size .25s}details[open]>summary::after{background-size:100% 1.5px,1.5px 0}
+details>div{padding:0 32px 22px 0}details>div>:last-child{margin-bottom:0}details b{font-weight:600}
+.next{display:block;margin-top:56px;text-decoration:none}.next span{display:block;font:300 34px/1.15 "SD Display",system-ui,sans-serif;font-stretch:140%}.next:hover span{text-decoration:underline;text-decoration-thickness:1px}
+/* services */
+.pick{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 14px;align-items:center;border-top:1px solid var(--rule);padding:16px 0;cursor:pointer}.pick:last-child{border-bottom:1px solid var(--rule)}
+.pick b{font:340 20px/1.25 "SD Display",system-ui,sans-serif;font-stretch:112%}.pick small{grid-column:2/-1;color:var(--soft)}
+.pick input{appearance:none;color:inherit;width:20px;height:20px;margin:0;border:1.5px solid currentColor;background:content-box currentColor;background-clip:content-box;padding:10px;transition:padding .2s;cursor:pointer}.pick input:checked{padding:4px}
+.num{display:flex;flex-wrap:wrap;gap:20px 44px;margin:30px 0}.num label{display:block;color:var(--soft)}.num input[type=number]{appearance:textfield;-moz-appearance:textfield;display:block;font:300 34px/1.2 "SD Display",system-ui,sans-serif;font-stretch:125%;width:150px;min-height:54px;padding:4px 0;border:0;border-bottom:1.5px solid var(--fg);border-radius:0;background:none;color:var(--fg)}.num input::-webkit-inner-spin-button{appearance:none;margin:0}
+.step{display:flex;gap:10px;align-items:end}.num .step input[type=number]{width:56px;text-align:center}.step button{font:300 28px/1 "SD Display",sans-serif;width:48px;height:54px;border:0;background:none;color:inherit;cursor:pointer}
+.big{font-size:clamp(46px,4.5vw,72px);font-weight:300;font-stretch:140%;line-height:1.05;margin:0 0 12px;white-space:nowrap}.acts{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin:22px 0 18px}
+/* projects, codes, resources */
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:0}
+@media(hover:hover){#projects .shots img{filter:grayscale(1) contrast(1.08);mix-blend-mode:multiply;transition:filter .4s}#projects .shots img:hover{filter:none;mix-blend-mode:normal}}
+pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+#find{width:100%;font:300 28px/1.2 "SD Display",system-ui,sans-serif;font-stretch:112%;padding:8px 0 12px;border:0;border-bottom:1.5px solid var(--fg);border-radius:0;background:none;color:var(--fg)}#find::placeholder{color:var(--soft);opacity:1}
+#cats{display:flex;flex-wrap:wrap;gap:4px 24px;margin:12px 0 18px}#cats button{font:inherit;padding:10px 0;border:0;border-bottom:1.5px solid transparent;background:none;color:var(--soft);cursor:pointer}#cats [aria-pressed=true]{color:var(--fg);border-color:currentColor}
+#keys{list-style:none;padding:0;margin-bottom:22px}#keys li{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0;padding:11px 0;border-top:1px solid var(--rule)}#keys li:last-child{border-bottom:1px solid var(--rule)}kbd{font:500 15px "SD Text",system-ui,sans-serif;white-space:nowrap}
+.guides{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}.guides span{display:block;color:var(--soft)}[hidden]{display:none!important}
+@media(max-width:1099px){#nav{gap:18px}#about{grid-template-columns:36% 1fr;grid-template-rows:1fr auto}#about h1{align-self:end}#about .note{grid-row:2;justify-self:start;margin-top:18px}.work{gap:0 36px}}
+@media(max-width:919px){#menu{display:block;font:inherit;font-weight:500;padding:11px 0;border:0;background:none;color:inherit;cursor:pointer}
+#nav{display:none;position:fixed;inset:0;z-index:-1;background:var(--bg);flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:0;padding:84px var(--pad) 28px;overflow:auto}.open #nav{display:flex}
+#nav a,#nav .home,#nav .btn{display:block;width:100%;font:300 clamp(28px,5.4svh,40px)/1.15 "SD Display",system-ui,sans-serif;font-stretch:125%;padding:9px 0!important;background:none;color:inherit;clip-path:none}#nav a:not(.btn){border:0}#nav [aria-current]{text-decoration:underline;text-decoration-thickness:1.5px}}
+@media(max-width:759px){body{--pad:20px}#bar{padding-block:12px}#draw{position:absolute}
+.cover{padding:76px var(--pad) 22px}.lead{font-size:18px;max-width:320px;margin-bottom:0}#contact .lead{margin-bottom:18px}
+.word{font-size:calc((100vw - 2*var(--pad))/5.3);font-stretch:100%;line-height:.98;white-space:normal}.word span{display:block}
+#home{grid-template-rows:auto 1fr auto}#home .btn{order:3;margin-top:18px}#home .word{order:2}.hint{top:auto;bottom:34px}
+#about.on,#about.out{display:block}.giant{position:relative!important;left:auto;top:auto;font-size:calc((100vw - 2*var(--pad))/5.98);font-stretch:125%;margin-top:14px}#about h1{font-size:24px;max-width:none}#about .note{margin:10px 0 0;max-width:none}#about .note p{margin-bottom:14px}#about .giant{order:9}
+#contact{grid-template-rows:auto 1fr auto}#contact .word{font-size:calc((100vw - 2*var(--pad))/7.65)}
+.work{display:block}.head{position:relative!important;height:max(330px,48svh);padding-bottom:18px}.head h1{font-size:calc((100vw - 2*var(--pad))/7.2);font-stretch:125%}.side{padding:0 0 48px}
+summary{grid-template-columns:minmax(0,1fr) 15px;font-size:19px}summary small{grid-column:1;grid-row:2;text-align:left}summary::after{grid-column:2;grid-row:1}details>div{padding-right:0}.pick span{grid-column:2/-1}.pick input{align-self:start;margin-top:3px}.num{gap:22px 30px}#find{font-size:21px}}
+@media(prefers-reduced-motion:no-preference){.word,.head h1,.giant{animation:pull .95s cubic-bezier(.2,.8,.2,1) .1s backwards}@keyframes pull{from{font-stretch:75%}}}
+</style></head><body data-t="pine">
+<div id="fill"></div><canvas id="draw" aria-hidden="true"></canvas>
+<header id="bar"><a class="logo" href="#home" aria-label="Subhangi Das, home page">S.Das</a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Pages"><a class="home" href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#codes">Codes</a><a href="#resources">Resources</a><a class="btn" href="#contact">Contact</a></nav></header>
+<main>
 
-<nav><a class="logo" href="#top">S<i>.</i>Das</a><div class="links"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#codes">Codes</a><a href="#resources">Resources</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#training">Training</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div></nav>
+<!-- HOME: one screen -->
+<section class="page cover" id="home" data-t="pine" data-draw="frame">
+<p class="lead">Civil engineer in Kathmandu. I design concrete and steel structures, from family homes to hydropower.</p>
+<a class="btn" href="#services">Work with me</a>
+<h1 class="word" tabindex="-1">Subhangi <span>Das</span></h1>
+<p class="hint">Push the building.</p></section>
 
-<!-- INTRO -->
-<section class="g2 hero"><div>
-<p class="tag">Assistant Civil Engineer</p><h1>Subhangi Das</h1>
-<p class="soft" style="margin-top:22px;font-size:17px">Aspiring structural design specialist delivering resilient hydropower infrastructure — from RCC detailing and stability analysis to constructible powerhouse designs on the Super Trishuli Hydropower Project.</p>
-<p class="soft">Aspiring structural engineer with an analytical, forward-looking mindset — focused on contributing to complex infrastructure in both local and international contexts with efficient, environmentally responsible solutions.</p>
-<div class="chips"><span>AutoCAD Civil 3D</span><span>STAAD.Pro</span><span>Revit</span><span>Hydropower</span></div>
-<a class="btn p" href="#contact">Get in Touch</a> <a class="btn" href="#experience">View Work</a></div>
-<img class="face" src="photos/portrait.jpg" alt="Subhangi Das"></section>
+<!-- ABOUT: one screen, only a cover -->
+<section class="page cover" id="about" data-t="lime" data-draw="face">
+<h1 tabindex="-1">Building the future, one structure at a time</h1>
+<div class="note"><p>Civil engineer from Khwopa Engineering College, with <span id="yrs">nearly 2</span> years’ experience in hydropower structures.</p><a class="btn" href="#experience">See my experience</a></div>
+<div class="giant" aria-hidden="true">Subhangi</div></section>
 
-<!-- ABOUT -->
-<section class="g2" id="about"><img src="photos/about.jpg" alt="On site at Super Trishuli Hydropower Project"><div>
-<p class="tag">About</p><h2 style="margin-bottom:20px">Building the Future,<br>One Structure at a Time</h2>
-<p class="soft">A civil engineering graduate from Khwopa Engineering College (Purbanchal University), currently working as Assistant Civil Engineer on the Super Trishuli Hydropower Project — a run-of-river scheme with a 182.6m barrage and toe powerhouse arrangement.</p>
-<p class="soft">With hands-on experience across multiple concurrent projects, I've developed strong capabilities in structural design, RCC detailing, stability analysis, and interdisciplinary coordination within an international consultancy environment.</p>
-<p class="soft">Proficient in AutoCAD Civil 3D, Revit, Navisworks, STAAD.Pro, SAP 2000, PLAXIS 3D, and HEC-RAS — guided by IS, IRC, NBC, and SP standards for design-based problem solving.</p>
-<div class="facts"><span><b class="big" id="yrs">Nearly 2</b>Years Experience</span><span><b class="big">Hydro</b>Power Projects</span><span><b class="big">BE</b>Civil Engineering</span></div></div></section>
+<!-- EXPERIENCE: work, education, skills, training, languages. data-draw picks the drawing that appears when a row opens -->
+<section class="page work" id="experience" data-t="mist" data-draw="dam"><div class="head"><h1 tabindex="-1">Experience</h1></div><div class="side">
+<h2>Work</h2>
+<details name="exp" data-draw="dam"><summary>Assistant Civil Engineer<small>Jan 2026 to now</small></summary><div><p class="soft">International engineering consultancy, New Baneswor, Kathmandu</p>
+<p>Super Trishuli Hydropower Project — RoR type, Dam Toe Powerhouse, 182.6m barrage, 21m gross head, 725 cumecs design discharge, 3 bulb turbines.</p><ul>
+<li>Structural &amp; RCC reinforcement drawings for powerhouse — fish ladder, inlet gates, sluice gates</li><li>Stability analysis of gravity walls &amp; fish ladder (overturning, sliding, bearing, flow-induced forces)</li><li>Applied hydrostatic, uplift, seismic loads per IS 456, IS 875, IS 1893</li><li>Load assessment (dead, hydrostatic, uplift, seismic) for structural behavior &amp; load transfer</li><li>Optimized structural elements for safe, economical design with code-compliant safety factors</li><li>Produced drawings &amp; models using AutoCAD, Civil 3D, STAAD.Pro, Revit, PLAXIS 3D, HEC-RAS</li><li>Site inspections — reinforcement detailing, dimensions, and compliance verification</li></ul></div></details>
+<details name="exp" data-draw="truss"><summary>Junior Civil Engineer<small>Mar to Dec 2025</small></summary><div><p class="soft">International engineering consultancy, Kamalpokhari, Kathmandu</p><ul>
+<li>Independently prepared civil &amp; RCC reinforcement drawings for powerhouse structures</li><li>Initial layouts, excavation profiles, truss detailing, and reinforcement detailing</li><li>Constructible designs using AutoCAD, Civil 3D, Revit, Excel with rockline &amp; slope analysis</li><li>Civil 3D contouring, alignment generation, cross-sections, and slope analysis</li><li>Design coordination &amp; site verification ensuring compliance with drawings</li></ul></div></details>
+<details name="exp" data-draw="cage"><summary>Civil Engineering Intern<small>Jan to Mar 2025</small></summary><div><p class="soft">International engineering consultancy, Kamalpokhari, Kathmandu</p><ul>
+<li>Prepared &amp; revised engineering drawings based on site requirements</li><li>Basic load calculations &amp; preliminary design checks under supervision</li><li>Reinforcement details &amp; concrete specifications verification per design standards</li><li>Utilized AutoCAD and Civil 3D for accurate design drawings</li></ul></div></details>
+<details name="exp" data-draw="bridge"><summary><span>Final Year Project — RCC <span style="white-space:nowrap">T-Girder</span> Bridge Design</span><small>May 2023 to Jun 2024</small></summary><div><p class="soft">Motorable Local Roads Bridge Programme (MLRBP), Swiss Agency under GoN, Jawalakhel, Kathmandu</p>
+<p>30m span single-lane RCC T-girder bridge over Dhokaphedi Khola.</p><ul>
+<li>Complete structural design — deck slab, longitudinal &amp; cross girders, abutments, foundation</li><li>Load analysis: dead load, IRC Class A &amp; 70R (with impact), seismic, braking forces</li><li>Design per IRC 112-2011, IRC 6-2017, IRC 78-2014, IRC SP-69, SP-13, IRC 83, NBS 2067</li><li>Manual bending, shear &amp; load distribution calculations — deep structural behavior understanding</li><li>Limit state design ensuring 50-year design life (strength, serviceability, durability)</li><li>Detailed reinforcement drawings for girders, deck slab, abutments</li><li>Considered 100-year return period discharge &amp; seismic effects</li></ul></div></details>
+<h2>Background</h2>
+<details name="exp"><summary>Profile</summary><div>
+<p>Aspiring structural design specialist delivering resilient hydropower infrastructure — from RCC detailing and stability analysis to constructible powerhouse designs on the Super Trishuli Hydropower Project.</p>
+<p>Aspiring structural engineer with an analytical, forward-looking mindset — focused on contributing to complex infrastructure in both local and international contexts with efficient, environmentally responsible solutions.</p>
+<p>A civil engineering graduate from Khwopa Engineering College (Purbanchal University), currently working as Assistant Civil Engineer on the Super Trishuli Hydropower Project — a run-of-river scheme with a 182.6m barrage and toe powerhouse arrangement.</p>
+<p>With hands-on experience across multiple concurrent projects, I've developed strong capabilities in structural design, RCC detailing, stability analysis, and interdisciplinary coordination within an international consultancy environment.</p>
+<p>Proficient in AutoCAD Civil 3D, Revit, Navisworks, STAAD.Pro, SAP 2000, PLAXIS 3D, and HEC-RAS — guided by IS, IRC, NBC, and SP standards for design-based problem solving.</p></div></details>
+<details name="exp"><summary>Education</summary><div>
+<p><b>Bachelor of Civil Engineering (BE Civil)</b><br>Khwopa Engineering College, Purbanchal University<br><span class="soft">August 2024</span></p>
+<p><b>Higher Secondary (+2)</b><br>Prasadi Academy, NEB<br><span class="soft">December 2018</span></p>
+<p><b>SEE (Secondary Education Examination)</b><br>Happyland Secondary School, NEB<br><span class="soft">June 2017</span></p></div></details>
+<details name="exp"><summary>Skills</summary><div>
+<p><b>Design &amp; Drafting</b><br>Autodesk AutoCAD, AutoCAD Civil 3D, Autodesk Revit, Autodesk Navisworks Freedom</p>
+<p><b>Structural Analysis</b><br>STAAD.Pro, SAP 2000, PLAXIS 3D, HEC-RAS</p>
+<p><b>Standards &amp; Codes</b><br>IS 456, SP 16, IS 1893, IS 875, IS 6512, IS 4547, IS 11130, NBC 205, NBC 105, NBC 110, IRC 112-2011, IRC 6-2017, IRC 78-2014</p>
+<p><b>Productivity</b><br>MS Excel, MS Word, AutoCAD Drafting, Technical Documentation</p>
+<p><b>Core Competencies</b><br>Structural Design, RCC Detailing, Stability Analysis, Load Assessment, Reinforcement Drawings</p>
+<p><b>Soft Skills</b><br>Work Under Pressure, Decision Making, Team Collaboration, Self-Improvement</p></div></details>
+<details name="exp" data-draw="land"><summary>Training</summary><div>
+<p><b>Advanced Application of PLAXIS in Tunneling &amp; Slope Stability Analysis</b><br>Nepal Geotechnical Society<br><span class="soft">December 2025, 1 day</span></p>
+<p><b>Global Navigation Satellite System (GNSS) &amp; Unmanned Aerial Vehicle (UAV) Survey</b><br>Khwopa Engineering College<br><span class="soft">August 2025, 3 days</span></p>
+<p><b>Knowledge Dissemination Seminar and Exhibition on Motorable Bridges</b><br>LRBP &amp; DOLID<br><span class="soft">June 2025, 2 days</span></p></div></details>
+<details name="exp"><summary>Languages</summary><div><p><b>English, Nepali, Hindi, Maithali</b><br><span class="soft">Excellent</span></p><p><b>Bengali</b><br><span class="soft">Basic</span></p></div></details>
+<a class="next" href="#services">Next<span>Services</span></a></div></section>
 
 <!-- SERVICES: prices are in the script at the end of this file -->
-<style>
-.shop{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 48px;align-items:start}
-.pick{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;border:1px solid var(--line);background:#fff;padding:12px 16px;margin-bottom:10px;cursor:pointer}
-.pick:has(:checked){border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}.pick input{width:20px;height:20px;accent-color:var(--green);margin:0}.pick small{grid-column:2/-1;font-size:14px;color:var(--soft)}
-.num{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end;margin-top:18px}.num label{font-weight:500}.num input{display:block;width:100%;font:inherit;min-height:46px;padding:8px 12px;margin-top:4px;border:1px solid #7f937f;background:#fff;color:var(--ink)}
-.bill{background:var(--deep);color:#fff;padding:26px;display:grid;gap:12px}.bill p{margin:0}#total{font-size:clamp(38px,5vw,48px)}.bill .btn{border-color:#fff;color:#fff}[hidden]{display:none!important}
-@media(max-width:720px){.shop{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="alt" id="services"><p class="tag">Services</p><h2>Work With Me</h2>
-<div class="shop"><form id="f"><div id="picks"></div><div class="num"><label for="qty"><span id="ql">Area of one floor (sq ft)</span><input id="qty" type="number" min="1" value="870"></label><label for="floors" id="fl">Number of floors<input id="floors" type="number" min="1" max="4" value="2"></label></div></form>
-<div class="bill"><p id="what"></p><p class="big" id="total" aria-live="polite"></p><p id="calc"></p><button class="btn p" id="copy" type="button">Copy my request</button><a class="btn" id="mail" href="mailto:imsuvh@gmail.com">Email my request</a><p>Send it to imsuvh@gmail.com or message @subhangitheengineer on TikTok.</p></div></div></section>
+<section class="page work" id="services" data-t="pine" data-draw="house"><div class="head"><h1 tabindex="-1">Services</h1></div><div class="side">
+<form id="f"><div id="picks"></div><div class="num"><label for="qty"><span id="ql">Area of one floor (sq ft)</span><input id="qty" type="number" min="1" value="870"></label>
+<div id="fl"><label for="floors">Number of floors</label><div class="step"><button type="button" data-by="-1" aria-label="One floor less">−</button><input id="floors" type="number" min="1" max="4" value="2"><button type="button" data-by="1" aria-label="One floor more">+</button></div></div></div></form>
+<p class="big" id="total" aria-live="polite"></p><p id="calc"></p>
+<div class="acts"><button class="btn" id="copy" type="button">Copy my request</button><a id="mail" href="mailto:imsuvh@gmail.com">Email my request</a></div>
+<p class="soft">Send it to imsuvh@gmail.com or message @subhangitheengineer on TikTok.</p>
+<a class="next" href="#projects">Next<span>Projects</span></a></div></section>
 
-<!-- PROJECTS, AUTOMATION, DRAFTING: items are in the WORK list in the script at the end of this file -->
-<style>
-.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 36px;align-items:start}
-.work svg{display:block;width:100%;height:auto;background:var(--pale);margin-bottom:18px}.work svg *{vector-effect:non-scaling-stroke}
-.work h3{font:400 26px/1.1 "DM Serif Display",Georgia,serif;margin-bottom:10px}.work .row b{display:block}.work .row span{display:block;color:var(--soft)}.work .row small{display:block;font-size:14px;color:var(--green-d);font-weight:500;margin-top:4px}
-.codes{border-bottom:1px solid var(--line)}.code{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1.2fr);gap:4px 28px;border-top:1px solid var(--line);padding:16px 0;align-items:baseline}
-.code b{color:var(--green-d);font-size:19px}.code details{grid-column:2/-1}.code summary{cursor:pointer;color:var(--green-d);font-weight:500;padding:8px 0}.code pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;padding:14px}
-@media(max-width:720px){.work,.code{grid-template-columns:minmax(0,1fr)}.code details{grid-column:1}}
-</style>
-<section id="projects"><p class="tag">Projects</p><h2>What I Design, Automate and Draw</h2><div class="work" id="work"></div>
-<p class="soft" style="margin:24px 0 0;font-size:14px">The sketches are illustrations, not project drawings.</p></section>
+<!-- PROJECTS: items are in the WORK list in the script at the end of this file -->
+<section class="page work" id="projects" data-t="lime" data-draw="bridge"><div class="head"><h1 tabindex="-1">Projects</h1></div><div class="side">
+<div id="work"></div><p class="soft" style="margin-top:14px">Open a project to see its drawing. The drawings are illustrations, not project drawings.</p>
+<h2>On site</h2><div class="shots"><img src="photos/about.jpg" alt="On site at Super Trishuli Hydropower Project" loading="lazy" style="grid-column:1/-1"><img src="photos/site-1.jpg" alt="On site selfie at hydropower project" loading="lazy"><img src="photos/site-2.jpg" alt="Holding drawings at construction site" loading="lazy"><img src="photos/site-3.jpg" alt="Reviewing plans at dam construction" loading="lazy"><img src="photos/site-4.jpg" alt="Team collaboration on site" loading="lazy"><img src="photos/site-5.jpg" alt="Engineering drawings with construction backdrop" loading="lazy"><img src="photos/site-6.jpg" alt="Team photo at hydropower site" loading="lazy"></div>
+<a class="next" href="#codes">Next<span>Codes</span></a></div></section>
 
 <!-- CODES: add your own notes in the CODES list in the script at the end of this file -->
-<section class="alt" id="codes"><p class="tag">Codes</p><h2 style="margin-bottom:12px">Codes I Use, in My Words</h2>
-<p class="soft" style="margin-bottom:28px">The design codes I reach for most, and what I open each one for. I'm adding my own notes to them over time.</p><div class="codes" id="codelist"></div></section>
+<section class="page work" id="codes" data-t="mist" data-draw="cage"><div class="head"><h1 tabindex="-1">Codes</h1></div><div class="side">
+<h2>The codes I reach for most, in my words</h2><div id="codelist"></div>
+<a class="next" href="#resources">Next<span>Resources</span></a></div></section>
 
 <!-- RESOURCES: shortcuts and links are lists in the script at the end of this file -->
-<style>
-.res{background:var(--deep);color:#fff}.res .tag{color:var(--lime)}.res h2{margin-bottom:12px}
-.find{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.find input{flex:1 1 260px;font:inherit;min-height:46px;padding:8px 14px;border:0;background:#fff;color:var(--ink)}
-.find button{font:inherit;min-height:46px;padding:8px 16px;border:1px solid var(--lime);background:none;color:#fff;cursor:pointer}.find button[aria-pressed=true]{background:var(--lime);color:var(--deep)}
-.res :focus-visible{outline-color:var(--lime)}
-#keys{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}#keys li{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0;padding:10px 0;border-bottom:1px solid #3d5c48}
-kbd{font:700 14px "DM Sans",system-ui,sans-serif;background:var(--hero);color:var(--deep);padding:4px 10px;border-radius:4px;white-space:nowrap}
-.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:20px 0 0}.more a{font-weight:700}.more span{display:block;color:#cfdcc9;font-size:15px}
-@media(max-width:720px){#keys{grid-template-columns:minmax(0,1fr)}.more{grid-template-columns:1fr 1fr}}
-</style>
-<section class="res" id="resources"><p class="tag">Resources</p><h2>STAAD.Pro Shortcuts</h2>
-<p>The keys I would learn first. Search by what you want to do.</p>
-<div class="find"><input id="find" type="search" placeholder="Try: node, load, rotate" aria-label="Search shortcuts"><div id="cats" class="find" style="margin:0"></div></div>
+<section class="page work" id="resources" data-t="pine" data-draw="keys"><div class="head"><h1 tabindex="-1">Resources</h1></div><div class="side">
+<h2>STAAD.Pro shortcuts I would learn first</h2>
+<input id="find" type="search" placeholder="Try: node, load, rotate" aria-label="Search shortcuts"><div id="cats"></div>
 <ul id="keys"></ul><p id="none" hidden>No shortcut found. Try another word, or check the full list below.</p>
-<p style="margin-top:20px">Selected from Bentley's STAAD.Pro Help. <a href="https://docs.bentley.com/LiveContent/web/STAAD.Pro%20Help-v21/en/GUID-8E9DAF27-0814-4E8E-94D2-F1204A222EDD.html">See the full official list</a>. Keys can differ between versions.</p>
-<h3 style="margin-top:40px">Official guides worth saving</h3><div class="more" id="more"></div></section>
+<p>Selected from Bentley's STAAD.Pro Help. <a href="https://docs.bentley.com/LiveContent/web/STAAD.Pro%20Help-v21/en/GUID-8E9DAF27-0814-4E8E-94D2-F1204A222EDD.html">See the full official list</a>. Keys can differ between versions.</p>
+<h2>Official guides worth saving</h2><div class="guides" id="more"></div>
+<a class="next" href="#contact">Next<span>Contact</span></a></div></section>
 
-<!-- EXPERIENCE -->
-<section id="experience"><p class="tag">Experience</p><h2>Professional Journey</h2>
-<div class="job"><div class="soft"><b>Jan 2026 — Present</b>International engineering consultancy<br>New Baneswor, Kathmandu</div><div><h3>Assistant Civil Engineer</h3>
-<p class="soft">Super Trishuli Hydropower Project — RoR type, Dam Toe Powerhouse, 182.6m barrage, 21m gross head, 725 cumecs design discharge, 3 bulb turbines.</p><ul>
-<li>Structural &amp; RCC reinforcement drawings for powerhouse — fish ladder, inlet gates, sluice gates</li><li>Stability analysis of gravity walls &amp; fish ladder (overturning, sliding, bearing, flow-induced forces)</li><li>Applied hydrostatic, uplift, seismic loads per IS 456, IS 875, IS 1893</li><li>Load assessment (dead, hydrostatic, uplift, seismic) for structural behavior &amp; load transfer</li><li>Optimized structural elements for safe, economical design with code-compliant safety factors</li><li>Produced drawings &amp; models using AutoCAD, Civil 3D, STAAD.Pro, Revit, PLAXIS 3D, HEC-RAS</li><li>Site inspections — reinforcement detailing, dimensions, and compliance verification</li></ul></div></div>
-<div class="job"><div class="soft"><b>Mar 2025 — Dec 2025</b>International engineering consultancy<br>Kamalpokhari, Kathmandu</div><div><h3>Junior Civil Engineer</h3><ul>
-<li>Independently prepared civil &amp; RCC reinforcement drawings for powerhouse structures</li><li>Initial layouts, excavation profiles, truss detailing, and reinforcement detailing</li><li>Constructible designs using AutoCAD, Civil 3D, Revit, Excel with rockline &amp; slope analysis</li><li>Civil 3D contouring, alignment generation, cross-sections, and slope analysis</li><li>Design coordination &amp; site verification ensuring compliance with drawings</li></ul></div></div>
-<div class="job"><div class="soft"><b>Jan 2025 — Mar 2025</b>International engineering consultancy<br>Kamalpokhari, Kathmandu</div><div><h3>Civil Engineering Intern</h3><ul>
-<li>Prepared &amp; revised engineering drawings based on site requirements</li><li>Basic load calculations &amp; preliminary design checks under supervision</li><li>Reinforcement details &amp; concrete specifications verification per design standards</li><li>Utilized AutoCAD and Civil 3D for accurate design drawings</li></ul></div></div>
-<div class="job"><div class="soft"><b>May 2023 — Jun 2024</b>Motorable Local Roads Bridge Programme (MLRBP), Swiss Agency under GoN<br>Jawalakhel, Kathmandu</div><div><h3>Final Year Project — RCC T-Girder Bridge Design</h3><p class="soft">30m span single-lane RCC T-girder bridge over Dhokaphedi Khola.</p><ul>
-<li>Complete structural design — deck slab, longitudinal &amp; cross girders, abutments, foundation</li><li>Load analysis: dead load, IRC Class A &amp; 70R (with impact), seismic, braking forces</li><li>Design per IRC 112-2011, IRC 6-2017, IRC 78-2014, IRC SP-69, SP-13, IRC 83, NBS 2067</li><li>Manual bending, shear &amp; load distribution calculations — deep structural behavior understanding</li><li>Limit state design ensuring 50-year design life (strength, serviceability, durability)</li><li>Detailed reinforcement drawings for girders, deck slab, abutments</li><li>Considered 100-year return period discharge &amp; seismic effects</li></ul></div></div></section>
-
-<!-- EDUCATION -->
-<section class="alt" id="education"><p class="tag">Education</p><h2>Academic Background</h2><div class="g3">
-<div><h3>Bachelor of Civil Engineering (BE Civil)</h3><span class="soft">Khwopa Engineering College<br>Purbanchal University<br>August 2024</span></div>
-<div><h3>Higher Secondary (+2)</h3><span class="soft">Prasadi Academy<br>NEB<br>December 2018</span></div>
-<div><h3>SEE (Secondary Education Examination)</h3><span class="soft">Happyland Secondary School<br>NEB<br>June 2017</span></div></div></section>
-
-<!-- SKILLS -->
-<section id="skills"><p class="tag">Skills</p><h2>Technical Expertise</h2><div class="g3">
-<div><h3>Design &amp; Drafting</h3><ul class="soft"><li>Autodesk AutoCAD</li><li>AutoCAD Civil 3D</li><li>Autodesk Revit</li><li>Autodesk Navisworks Freedom</li></ul></div>
-<div><h3>Structural Analysis</h3><ul class="soft"><li>STAAD.Pro</li><li>SAP 2000</li><li>PLAXIS 3D</li><li>HEC-RAS</li></ul></div>
-<div><h3>Standards &amp; Codes</h3><p class="soft">IS 456, SP 16, IS 1893, IS 875, IS 6512, IS 4547, IS 11130, NBC 205, NBC 105, NBC 110, IRC 112-2011, IRC 6-2017, IRC 78-2014</p></div>
-<div><h3>Productivity</h3><ul class="soft"><li>MS Excel</li><li>MS Word</li><li>AutoCAD Drafting</li><li>Technical Documentation</li></ul></div>
-<div><h3>Core Competencies</h3><ul class="soft"><li>Structural Design</li><li>RCC Detailing</li><li>Stability Analysis</li><li>Load Assessment</li><li>Reinforcement Drawings</li></ul></div>
-<div><h3>Soft Skills</h3><ul class="soft"><li>Work Under Pressure</li><li>Decision Making</li><li>Team Collaboration</li><li>Self-Improvement</li></ul></div></div></section>
-
-<!-- TRAINING AND LANGUAGES -->
-<section class="alt g2" id="training" style="align-items:start"><div><p class="tag">Training &amp; Certificates</p><h2>Professional Development</h2>
-<div class="row"><h3>Advanced Application of PLAXIS in Tunneling &amp; Slope Stability Analysis</h3><span class="soft">Nepal Geotechnical Society · December 2025 · 1 Day</span></div>
-<div class="row"><h3>Global Navigation Satellite System (GNSS) &amp; Unmanned Aerial Vehicle (UAV) Survey</h3><span class="soft">Khwopa Engineering College · August 2025 · 3 Days</span></div>
-<div class="row"><h3>Knowledge Dissemination Seminar and Exhibition on Motorable Bridges</h3><span class="soft">LRBP &amp; DOLID · June 2025 · 2 Days</span></div></div>
-<div><p class="tag">Languages</p><h2>Communication</h2><div class="row"><b>English, Nepali, Hindi, Maithali</b><br><span class="soft">Excellent</span></div><div class="row"><b>Bengali</b><br><span class="soft">Basic</span></div></div></section>
-
-<!-- GALLERY -->
-<section id="gallery"><p class="tag">Gallery</p><h2>On Site</h2><div class="g3 gal" style="gap:12px">
-<img src="photos/site-1.jpg" alt="On site selfie at hydropower project"><img src="photos/site-2.jpg" alt="Holding drawings at construction site"><img src="photos/site-3.jpg" alt="Reviewing plans at dam construction"><img src="photos/site-4.jpg" alt="Team collaboration on site"><img src="photos/site-5.jpg" alt="Engineering drawings with construction backdrop"><img src="photos/site-6.jpg" alt="Team photo at hydropower site"></div></section>
-
-<!-- CONTACT -->
-<section class="alt" id="contact"><p class="tag">Contact</p><h2>Let's Connect</h2><p class="soft">Open to opportunities in structural engineering, hydropower, and infrastructure projects.</p>
-<p><a href="mailto:imsuvh@gmail.com">imsuvh@gmail.com</a></p><p><a href="tel:+9779808055881">+977 9808055881</a></p><p>Basundhara, Kathmandu, Nepal</p></section>
-<footer style="background:var(--deep);color:#fff;padding-block:28px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="logo">S<i>.</i>Das</span><span>© 2026 Subhangi Das. All rights reserved.</span></footer>
+<!-- CONTACT: one screen -->
+<section class="page cover" id="contact" data-t="lime" data-draw="joint">
+<p class="lead">Open to opportunities in structural engineering, hydropower, and infrastructure projects.</p>
+<div class="links"><a href="mailto:imsuvh@gmail.com">imsuvh@gmail.com</a><a href="tel:+9779808055881">+977 9808055881</a><a href="https://www.tiktok.com/@subhangitheengineer">@subhangitheengineer</a><p>Basundhara, Kathmandu, Nepal<br><span class="soft">© 2026 Subhangi Das. All rights reserved.</span></p></div>
+<h1 class="word" tabindex="-1">Let’s connect</h1></section>
+</main>
 
 <script>{
+const $=i=>document.getElementById(i),F=n=>n.toLocaleString('en-IN'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // YEARS OF EXPERIENCE: counts itself from January 2025
-{const t=new Date(),m=(t.getFullYear()-2025)*12+t.getMonth(),y=Math.floor(m/12),x=m%12;document.getElementById('yrs').textContent=x>8?`Nearly ${y+1}`:x>5?`${y}.5+`:x?`${y}+`:`${y}`}
-// SERVICES AND PRICES (rupees): edit here
-const S={design:{n:'House structural design',r:16,u:'sq ft',q:'Area of one floor (sq ft)',d:870,t:'Analysis, design, drawings and report'},
-class:{n:'STAAD.Pro weekend class',r:1000,u:'seat',q:'Number of seats',d:1,t:'Live online: model a two-floor house step by step'},
-help:{n:'One-to-one help',r:1000,u:'hour',q:'Number of hours',d:1,t:'STAAD.Pro, load calculation or RCC concepts, online'}};
-const $=i=>document.getElementById(i),F=n=>n.toLocaleString('en-IN');let msg='';
-$('picks').innerHTML=Object.entries(S).map(([k,s],i)=>`<label class="pick" for="s-${k}"><input type="radio" name="s" id="s-${k}" value="${k}"${i?'':' checked'}><b>${s.n}</b><span>Rs. ${F(s.r)} / ${s.u}</span><small>${s.t}</small></label>`).join('');
-const cur=()=>document.querySelector('[name=s]:checked').value;
-function go(){const k=cur(),s=S[k],d=k==='design',q=Math.max(0,+$('qty').value||0),n=d?Math.min(4,Math.max(1,Math.round(+$('floors').value)||1)):1,t=Math.round(q*n*s.r),size=d?`${F(q)} sq ft × ${n} floor${n>1?'s':''}`:`${F(q)} ${s.u}${q===1?'':'s'}`;
-$('fl').hidden=!d;$('ql').textContent=s.q;$('what').textContent=s.n;$('total').textContent='Rs. '+F(t);
-$('calc').textContent=size+` at Rs. ${F(s.r)}.`+(d?' Half to start, half on delivery. Final price confirmed after I see your drawing.':'');
-msg=`Namaste Subhangi, I'd like: ${s.n}\n${size}\nPrice shown: Rs. ${F(t)}`;$('copy').textContent='Copy my request';
-$('mail').href=`mailto:imsuvh@gmail.com?subject=${encodeURIComponent(s.n)}&body=${encodeURIComponent(msg)}`}
-$('f').onsubmit=e=>e.preventDefault();$('f').addEventListener('input',e=>{if(e.target.name==='s')$('qty').value=S[cur()].d;go()});
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('copy').textContent='Copied'}catch{$('copy').textContent='Could not copy. Use email'}};go();
+{const t=new Date(),m=(t.getFullYear()-2025)*12+t.getMonth(),y=Math.floor(m/12),x=m%12;$('yrs').textContent=x>8?`nearly ${y+1}`:x>5?`${y}.5+`:x?`${y}+`:`${y}`}
 
+/* ---------- CONTENT YOU CAN EDIT ---------- */
+// SERVICES AND PRICES (rupees)
+const S={design:{n:'House structural design',r:16,u:'sq ft',q:'Area of one floor (sq ft)',d:870,t:'Analysis, design, drawings and report'},
+class:{n:'STAAD.Pro weekend class',r:1000,u:'seat',q:'Number of seats',d:1,t:'Live online: model a two-floor house step by step',draw:'quake'},
+help:{n:'One-to-one help',r:1000,u:'hour',q:'Number of hours',d:1,t:'STAAD.Pro, load calculation or RCC concepts, online',draw:'loads'}};
+// PROJECTS: ['Name','What you did','Tools','drawing']. Drawings: frame, quake, house, loads, bridge, dam, cage, truss, land, keys, joint
+const WORK=[
+['Structural design',[
+['30 m RCC T-girder bridge','Final year project: deck slab, girders, abutments and foundation for a single-lane bridge.','IRC 6, IRC 112, IRC 78','bridge'],
+['Two-floor (G+1) house','STAAD.Pro frame model of a 7.96 m × 10.16 m home, with earthquake load combinations.','STAAD.Pro, IS 456, IS 1893','house'],
+['Gravity walls and fish ladder','Checks for overturning, sliding and bearing, including water and earthquake loads.','IS 456, IS 875, IS 1893','dam']]],
+['Automation',[
+['Building load calculator','Excel workbook that works out house loads step by step, down to each column.','Excel, IS 875, IS 456','loads'],
+['Ready-to-run STAAD input','A complete input file with load cases and earthquake combinations written out, so less is clicked by hand.','STAAD.Pro, IS 1893:2016','quake']]],
+['Drafting',[
+['RCC reinforcement drawings','Powerhouse structures, fish ladder, and inlet and sluice gates.','AutoCAD, Revit','cage'],
+['Layouts and excavation profiles','Contours, alignments, cross-sections and slope analysis.','Civil 3D','land'],
+['Truss and bridge details','Truss detailing, plus girder, deck slab and abutment reinforcement.','AutoCAD','truss']]]];
+// CODES: ['Code','What it covers','What I use it for','MY NOTE','drawing']. Put your note in the 4th quotes (use \n for a new line).
+const CODES=[
+['IS 456','Plain and reinforced concrete','Beams, columns, slabs and footings','','cage'],
+['IS 875','Design loads','Dead, live and wind loads on buildings','','loads'],
+['IS 1893','Earthquake-resistant design','Earthquake forces and load combinations','','quake'],
+['IS 800','Steel construction','Checking steel frames and trusses','','truss'],
+['NBC 105','Seismic design in Nepal','Earthquake design for buildings in Nepal','','frame'],
+['IRC 112','Concrete road bridges','Girders, deck slabs and abutments','','bridge']];
 // RESOURCES: add a shortcut as ['Group','What it does','Keys'], or a guide as ['Title','Note','Link']
 const K=[['Model','Run the analysis','Ctrl + F5'],['Model','Group the selected parts','Ctrl + G'],['Model','Move the selection','F2'],['Model','Undo','Ctrl + Z'],['Model','Redo','Ctrl + Y'],['Model','Open help for this screen','F1'],
 ['Labels','Node numbers','Shift + N'],['Labels','Beam numbers','Shift + B'],['Labels','Plate numbers','Shift + P'],['Labels','Supports','Shift + S'],['Labels','Load values','Shift + V'],['Labels','Member sections','Shift + X'],['Labels','Member releases','Shift + R'],['Labels','Beam local axes','Shift + O'],['Labels','Dimensions','Shift + D'],['Labels','Floor load spread','Shift + Y'],
 ['View','Rotate the model','Arrow keys'],['View','Set an exact view angle and zoom','F4'],['View','Refresh the window','F5'],['View','Wireframe view','Ctrl + 1'],['View','Solid view','Ctrl + 2'],['View','Rendered view','Ctrl + 4']];
-const B='https://docs.bentley.com/LiveContent/web/STAAD.Pro%20Help-v21/en/';
-const G=[['Tutorials','Learn by building models',B+'GUID-5540BACD-468C-4F26-8FC8-18A58C126F72.html'],['Modeling','Set up geometry and supports',B+'GUID-172EF5F0-7E45-4424-B803-FC8E2E00F0D8.html'],['Verification examples','Compare results with known answers',B+'GUID-8C62E6A3-4470-4E9E-92DB-4878EB27DF9D.html'],['Command reference','Look up input file commands',B+'STD_COMMANDS_SECTION.html']];
+const B0='https://docs.bentley.com/LiveContent/web/STAAD.Pro%20Help-v21/en/';
+const G=[['Tutorials','Learn by building models',B0+'GUID-5540BACD-468C-4F26-8FC8-18A58C126F72.html'],['Modeling','Set up geometry and supports',B0+'GUID-172EF5F0-7E45-4424-B803-FC8E2E00F0D8.html'],['Verification examples','Compare results with known answers',B0+'GUID-8C62E6A3-4470-4E9E-92DB-4878EB27DF9D.html'],['Command reference','Look up input file commands',B0+'STD_COMMANDS_SECTION.html']];
+
+/* ---------- LISTS ---------- */
+$('work').innerHTML=WORK.map(([t,l])=>`<h2>${t}</h2>`+l.map(([n,d,u,w])=>`<details name="work" data-draw="${w}"><summary>${n}</summary><div><p>${d}</p><p class="soft">${u}</p></div></details>`).join('')).join('');
+$('codelist').innerHTML=CODES.map(([c,t,u,m,w])=>`<details name="code" data-draw="${w}"><summary>${c}<small>${t}</small></summary><div><p>${u}</p>${m?'<pre></pre>':''}</div></details>`).join('');
+{const notes=CODES.filter(c=>c[3]);$('codelist').querySelectorAll('pre').forEach((p,i)=>p.textContent=notes[i][3])}
 let cat='All';
 $('cats').innerHTML=['All',...new Set(K.map(k=>k[0]))].map(c=>`<button type="button" aria-pressed="${c===cat}">${c}</button>`).join('');
 $('more').innerHTML=G.map(([t,n,u])=>`<div><a href="${u}">${t}</a><span>${n}</span></div>`).join('');
 function keys(){const q=$('find').value.trim().toLowerCase(),l=K.filter(k=>(cat==='All'||k[0]===cat)&&k.join(' ').toLowerCase().includes(q));$('keys').innerHTML=l.map(k=>`<li><span>${k[1]}</span><kbd>${k[2]}</kbd></li>`).join('');$('none').hidden=l.length>0}
 $('find').oninput=keys;$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;for(const x of $('cats').children)x.setAttribute('aria-pressed',x===b);keys()};keys();
-// PROJECTS: add an item as ['Name','What you did','Tools']
-const D=(c,b)=>`<svg viewBox="0 0 320 180" role="img" aria-label="${c}" fill="none" stroke="var(--ink)" stroke-width="2">${b}</svg>`;
-const WORK=[
-['Structural design',D('Sketch of a T-girder bridge section','<path d="M30 52H290V66H252L246 72V128H254V140H222V128H230V72L224 66H176L170 72V128H178V140H142V128H150V72L144 66H96L90 72V128H98V140H66V128H74V72L68 66H30Z" fill="#fff"/><path d="M30 52V36H42V52M278 52V36H290V52" fill="#fff"/><g stroke="var(--green)"><path d="M40 57H280M71 134H93M147 134H173M227 134H249"/></g>'),[
-['30 m RCC T-girder bridge','Final year project: deck slab, girders, abutments and foundation for a single-lane bridge.','IRC 6, IRC 112, IRC 78'],
-['Two-floor (G+1) house','STAAD.Pro frame model of a 7.96 m × 10.16 m home, with earthquake load combinations.','STAAD.Pro, IS 456, IS 1893'],
-['Gravity walls and fish ladder','Checks for overturning, sliding and bearing, including water and earthquake loads.','IS 456, IS 875, IS 1893']]],
-['Automation',D('Sketch of a spreadsheet feeding a frame model','<path d="M24 36H138V144H24ZM24 63H138M24 90H138M24 117H138M62 36V144M100 36V144" fill="#fff"/><path d="M62 63H100V90H62Z" fill="var(--green)" stroke="none"/><path d="M152 90H190M180 80L191 90L180 100" stroke="var(--green)" stroke-width="3"/><path d="M208 146V44H292V146M208 95H292M250 44V146M198 146H218M240 146H260M282 146H302"/>'),[
-['Building load calculator','Excel workbook that works out house loads step by step, down to each column.','Excel, IS 875, IS 456'],
-['Ready-to-run STAAD input','A complete input file with load cases and earthquake combinations written out, so less is clicked by hand.','STAAD.Pro, IS 1893:2016']]],
-['Drafting',D('Sketch of beam reinforcement','<path d="M24 58H296V122H24Z" fill="#fff"/><path d="M34 68H286M34 112H286" stroke="var(--green)" stroke-width="3"/><path d="'+[40,52,64,76,88,112,136,160,184,208,232,244,256,268,280].map(x=>`M${x} 65V115`).join('')+'"/><path d="M24 146H296M24 139V153M296 139V153M110 122V139M210 122V139" stroke-width="1.5"/>'),[
-['RCC reinforcement drawings','Powerhouse structures, fish ladder, and inlet and sluice gates.','AutoCAD, Revit'],
-['Layouts and excavation profiles','Contours, alignments, cross-sections and slope analysis.','Civil 3D'],
-['Truss and bridge details','Truss detailing, plus girder, deck slab and abutment reinforcement.','AutoCAD']]]];
-$('work').innerHTML=WORK.map(([t,g,l])=>`<div>${g}<h3>${t}</h3>${l.map(([n,d,u])=>`<div class="row"><b>${n}</b><span>${d}</span><small>${u}</small></div>`).join('')}</div>`).join('');
-// CODES: ['Code','What it covers','What I use it for','MY NOTE']. Put your note in the last quotes (use \n for a new line). An "Open my note" button then appears by itself.
-const CODES=[
-['IS 456','Plain and reinforced concrete','Beams, columns, slabs and footings',''],
-['IS 875','Design loads','Dead, live and wind loads on buildings',''],
-['IS 1893','Earthquake-resistant design','Earthquake forces and load combinations',''],
-['IS 800','Steel construction','Checking steel frames and trusses',''],
-['NBC 105','Seismic design in Nepal','Earthquake design for buildings in Nepal',''],
-['IRC 112','Concrete road bridges','Girders, deck slabs and abutments','']];
-$('codelist').innerHTML=CODES.map(([c,t,u],i)=>`<div class="code"><b>${c}</b><span>${t}</span><span class="soft">${u}</span>${CODES[i][3]?'<details><summary>Open my note</summary><pre></pre></details>':''}</div>`).join('');
-[...$('codelist').querySelectorAll('pre')].forEach((p,i)=>p.textContent=CODES.filter(c=>c[3])[i][3]);
-const h=window.claude?.hot;h?.snapshot?.(()=>({s:cur(),q:$('qty').value,f:$('floors').value}));h?.ready?.(d=>{if(!d?.s)return;$('s-'+d.s).checked=true;$('qty').value=d.q;$('floors').value=d.f;go()});
+
+/* ---------- PRICE CALCULATOR ---------- */
+let msg='';
+$('picks').innerHTML=Object.entries(S).map(([k,s],i)=>`<label class="pick" for="s-${k}"><input type="radio" name="s" id="s-${k}" value="${k}"${i?'':' checked'}><b>${s.n}</b><span>Rs. ${F(s.r)} / ${s.u}</span><small>${s.t}</small></label>`).join('');
+const pick=()=>document.querySelector('[name=s]:checked').value,floors=()=>Math.min(4,Math.max(1,Math.round(+$('floors').value)||1));
+// the house on the left grows with the floors and area typed in
+const house=()=>{const s=S[pick()];return s.draw||`house:${floors()}:${Math.min(3000,Math.max(300,Math.round((+$('qty').value||870)/30)*30))}`};
+function price(){const k=pick(),s=S[k],d=k==='design',q=Math.max(0,+$('qty').value||0),n=d?floors():1,t=Math.round(q*n*s.r),size=d?`${F(q)} sq ft × ${n} floor${n>1?'s':''}`:`${F(q)} ${s.u}${q===1?'':'s'}`;
+$('fl').hidden=!d;$('ql').textContent=s.q;$('total').textContent='Rs. '+F(t);fit();
+$('calc').textContent=size+` at Rs. ${F(s.r)}.`+(d?' Half to start, half on delivery. Final price confirmed after I see your drawing.':'');
+msg=`Namaste Subhangi, I'd like: ${s.n}\n${size}\nPrice shown: Rs. ${F(t)}`;$('copy').textContent='Copy my request';
+$('mail').href=`mailto:imsuvh@gmail.com?subject=${encodeURIComponent(s.n)}&body=${encodeURIComponent(msg)}`;if(page&&page.id==='services')show(house())}
+// a very large price shrinks to stay inside its column
+function fit(){const e=$('total');e.style.fontSize='';const w=e.parentElement.clientWidth,r=document.createRange();r.selectNodeContents(e);const x=r.getBoundingClientRect().width;if(w&&x>w)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*w/x*.98+'px'}
+$('f').onsubmit=e=>e.preventDefault();$('f').addEventListener('input',e=>{if(e.target.name==='s')$('qty').value=S[pick()].d;price()});
+$('f').addEventListener('click',e=>{const b=e.target.closest('[data-by]');if(b){$('floors').value=Math.min(4,Math.max(1,floors()+ +b.dataset.by));price()}});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('copy').textContent='Copied'}catch{$('copy').textContent='Could not copy. Use email'}};
+
+/* ---------- THE MOVING DRAWING ---------- */
+// DRAWINGS: each one is made only of straight lines. L = line, B = box, P = line through points, E = outline pushed along z, A = arrow
+const SHAPES={
+frame:{yaw:-.62,pitch:.13,sway:1,f(L,B,P,A,n=8){const X=[0,1.15,2.15,3.3],Z=[0,1.05,2.1],h=.62,y=n*h;
+  for(const x of X)for(const z of Z){L([x,0,z],[x,y,z]);B(x-.17,-.13,z-.17,.34,.13,.34,.5)}
+  for(let k=1;k<=n;k++){for(const z of Z)L([0,k*h,z],[3.3,k*h,z],.8);for(const x of X)L([x,k*h,0],[x,k*h,2.1],.8)}
+  for(let k=0;k<n;k++){L([1.15,k*h,2.1],[2.15,k*h+h,2.1],.5);L([2.15,k*h,2.1],[1.15,k*h+h,2.1],.5)}
+  for(const x of[1.15,2.15])for(const z of[0,1.05])L([x,y,z],[x,y+h,z]);P([[1.15,y+h,0],[2.15,y+h,0],[2.15,y+h,1.05],[1.15,y+h,1.05]],.8,1)}},
+quake:{yaw:-.5,pitch:.13,sway:1,f(L,B,P,A){SHAPES.frame.f(L,B,P,A,6);for(let k=1;k<=6;k++)for(const z of[0,2.1])A([-.25-k*.24,k*.62,z],[-.12,k*.62,z],.12)}},
+house:{yaw:-.68,pitch:.24,f(L,B,P,A,n=2,a=870){const f=Math.max(.6,Math.min(1.8,Math.sqrt(a/870))),X=[0,3.6*f,7.96*f],Z=[0,3.3*f,6.7*f,10.16*f],h=3,x=X[2],z=Z[3],r=(y,o,w)=>P([[-o,y,-o],[x+o,y,-o],[x+o,y,z+o],[-o,y,z+o]],w,1);
+  for(const p of X)for(const q of Z){L([p,-1.3,q],[p,n*h,q]);B(p-.6,-1.6,q-.6,1.2,.3,1.2,.4)}
+  for(let k=0;k<=n;k++){for(const q of Z)L([0,k*h,q],[x,k*h,q],.8);for(const p of X)L([p,k*h,0],[p,k*h,z],.8);if(k){r(k*h,.8,.7);r(k*h-.16,.8,.5)}}
+  for(let k=0;k<n;k++){const y=k*h;for(let i=0;i<2;i++){const p=X[i]+.9*f,w=X[i+1]-X[i]-1.8*f;P(k||i?[[p,y+.9,z],[p+w,y+.9,z],[p+w,y+2.3,z],[p,y+2.3,z]]:[[p+.3,y,z],[p+w-.3,y,z],[p+w-.3,y+2.2,z],[p+.3,y+2.2,z]],.6,1)}
+    for(let i=0;i<3;i++){const q=Z[i]+.8*f,w=Z[i+1]-Z[i]-1.6*f;P([[x,y+.9,q],[x,y+.9,q+w],[x,y+2.3,q+w],[x,y+2.3,q]],.6,1)}
+    const s=[];for(let i=0;i<=8;i++){const q=Z[1]+.4+i*(Z[2]-Z[1]-.8)/8;s.push([.3,y+i*h/16,q],[.3,y+(i<8?i+1:i)*h/16,q])}P(s,.4);P(s.map(v=>[1.5,v[1],v[2]]),.4)}
+  r(n*h+.95,.8,.6);for(const[p,q]of[[-.8,-.8],[x+.8,-.8],[x+.8,z+.8],[-.8,z+.8]])L([p,n*h,q],[p,n*h+.95,q],.6)}},
+loads:{yaw:-.68,pitch:.2,f(L,B,P,A){SHAPES.house.f(L,B,P,A,2);for(const x of[0,2,4,6,7.96])for(const z of[0,3.3,6.7,10.16])A([x,10.4,z],[x,8,z],.3)}},
+bridge:{yaw:-.52,pitch:.2,f(L,B,P){const S=30,W=6;for(const z of[0,W])for(const y of[0,-.3])L([0,y,z],[S,y,z]);for(let x=0;x<=S;x+=1.5)L([x,0,0],[x,0,W],.3);
+  for(const z of[.2,W-.2]){L([0,1.2,z],[S,1.2,z],.8);L([0,.65,z],[S,.65,z],.5);for(let x=0;x<=S;x+=1.5)L([x,0,z],[x,1.2,z],.5)}
+  for(const z of[1,3,5]){const q=[[z-.16,-.3],[z-.16,-1.6],[z-.34,-1.85],[z-.34,-2.3],[z+.34,-2.3],[z+.34,-1.85],[z+.16,-1.6],[z+.16,-.3]];for(const[p,y]of q)L([0,y,p],[S,y,p],.8);for(let x=0;x<=S;x+=7.5)P(q.map(([p,y])=>[x,y,p]),.8)}
+  for(let x=0;x<=S;x+=7.5)for(const p of[1.16,3.16])P([[x,-.3,p],[x,-1.7,p],[x,-1.7,p+1.68],[x,-.3,p+1.68]],.6);
+  for(const x of[-1.5,S-.3]){B(x,-7.6,-.5,1.8,5.2,W+1,.8);B(x-1.5,-8.6,-1.3,4.8,1,W+2.6,.8)}}},
+dam:{yaw:-.5,pitch:.27,f(L,B,P){const n=5,b=3,t=.55,T=n*(b+t)+t,pier=[[-4.4,0],[-4.4,5.6],[1.4,5.6],[4.6,2.4],[4.6,0]],og=[[-2.8,0],[-2.8,1.5],[-2.3,1.95],[-1.7,2.05],[-1,1.85],[0,1.3],[1.2,.6],[2.4,.22],[4.6,.15]];
+  for(let i=0;i<=n;i++){const x=i*(b+t);for(const p of[x,x+t])P(pier.map(([z,y])=>[p,y,z]),.9,1);for(const[z,y]of pier)L([x,y,z],[x+t,y,z],.9)}
+  for(let i=0;i<n;i++){const x=i*(b+t)+t,u=x+b;for(const p of[x,u])P(og.map(([z,y])=>[p,y,z]),.7);for(const[z,y]of og)L([x,y,z],[u,y,z],.6);
+    const c=[1.3,3],arc=[];for(let k=0;k<=6;k++){const q=Math.PI*(1.1-k*.045);arc.push([c[0]+3.1*Math.cos(q),c[1]+3.1*Math.sin(q)])}
+    for(const p of[x,u])P(arc.map(([z,y])=>[p,y,z]),.8);for(const[z,y]of arc)L([x,y,z],[u,y,z],.5);for(const p of[x+.4,u-.4])for(const k of[1,5])L([p,arc[k][1],arc[k][0]],[p,c[1],c[0]],.6)}
+  B(-.4,5.6,-4,T+.8,.35,1.7,.9);B(-.4,5.6,-.6,T+.8,.3,1.2,.7);B(0,-.7,-4.4,T,.7,11,.7);
+  for(let i=0;i<9;i++)B(T+.3,-.7,-4.4+i*1.22,1.9,5.6-i*.56,1.22,.6)}},
+cage:{yaw:-.6,pitch:.24,f(L,B,P){const n=9,b=1.15,h=1.75,c=.12,x=[];for(let q=.12;q<2;q+=.17)x.push(q);for(let q=2.12;q<n-2;q+=.36)x.push(q);for(let q=n-2+.05;q<n;q+=.17)x.push(q);B(0,0,0,n,h,b,.35);
+  for(const q of x){P([[q,c,c],[q,h-c,c],[q,h-c,b-c],[q,c,b-c]],.7,1);L([q,h-c,c],[q,h-c-.2,c+.2],.6);L([q,h-c,b/2],[q,c,b/2],.35)}
+  for(const z of[.18,b/2,b-.18])for(const y of[.18,h-.18])L([-.5,y,z],[n+.5,y,z],1.5);for(const z of[.38,b-.38])L([1.6,.3,z],[n-1.6,.3,z],1.5)}},
+truss:{yaw:-.5,pitch:.2,f(L,B,P){const n=8,p=1.5,h=2,W=2.5;for(const z of[0,W]){L([0,0,z],[n*p,0,z],1.2);P([[0,0,z],[p,h,z],[(n-1)*p,h,z],[n*p,0,z]],1.2);for(let i=1;i<n;i++){L([i*p,0,z],[i*p,h,z],.8);if(i<n-1)i<n/2?L([i*p,h,z],[i*p+p,0,z],.8):L([i*p,0,z],[i*p+p,h,z],.8)}for(let i=0;i<=n;i++)B(i*p-.12,-.1,z-.08,.24,.2,.16,.4)}
+  for(let i=0;i<=n;i++){L([i*p,0,0],[i*p,0,W],.7);if(i<n){L([i*p,0,0],[i*p+p,0,W],.35);L([i*p,0,W],[i*p+p,0,0],.35)}if(i&&i<n)L([i*p,h,0],[i*p,h,W],.7);if(i&&i<n-1){L([i*p,h,0],[i*p+p,h,W],.35);L([i*p,h,W],[i*p+p,h,0],.35)}}}},
+land:{yaw:-.4,pitch:.62,f(L){const n=46,m=34,G=(x,z,a,b,s,k)=>k*Math.exp(-((x-a)**2+(z-b)**2)/s),e=(i,j)=>{const x=i/n,z=j/m;return G(x,z,.34,.4,.03,1)+G(x,z,.62,.28,.02,.72)+G(x,z,.76,.72,.028,.62)+G(x,z,.2,.82,.03,.42)+.12*x};
+  for(let v=.12;v<1.12;v+=.075)for(let i=0;i<n;i++)for(let j=0;j<m;j++){const c=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(q=>[...q,e(...q)]),o=[];for(let k=0;k<4;k++){const a=c[k],b=c[(k+1)%4];if((a[2]<v)!==(b[2]<v)){const t=(v-a[2])/(b[2]-a[2]);o.push([(a[0]+t*(b[0]-a[0]))/10,v*1.5,(a[1]+t*(b[1]-a[1]))/10])}}for(let k=0;k+1<o.length;k+=2)L(o[k],o[k+1],.8)}}},
+keys:{yaw:-.42,pitch:.62,f(L,B,P){const cap=(x,w,g)=>{const R=(y,i,r)=>{const o=[];for(const[a,b,s]of[[x+i,i,2],[x+w-i,i,3],[x+w-i,2-i,0],[x+i,2-i,1]])for(let k=0;k<=3;k++){const q=(s+k/3)*Math.PI/2,u=s===2||s===1?1:-1,v=s>1?1:-1;o.push([a+u*r+r*Math.cos(q),y,b+v*r+r*Math.sin(q)])}return o},b=R(0,0,.16),c=R(.42,.05,.2),t=R(1.05,.3,.26);
+      P(b,1,1);P(c,.5,1);P(t,1,1);b.forEach((q,i)=>i%2||(L(q,c[i],.6),L(c[i],t[i],.6)));for(const s of g)P(s.map(([u,v])=>[x+w/2+u,1.05,1+v]),1.5)};
+  cap(0,3.5,[[[0,-.5],[.52,0],[.24,0],[.24,.48],[-.24,.48],[-.24,0],[-.52,0],[0,-.5]]]);cap(3.75,2,[[[-.32,.45],[-.32,-.45],[.32,.45],[.32,-.45]]])}},
+joint:{yaw:-.7,pitch:.2,f(L,B,P){const I=(b,d,t,w)=>[[-b,-d],[b,-d],[b,-d+t],[w,-d+t],[w,d-t],[b,d-t],[b,d],[-b,d],[-b,d-t],[-w,d-t],[-w,-d+t],[-b,-d+t]],c=I(.75,.85,.16,.07),b=I(.55,.95,.15,.06);
+  for(const y of[-3.4,3.4])P(c.map(([x,z])=>[x,y,z]),1,1);for(const[x,z]of c)L([x,-3.4,z],[x,3.4,z],.9);
+  for(const s of[1,-1]){const z0=.85*s,z1=z0+.18*s,z2=4.6*s;for(const z of[z1,z2])P(b.map(([x,y])=>[x,y,z]),1,1);for(const[x,y]of b)L([x,y,z1],[x,y,z2],.9);B(-.68,-1.35,Math.min(z0,z1),1.36,2.7,.18,.9);
+    for(const x of[-.4,.4])for(const y of[-1.15,-.6,.6,1.15]){const h=[];for(let k=0;k<6;k++)h.push([x+.12*Math.cos(k*Math.PI/3),y+.12*Math.sin(k*Math.PI/3)]);P(h.map(q=>[...q,z1]),.8,1);P(h.map(q=>[...q,z1+.14*s]),.8,1);for(const q of h)L([...q,z1],[...q,z1+.14*s],.5)}}
+  for(const y of[-.88,.88])for(const x of[-.75,.07])P([[x,y,-.69],[x+.68,y,-.69],[x+.68,y,.69],[x,y,.69]],.7,1)}}};
+const cv=$('draw'),g=cv.getContext('2d'),INK={pine:'#cdeea6',lime:'#0a3a22',mist:'#17502f'},PAPER={pine:'#07331f',lime:'#b9e284',mist:'#e6f2d6'};
+const NP=innerWidth<760?1900:3200,FOC=4.2,bank={},v1=[0,0,0],v2=[0,0,0],clamp=(x,a,b)=>x<a?a:x>b?b:x,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+let W=0,H=0,dpr=1,small=false,page=null,cy=1,sy=0,cp=1,sp=0;
+const cam=(y,p)=>{cy=Math.cos(y);sy=Math.sin(y);cp=Math.cos(p);sp=Math.sin(p)};
+const pr=(x,y,z,o)=>{const X=x*cy+z*sy,Z=z*cy-x*sy,w=y*sp+Z*cp,f=FOC/(FOC-w);o[0]=X*f;o[1]=(Z*sp-y*cp)*f;o[2]=w};
+// builds a drawing once: its lines, its size on screen, and the same lines cut into NP short pieces
+function make(key){if(bank[key])return bank[key];
+  const[n,...a]=key.split(':'),o=SHAPES[n],s=[],L=(p,q,w=1)=>s.push([...p,...q,w]);
+  const P=(p,w,c)=>p.forEach((q,i)=>{const r=p[i+1]||(c&&p[0]);if(r)L(q,r,w)});
+  const B=(x,y,z,w,h,d,t)=>{for(const i of[0,1])for(const j of[0,1]){L([x,y+i*h,z+j*d],[x+w,y+i*h,z+j*d],t);L([x+i*w,y,z+j*d],[x+i*w,y+h,z+j*d],t);L([x+i*w,y+j*h,z],[x+i*w,y+j*h,z+d],t)}};
+  const A=(p,q,h)=>{L(p,q,1.2);const u=q.map((c,i)=>c-p[i]),m=Math.hypot(...u),up=Math.abs(u[1])/m>.5?[1,0,0]:[0,1,0];for(const k of[1,-1])L(q,q.map((c,i)=>c-u[i]/m*h*1.5+up[i]*h*.6*k),1.2)};
+  o.f(L,B,P,A,...a.map(Number));
+  const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];for(const q of s)for(let i=0;i<6;i++){lo[i%3]=Math.min(lo[i%3],q[i]);hi[i%3]=Math.max(hi[i%3],q[i])}
+  const c=lo.map((v,i)=>(v+hi[i])/2),k=1/Math.max(...hi.map((v,i)=>v-lo[i])),m=new Float32Array(s.length*7);
+  s.forEach((q,i)=>{for(let j=0;j<6;j++)m[i*7+j]=(q[j]-c[j%3])*k;m[i*7+6]=.55+q[6]*.6});
+  const b=[1e9,1e9,-1e9,-1e9];cam(o.yaw,o.pitch);
+  for(let i=0;i<m.length;i+=7)for(const j of[0,3]){pr(m[i+j],m[i+j+1],m[i+j+2],v1);b[0]=Math.min(b[0],v1[0]);b[1]=Math.min(b[1],v1[1]);b[2]=Math.max(b[2],v1[0]);b[3]=Math.max(b[3],v1[1])}
+  const len=s.map((q,i)=>Math.hypot(m[i*7+3]-m[i*7],m[i*7+4]-m[i*7+1],m[i*7+5]-m[i*7+2])),tot=len.reduce((x,y)=>x+y,0),cnt=len.map(l=>Math.max(1,Math.floor(l/tot*NP)));
+  let left=NP-cnt.reduce((x,y)=>x+y,0);for(let i=0,guard=0;left&&guard<9e4;i=(i+1)%cnt.length,guard++)if(left>0){cnt[i]++;left--}else if(cnt[i]>1){cnt[i]--;left++}
+  const T=[];cnt.forEach((n,i)=>{const j=i*7;for(let q=0;q<n;q++){const t=[];for(const f of[q/n,(q+1)/n])for(let d=0;d<3;d++)t.push(m[j+d]+(m[j+3+d]-m[j+d])*f);t.push(m[j+6]);pr((t[0]+t[3])/2,(t[1]+t[4])/2,(t[2]+t[5])/2,v1);t.push(Math.floor((v1[1]-b[1])/(b[3]-b[1])*12.99)*10+(v1[0]-b[0])/(b[2]-b[0])*9);T.push(t)}});
+  T.sort((x,y)=>x[7]-y[7]);const p=new Float32Array(NP*7);T.slice(0,NP).forEach((t,i)=>{for(let j=0;j<7;j++)p[i*7+j]=t[j]});
+  return bank[key]={m,p,box:b,yaw:o.yaw,pitch:o.pitch,sway:o.sway,y0:(lo[1]-c[1])*k,yh:(hi[1]-lo[1])*k}}
+
+// THE PORTRAIT: upright lines whose thickness follows the light and dark of the photo
+const photo=new Image(),tone=new Image(),face={face:1,ok:0};let td=null;
+function buildFace(){face.ok=0;if(!td||!W||page.id!=='about')return;
+  const r=page.querySelector('.giant').getBoundingClientRect(),top=r.top+r.height*(small?.78:.5),h=(H-top)/.925,w=h*tone.width/tone.height,x=(W<1100&&!small?W*.66:W/2)-w/2-(small?0:w*.02),y=H-h,q=small?3.6:clamp(w/118,4.2,7),n=Math.floor(w/q),c=document.createElement('canvas'),k=c.getContext('2d'),R=[];
+  Object.assign(face,{x,y,w,h,q,n,top});c.width=W*dpr;c.height=H*dpr;k.scale(dpr,dpr);
+  const at=(px,py,o)=>{const u=clamp((px-x)/w*td.width,0,td.width-1.01),v=clamp((py-y)/h*td.height,0,td.height-1.01),i=u|0,j=v|0,a=u-i,b=v-j,I=(j*td.width+i)*4,J=I+td.width*4,D=td.data;return(D[I+o]*(1-a)+D[I+4+o]*a)*(1-b)+(D[J+o]*(1-a)+D[J+4+o]*a)*b};
+  for(let i=0;i<n;i++){const X=x+(i+.5)*q,u=(i+.5)/n,e=clamp(Math.min(u,1-u)/.1,0,1),fade=e*e*(3-2*e);let run=null;
+    for(let Y=y;Y<=H+3;Y+=2){const on=Y>=y&&at(X,Y,1)>128&&fade>.04;if(on){const t=clamp((at(X,Y,0)/255-.1)/.78,0,1);(run||(run=[])).push([Y,(.08+.87*(1-t))*q*fade])}if((!on||Y+2>H+3)&&run){if(run.length>2)R.push([X,run]);run=null}}}
+  k.fillStyle=PAPER.lime;for(const[X,run]of R)k.fillRect(X-q/2-.3,run[0][0],q+.6,run[run.length-1][0]-run[0][0]);
+  k.fillStyle=INK.lime;k.beginPath();for(const[X,run]of R){run.forEach(([Y,t],i)=>i?k.lineTo(X-t/2,Y):k.moveTo(X-t/2,Y));for(let i=run.length-1;i>=0;i--)k.lineTo(X+run[i][1]/2,run[i][0]);k.closePath()}k.fill();
+  // the same lines cut into NP short pieces, for the flight between pages
+  const tot=R.reduce((s,r)=>s+r[1].length,0),step=Math.max(2,tot/NP),T=[];for(const[X,run]of R)for(let i=0;i<run.length-1;i+=step){const a=run[Math.floor(i)],b=run[Math.min(run.length-1,Math.ceil(i+step))];T.push([X,a[0],X,b[0],run[Math.min(run.length-1,Math.floor(i+step/2))][1]])}
+  while(T.length<NP)T.push(T[(Math.random()*T.length)|0]);T.length=NP;T.sort((a,b)=>Math.floor((a[1]-y)/h*12.99)*10+(a[0]-x)/w*9-Math.floor((b[1]-y)/h*12.99)*10-(b[0]-x)/w*9);
+  face.p=new Float32Array(NP*6);T.forEach((t,i)=>{for(let j=0;j<5;j++)face.p[i*6+j]=t[j];face.p[i*6+5]=1});face.c=c;face.ok=1}
+
+// MOTION
+let cur=null,key='',from=null,mid=new Float32Array(NP*6),aim=new Float32Array(NP*6),t0=0,dur=1250,wipe=null,spot={x:0,y:0,s:1},yaw=0,pit=0,ty=0,tp=0,spin=0,u=0,vu=0,hold=null,last=0,raf=0;
+const lag=new Float32Array(NP).map(()=>Math.random()),drift=new Float32Array(NP).map(()=>(Math.random()-.5)*2),eye={x:0,to:0,o:0,scan:0};
+const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+function place(){if(!cur||cur.face)return;const t=page.querySelector('h1').getBoundingClientRect(),off=small?scrollY:0,pad=small?20:40,top=small?70:100,cover=page.classList.contains('cover');let r;
+  if(cover&&small){const l=[...page.querySelectorAll('.lead,.links>*')].pop().getBoundingClientRect();r=[pad,l.bottom+14,W-pad,t.top+4,1]}
+  else if(cover)r=[W*.44,top+10,W-pad,t.top+t.height*.1,1];else r=small?[pad,top,W-pad,t.top+off-14,0]:[pad,top+10,W*.515,t.top-26,0];
+  const b=cur.box,s=Math.min((r[2]-r[0])/(b[2]-b[0]),(r[3]-r[1])/(b[3]-b[1]));spot={s,x:(r[0]+r[2])/2-(b[0]+b[2])/2*s,y:(r[4]?r[3]-b[3]*s:(r[1]+r[3])/2-(b[1]+b[3])/2*s)}}
+function project(arr,n,out){cam(yaw,pit);const{x,y,s}=spot,sw=cur.sway&&Math.abs(u)>1e-5,bend=Y=>u*Math.pow(clamp((Y-cur.y0)/cur.yh,0,1),1.35);
+  for(let i=0,j=0,q=0;i<n;i++,j+=7,q+=6){pr(arr[j]+(sw?bend(arr[j+1]):0),arr[j+1],arr[j+2],v1);pr(arr[j+3]+(sw?bend(arr[j+4]):0),arr[j+4],arr[j+5],v2);out[q]=x+v1[0]*s;out[q+1]=y+v1[1]*s;out[q+2]=x+v2[0]*s;out[q+3]=y+v2[1]*s;out[q+4]=arr[j+6];out[q+5]=clamp(.6+(v1[2]+v2[2])*.5,.26,1)}return out}
+function pack(a,n){const P={};for(let i=0,q=0;i<n;i++,q+=6){const k=Math.min(11,Math.round((a[q+4]-.4)/.5))*4+Math.min(3,Math.floor(a[q+5]*4));(P[k]||(P[k]=new Path2D())).moveTo(a[q],a[q+1]);P[k].lineTo(a[q+2],a[q+3])}return P}
+function ink(P,c,al=1){g.strokeStyle=c;for(const k in P){g.lineWidth=.4+Math.floor(k/4)*.5;g.globalAlpha=al*(k%4+1)/4;g.stroke(P[k])}g.globalAlpha=1}
+function both(P,al){if(!wipe)return ink(P,INK[page.dataset.t],al);const y=wipe.y;for(const[c,a,b]of[[wipe.a,0,y],[wipe.b,y,H]]){if(b-a<1)continue;g.save();g.beginPath();g.rect(0,a,W,b-a);g.clip();ink(P,INK[c],al);g.restore()}}
+function current(){if(!cur)return null;if(from)return mid.slice();if(cur.face)return face.ok?face.p.slice():null;return project(cur.p,NP,new Float32Array(NP*6))}
+function show(k,now){if(k===key&&!now)return;const f=current();key=k;
+  if(k==='face'){cur=face;buildFace();if(!face.ok){from=null;wake();return}}else{cur=make(k);spin=0;yaw=ty=cur.yaw;pit=tp=cur.pitch;place()}
+  if(calm){from=null;eye.o=eye.to=0;wake();return}
+  if(f)from=f;else{const a=cur.face?face.p:project(cur.p,NP,aim),base=cur.face?H+20:spot.y+cur.box[3]*spot.s;from=new Float32Array(a);for(let i=0;i<NP*6;i+=6){from[i+1]=from[i+3]=base;from[i+4]=.5;from[i+5]=0}}
+  t0=performance.now();dur=f?1250:1800;u=vu=0;eye.o=0;eye.scan=0;wake()}
+function tick(now){raf=0;const dt=Math.min(.034,(now-last)/1000);last=now;let busy=false;
+  if(wipe){const e=ease(clamp((now-wipe.t)/900,0,1));wipe.y=H*(1-e);waterline(wipe.y);if(e>=1)settle();busy=true}
+  yaw+=(ty+spin-yaw)*(1-Math.exp(-dt*7));pit+=(tp-pit)*(1-Math.exp(-dt*7));if(Math.abs(ty+spin-yaw)+Math.abs(tp-pit)>.0006)busy=true;
+  if(cur&&cur.sway){if(hold!==null){u+=(hold-u)*(1-Math.exp(-dt*16));busy=true}else{const w=6.6;vu+=(-w*w*u-2*.05*w*vu)*dt;u+=vu*dt;if(Math.abs(u)+Math.abs(vu)>.0012)busy=true;else u=vu=0}}
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  if(cur&&from){const t=(now-t0)/dur,a=cur.face?face.p:project(cur.p,NP,aim),grow=dur>1500,yb=cur.face?H:spot.y+cur.box[3]*spot.s,yh=yb-(cur.face?face.y:spot.y+cur.box[1]*spot.s);let done=true;
+    for(let i=0,q=0;i<NP;i++,q+=6){const low=clamp((yb-a[q+1])/yh,0,1),d=grow?low*.62+lag[i]*.08:low*.26+lag[i]*.16,k=ease(clamp((t-d)/(1-(grow?.7:.42)),0,1)),r=1-k,b=grow?0:Math.sin(Math.PI*k)*34*drift[i];if(k<1)done=false;
+      mid[q]=from[q]*r+a[q]*k+b;mid[q+1]=from[q+1]*r+a[q+1]*k;mid[q+2]=from[q+2]*r+a[q+2]*k+b;mid[q+3]=from[q+3]*r+a[q+3]*k;mid[q+4]=from[q+4]*r+a[q+4]*k;mid[q+5]=from[q+5]*r+a[q+5]*k}
+    const z=cur.face?clamp((t-.78)/.22,0,1):0;if(z<1)both(pack(mid,NP),1-z*z);if(z){g.globalAlpha=z;g.drawImage(face.c,0,0,W,H);g.globalAlpha=1}
+    if(done){from=null;if(cur.face)eye.scan=now;if(cur.sway&&grow)vu=.42}busy=true}
+  else if(cur&&cur.face){if(face.ok){g.drawImage(face.c,0,0,W,H);if(blinds(now,dt))busy=true}}
+  else if(cur){const n=cur.m.length/7;both(pack(project(cur.m,n,n>NP?new Float32Array(n*6):aim),n),1)}
+  if(busy&&!raf)raf=requestAnimationFrame(tick)}
+// moving over the portrait opens the lines like blinds and shows the photo
+function blinds(now,dt){const R=small?74:130;let busy=false;if(eye.scan){const k=(now-eye.scan)/1900;if(k>=1){eye.scan=0;eye.o=0}else{eye.x=face.x-R+(face.w+2*R)*(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2);eye.o=1;busy=true}}
+  else{eye.o+=(eye.to-eye.o)*(1-Math.exp(-dt*8));if(Math.abs(eye.to-eye.o)>.004)busy=true;else eye.o=eye.to}
+  if(eye.o<.01||!photo.width)return busy;const q=face.q,r=photo.width/face.w;
+  for(let i=0;i<face.n;i++){const X=face.x+(i+.5)*q,k=eye.o*(1-Math.abs(X-eye.x)/R);if(k<=.02)continue;const w=Math.min(q+.7,q*1.35*k*(2-k)),sx=(X-w/2-face.x)*r;if(sx<0||sx+w*r>photo.width)continue;g.drawImage(photo,sx,0,w*r,photo.height,X-w/2,face.y,w,face.h)}return busy}
+
+/* ---------- PAGES ---------- */
+const PAGES=[...document.querySelectorAll('.page')],IDS=PAGES.map(p=>p.id),OLD={top:'home',education:'experience',skills:'experience',training:'experience',gallery:'projects'},TITLE=document.title;let out=null;
+const drawing=p=>{const d=p.querySelector('details[open][data-draw]');return d?d.dataset.draw:p.id==='services'?house():p.dataset.draw};
+function waterline(y){$('fill').style.transform=`translateY(${y}px)`;page.style.clipPath=`inset(${y}px 0 0 0)`;if(out)out.style.clipPath=`inset(0 0 calc(100% - ${y}px) 0)`;if(y<44)document.body.dataset.t=page.dataset.t}
+function settle(){wipe=null;document.body.dataset.t=page.dataset.t;page.style.clipPath='';$('fill').style.transform='';if(out){out.classList.remove('out');out.style.clipPath='';out.inert=false;out=null}}
+function go(id,first){const p=$(id);if(p===page)return;if(wipe)settle();const was=page,top=scrollY<40;page=p;
+  document.body.classList.remove('open');$('menu').setAttribute('aria-expanded',false);$('menu').textContent='Menu';
+  if(was){was.classList.remove('on');if(!calm&&top){was.classList.add('out');was.inert=true;out=was}}
+  p.classList.add('on');scrollTo(0,0);if(id==='services')fit();document.title=id==='home'?TITLE:p.querySelector('h1').textContent+' | Subhangi Das';
+  document.querySelectorAll('#nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.querySelector('meta[name=theme-color]').content=PAPER[p.dataset.t];document.documentElement.style.background=PAPER[p.dataset.t];
+  if(first||calm)settle();else{$('fill').style.background=PAPER[p.dataset.t];wipe={a:document.body.dataset.t,b:p.dataset.t,y:H,t:performance.now()};waterline(H);p.querySelector('h1').focus({preventScroll:true})}
+  if(W)show(drawing(p),1)}
+const route=first=>{const h=location.hash.slice(1),id=OLD[h]||h;go(IDS.includes(id)?id:'home',first)};
+addEventListener('hashchange',()=>route());
+document.addEventListener('toggle',e=>{if(e.target.matches?.('details'))requestAnimationFrame(()=>show(drawing(page)))},true);
+$('menu').onclick=()=>{const o=document.body.classList.toggle('open');$('menu').setAttribute('aria-expanded',o);$('menu').textContent=o?'Close':'Menu'};
+$('nav').onclick=e=>{const a=e.target.closest('a');if(a&&a.hash==='#'+page.id)document.body.classList.contains('open')&&$('menu').click()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open')){$('menu').click();$('menu').focus()}});
+addEventListener('scroll',()=>$('bar').classList.toggle('solid',scrollY>8),{passive:true});
+// scrolling or swiping on a one-screen page opens the next one
+const step=d=>{const i=IDS.indexOf(page.id)+d;if(wipe||!page.classList.contains('cover')||document.body.classList.contains('open')||!IDS[i])return false;location.hash=IDS[i];return true};
+let lastWheel=0,used=0;addEventListener('wheel',e=>{const n=performance.now();if(n-lastWheel>200)used=0;lastWheel=n;if(used){if(n-used<1300)e.preventDefault();return}if(Math.abs(e.deltaY)>6&&!e.ctrlKey&&step(e.deltaY>0?1:-1))used=n},{passive:false});
+let sx=0,sY=0;addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sY=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{const t=e.changedTouches[0],dy=sY-t.clientY;if(Math.abs(dy)>70&&Math.abs(dy)>1.6*Math.abs(sx-t.clientX)&&page.scrollHeight<=innerHeight+90)step(dy>0?1:-1)},{passive:true});
+// pointer: Home is pushed, other drawings turn, the portrait opens
+let grab=null;
+cv.addEventListener('pointerdown',e=>{grab={x:e.clientX,s:spin,t:performance.now(),m:0};cv.setPointerCapture(e.pointerId);if(cur&&cur.sway)hold=u});
+addEventListener('pointermove',e=>{if(!cur)return;if(cur.face){const y=e.clientY;eye.to=e.clientX>face.x&&e.clientX<face.x+face.w&&y>face.top&&(e.pointerType==='mouse'||grab)?1:0;if(!eye.scan)eye.x=e.clientX;wake();return}
+  if(grab){const d=(e.clientX-grab.x)/spot.s;grab.m=Math.max(grab.m,Math.abs(d));if(cur.sway)hold=clamp(d*.9,-.3,.3);else spin=grab.s+d*2.2}
+  else if(e.pointerType==='mouse'&&!calm){ty=cur.yaw+(e.clientX/W-.5)*.3;tp=cur.pitch+(e.clientY/H-.5)*.12}wake()});
+const drop=()=>{if(!grab)return;if(cur.sway&&grab.m<.02&&!calm)vu+=1.5;grab=null;hold=null;if(cur.face)eye.to=0;wake()};
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);document.addEventListener('pointerleave',()=>{eye.to=0;wake()});
+function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||(w===W&&h===H))return;const had=W;W=w;H=h;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;small=innerWidth<760;if(!had){show(drawing(page),1);return}if(cur.face){buildFace();from=null}else place();fit();wake()}
+photo.src='photos/portrait-cut.webp';tone.src='photos/portrait-tone.webp';
+tone.decode().then(()=>{const c=document.createElement('canvas');c.width=tone.width;c.height=tone.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(tone,0,0);td=x.getImageData(0,0,c.width,c.height);if(page.id==='about'&&W&&!face.ok){key='';show('face')}}).catch(()=>{});
+route(true);price();new ResizeObserver(size).observe(cv);document.fonts?.ready.then(()=>{if(!W)return;fit();if(cur.face){if(!from)buildFace()}else place();wake()});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({s:pick(),q:$('qty').value,f:$('floors').value}));hot?.ready?.(d=>{if(!d?.s)return;$('s-'+d.s).checked=true;$('qty').value=d.q;$('floors').value=d.f;price()});
 }</script></body></html>
