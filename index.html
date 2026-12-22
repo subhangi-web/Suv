@@ -183,7 +183,7 @@ summary{grid-template-columns:minmax(0,1fr) 15px;font-size:19px}summary small{gr
 <h2>Failures worth studying, for juniors and for me</h2><div id="faillist"></div>
 <h2>Magazines and sites to come back to</h2><div class="guides" id="mags"></div>
 <h2>Research papers I’ve studied</h2><div id="paperlist"></div>
-<p class="soft" style="margin-top:14px">I share what I learn on <a href="https://substack.com/@helluolibrorum1">Substack</a>.</p>
+<p class="soft" style="margin-top:14px">I share what I learn on <a href="https://substack.com/@helluolibrorum1">Substack</a>. Start with <a href="https://helluolibrorum1.substack.com/p/the-column-that-was-too-short-when">The Column That Was Too Short</a>.</p>
 <a class="next" href="#wonders">Next<span>Wonders</span></a></div></section>
 
 <!-- WONDERS: beautiful structures, then scientists. The lists are in the script at the end of this file -->
@@ -581,6 +581,16 @@ function blinds(now,dt){const R=small?74:130;let busy=false;if(eye.scan){const k
   if(eye.o<.01||!photo.width)return busy;const q=face.q,r=photo.width/face.w;
   for(let i=0;i<face.n;i++){const X=face.x+(i+.5)*q,k=eye.o*(1-Math.abs(X-eye.x)/R);if(k<=.02)continue;const w=Math.min(q+.7,q*1.35*k*(2-k)),sx=(X-w/2-face.x)*r;if(sx<0||sx+w*r>photo.width)continue;g.drawImage(photo,sx,0,w*r,photo.height,X-w/2,face.y,w,face.h)}return busy}
 
+/* ---------- THE BROWSER TAB ICON ---------- */
+// An S that is also a column bending in an earthquake: the green wings are its bending moment, the dot is where bending is zero.
+// Each time a page opens it starts as a straight column and sways into the S. The still icon files are made by tools/icon.py
+const tab=document.querySelector('link[href="icon.svg"]');let shake=0;
+function icon(a){const n=26,up=[[0,0,0,0]],D=Math.PI/180;let x=0,y=0;const ang=s=>(90+94*a-250*a*Math.pow(s,1.4))*D;
+  for(let i=1;i<=n;i++){const h=ang((i-.5)/n);x+=Math.cos(h);y-=Math.sin(h);up.push([x,y,ang(i/n),Math.pow(i/n,.4)])}up[0][2]=ang(0);
+  const c=[...up.slice(1).reverse().map(([x,y,h,m])=>[-x,-y,h,-m]),...up],k=10.5/Math.max(...c.map(q=>Math.max(Math.abs(q[0]),Math.abs(q[1])))),at=(q,d)=>{const s=(q[3]<0?-1:1)*d;return(16+q[0]*k+Math.cos(q[2]+Math.PI/2)*s).toFixed(1)+' '+(16+q[1]*k-Math.sin(q[2]+Math.PI/2)*s).toFixed(1)},wing=h=>'M'+h.map(q=>at(q,0)).join('L')+'L'+h.map(q=>at(q,5.6*Math.abs(q[3]*a))).reverse().join('L')+'Z';
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><clipPath id="c"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#c)"><path fill="#07331f" d="M0 0H32V32H0Z"/><path fill="#3c7a4f" d="${wing(c.slice(0,n+1))+wing(c.slice(n))}"/><path fill="none" stroke="#b9e284" stroke-width="3.9" d="M${c.map(q=>at(q,0)).join('L')}"/><circle cx="16" cy="16" r="2.7" fill="#07331f"/><circle cx="16" cy="16" r="1.75" fill="#f4ffe6"/></g></svg>`}
+function sway(){if(calm||!tab)return;const t0=performance.now(),me=++shake,f=()=>{if(me!==shake)return;const t=(performance.now()-t0)/1000;if(t>1.5){tab.href='icon.svg';return}tab.href='data:image/svg+xml,'+encodeURIComponent(icon(1-Math.exp(-4.4*t)*Math.cos(6.4*t)));setTimeout(f,60)};f()}
+
 /* ---------- PAGES ---------- */
 const PAGES=[...document.querySelectorAll('.page')],IDS=PAGES.map(p=>p.id),OLD={top:'home',education:'experience',skills:'experience',training:'experience',gallery:'projects'},TITLE=document.title;let out=null;
 const drawing=p=>{const d=p.querySelector('details[open][data-draw]');return d&&(!small||home)?d.dataset.draw:p.id==='services'?house():p.dataset.draw};
@@ -593,7 +603,7 @@ function go(id,first){const p=$(id);if(p===page)return;lock=0;if(wipe)settle();c
   document.querySelectorAll('#nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   document.querySelector('meta[name=theme-color]').content=PAPER[p.dataset.t];document.documentElement.style.background=PAPER[p.dataset.t];
   if(first||calm)settle();else{$('fill').style.background=PAPER[p.dataset.t];wipe={a:document.body.dataset.t,b:p.dataset.t,y:H,t:performance.now()};waterline(H);p.querySelector('h1').focus({preventScroll:true})}
-  if(W){home=nook();show(drawing(p),1)}}
+  if(W){home=nook();show(drawing(p),1)}sway()}
 const route=first=>{const h=location.hash.slice(1),id=OLD[h]||h;go(IDS.includes(id)?id:'home',first)};
 addEventListener('hashchange',()=>route());
 document.addEventListener('toggle',e=>{if(e.target.matches?.('details'))requestAnimationFrame(()=>{home=nook();show(drawing(page))})},true);
