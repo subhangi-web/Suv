@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Subhangi Das portfolio</title>
-<meta name="claude:search" content="Portfolio website of Subhangi Das, a civil engineer in Kathmandu: about, experience, education, skills, training, site photos and contact, plus services with a price calculator and a searchable STAAD.Pro shortcut sheet. Off-white page with serif headings and rose accents. Also known as a personal website or online CV.">
+<meta name="claude:search" content="Portfolio website of Subhangi Das, a civil engineer in Kathmandu: about, experience, education, skills, training, site photos and contact, plus a showcase of projects, automation and drafting, design code notes, services with a price calculator and a searchable STAAD.Pro shortcut sheet. Off-white page with serif headings and rose accents. Also known as a personal website or online CV.">
 <meta name="description" content="Portfolio of an Assistant Civil Engineer specializing in hydropower infrastructure.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap">
 <style>
@@ -20,7 +20,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px;align-items:center}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px;display:flex;gap:20px;align-items:center}
 .logo{font-size:21px;text-decoration:none;margin-right:auto;flex:none}.logo i{color:var(--rose);font-style:normal}
-.links{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}.links a{text-decoration:none;color:var(--soft);font-size:15px;padding:10px 0;flex:none}.links a:hover{color:var(--ink)}
+.links{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none}.links a{text-decoration:none;color:var(--soft);font-size:15px;padding:10px 0;flex:none}.links a:hover{color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}.chips span{background:var(--pink);color:#a3214d;font-size:14px;padding:4px 12px}
 .face{max-width:340px;margin:auto;box-shadow:16px 16px 0 var(--pink)}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:18px;margin-top:22px}.big{font-size:26px;display:block}
@@ -30,7 +30,7 @@ nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body id="top">
 
-<nav><a class="logo" href="#top">S<i>.</i>Das</a><div class="links"><a href="#about">About</a><a href="#services">Services</a><a href="#resources">Resources</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#training">Training</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div></nav>
+<nav><a class="logo" href="#top">S<i>.</i>Das</a><div class="links"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#codes">Codes</a><a href="#resources">Resources</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#training">Training</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div></nav>
 
 <!-- INTRO -->
 <section class="g2"><div>
@@ -61,6 +61,22 @@ nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid
 <section class="alt" id="services"><p class="tag">Services</p><h2>Work With Me</h2>
 <div class="shop"><form id="f"><div id="picks"></div><div class="num"><label for="qty"><span id="ql">Area of one floor (sq ft)</span><input id="qty" type="number" min="1" value="870"></label><label for="floors" id="fl">Number of floors<input id="floors" type="number" min="1" max="4" value="2"></label></div></form>
 <div class="bill"><p id="what"></p><p class="big" id="total" aria-live="polite"></p><p id="calc"></p><button class="btn p" id="copy" type="button">Copy my request</button><a class="btn" id="mail" href="mailto:imsuvh@gmail.com">Email my request</a><p>Send it to imsuvh@gmail.com or message @subhangitheengineer on TikTok.</p></div></div></section>
+
+<!-- PROJECTS, AUTOMATION, DRAFTING: items are in the WORK list in the script at the end of this file -->
+<style>
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 36px;align-items:start}
+.work svg{display:block;width:100%;height:auto;background:var(--pink);margin-bottom:18px}.work svg *{vector-effect:non-scaling-stroke}
+.work h3{font:400 26px/1.1 "DM Serif Display",Georgia,serif;margin-bottom:10px}.work .row b{display:block}.work .row span{display:block;color:var(--soft)}.work .row small{display:block;font-size:14px;color:#a3214d;font-weight:500;margin-top:4px}
+.codes{border-bottom:1px solid var(--line)}.code{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1.2fr);gap:4px 28px;border-top:1px solid var(--line);padding:16px 0;align-items:baseline}
+.code b{color:#a3214d;font-size:19px}.code details{grid-column:2/-1}.code summary{cursor:pointer;color:#a3214d;font-weight:500;padding:8px 0}.code pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;padding:14px}
+@media(max-width:720px){.work,.code{grid-template-columns:minmax(0,1fr)}.code details{grid-column:1}}
+</style>
+<section id="projects"><p class="tag">Projects</p><h2>What I Design, Automate and Draw</h2><div class="work" id="work"></div>
+<p class="soft" style="margin:24px 0 0;font-size:14px">The sketches are illustrations, not project drawings.</p></section>
+
+<!-- CODES: add your own notes in the CODES list in the script at the end of this file -->
+<section class="alt" id="codes"><p class="tag">Codes</p><h2 style="margin-bottom:12px">Codes I Use, in My Words</h2>
+<p class="soft" style="margin-bottom:28px">The design codes I reach for most, and what I open each one for. I'm adding my own notes to them over time.</p><div class="codes" id="codelist"></div></section>
 
 <!-- RESOURCES: shortcuts and links are lists in the script at the end of this file -->
 <style>
@@ -150,5 +166,30 @@ $('cats').innerHTML=['All',...new Set(K.map(k=>k[0]))].map(c=>`<button type="but
 $('more').innerHTML=G.map(([t,n,u])=>`<div><a href="${u}">${t}</a><span>${n}</span></div>`).join('');
 function keys(){const q=$('find').value.trim().toLowerCase(),l=K.filter(k=>(cat==='All'||k[0]===cat)&&k.join(' ').toLowerCase().includes(q));$('keys').innerHTML=l.map(k=>`<li><span>${k[1]}</span><kbd>${k[2]}</kbd></li>`).join('');$('none').hidden=l.length>0}
 $('find').oninput=keys;$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;for(const x of $('cats').children)x.setAttribute('aria-pressed',x===b);keys()};keys();
+// PROJECTS: add an item as ['Name','What you did','Tools']
+const D=(c,b)=>`<svg viewBox="0 0 320 180" role="img" aria-label="${c}" fill="none" stroke="#282621" stroke-width="2">${b}</svg>`;
+const WORK=[
+['Structural design',D('Sketch of a T-girder bridge section','<path d="M30 52H290V66H252L246 72V128H254V140H222V128H230V72L224 66H176L170 72V128H178V140H142V128H150V72L144 66H96L90 72V128H98V140H66V128H74V72L68 66H30Z" fill="#fff"/><path d="M30 52V36H42V52M278 52V36H290V52" fill="#fff"/><g stroke="#c0305f"><path d="M40 57H280M71 134H93M147 134H173M227 134H249"/></g>'),[
+['30 m RCC T-girder bridge','Final year project: deck slab, girders, abutments and foundation for a single-lane bridge.','IRC 6, IRC 112, IRC 78'],
+['Two-floor (G+1) house','STAAD.Pro frame model of a 7.96 m × 10.16 m home, with earthquake load combinations.','STAAD.Pro, IS 456, IS 1893'],
+['Gravity walls and fish ladder','Checks for overturning, sliding and bearing, including water and earthquake loads.','IS 456, IS 875, IS 1893']]],
+['Automation',D('Sketch of a spreadsheet feeding a frame model','<path d="M24 36H138V144H24ZM24 63H138M24 90H138M24 117H138M62 36V144M100 36V144" fill="#fff"/><path d="M62 63H100V90H62Z" fill="#c0305f" stroke="none"/><path d="M152 90H190M180 80L191 90L180 100" stroke="#c0305f" stroke-width="3"/><path d="M208 146V44H292V146M208 95H292M250 44V146M198 146H218M240 146H260M282 146H302"/>'),[
+['Building load calculator','Excel workbook that works out house loads step by step, down to each column.','Excel, IS 875, IS 456'],
+['Ready-to-run STAAD input','A complete input file with load cases and earthquake combinations written out, so less is clicked by hand.','STAAD.Pro, IS 1893:2016']]],
+['Drafting',D('Sketch of beam reinforcement','<path d="M24 58H296V122H24Z" fill="#fff"/><path d="M34 68H286M34 112H286" stroke="#c0305f" stroke-width="3"/><path d="'+[40,52,64,76,88,112,136,160,184,208,232,244,256,268,280].map(x=>`M${x} 65V115`).join('')+'"/><path d="M24 146H296M24 139V153M296 139V153M110 122V139M210 122V139" stroke-width="1.5"/>'),[
+['RCC reinforcement drawings','Powerhouse structures, fish ladder, and inlet and sluice gates.','AutoCAD, Revit'],
+['Layouts and excavation profiles','Contours, alignments, cross-sections and slope analysis.','Civil 3D'],
+['Truss and bridge details','Truss detailing, plus girder, deck slab and abutment reinforcement.','AutoCAD']]]];
+$('work').innerHTML=WORK.map(([t,g,l])=>`<div>${g}<h3>${t}</h3>${l.map(([n,d,u])=>`<div class="row"><b>${n}</b><span>${d}</span><small>${u}</small></div>`).join('')}</div>`).join('');
+// CODES: ['Code','What it covers','What I use it for','MY NOTE']. Put your note in the last quotes (use \n for a new line). An "Open my note" button then appears by itself.
+const CODES=[
+['IS 456','Plain and reinforced concrete','Beams, columns, slabs and footings',''],
+['IS 875','Design loads','Dead, live and wind loads on buildings',''],
+['IS 1893','Earthquake-resistant design','Earthquake forces and load combinations',''],
+['IS 800','Steel construction','Checking steel frames and trusses',''],
+['NBC 105','Seismic design in Nepal','Earthquake design for buildings in Nepal',''],
+['IRC 112','Concrete road bridges','Girders, deck slabs and abutments','']];
+$('codelist').innerHTML=CODES.map(([c,t,u],i)=>`<div class="code"><b>${c}</b><span>${t}</span><span class="soft">${u}</span>${CODES[i][3]?'<details><summary>Open my note</summary><pre></pre></details>':''}</div>`).join('');
+[...$('codelist').querySelectorAll('pre')].forEach((p,i)=>p.textContent=CODES.filter(c=>c[3])[i][3]);
 const h=window.claude?.hot;h?.snapshot?.(()=>({s:cur(),q:$('qty').value,f:$('floors').value}));h?.ready?.(d=>{if(!d?.s)return;$('s-'+d.s).checked=true;$('qty').value=d.q;$('floors').value=d.f;go()});
 }</script></body></html>
