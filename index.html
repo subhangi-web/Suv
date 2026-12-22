@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Subhangi Das — Civil Engineer Portfolio</title>
-<meta name="claude:search" content="Portfolio website of Subhangi Das, a civil engineer in Kathmandu. Each menu item opens its own full-screen page: about, experience, services with a price calculator, projects with photos, design codes, STAAD.Pro shortcuts and a contact page with a message form. One moving line drawing rebuilds itself on every page, from a building frame to a portrait, on deep green, lime and pale green. Also known as a personal website or online CV.">
+<meta name="claude:search" content="Portfolio website of Subhangi Das, a civil engineer in Kathmandu. Each menu item opens its own full-screen page: about, experience, services with a price calculator, projects with photos, design codes, STAAD.Pro shortcuts, lessons from structural failures with engineering magazines and research papers, famous structures and scientists, and a contact page with a message form. One moving line drawing rebuilds itself on every page, from a building frame to a portrait, on deep green, lime and pale green. Also known as a personal website or online CV.">
 <meta name="description" content="Portfolio of an Assistant Civil Engineer specializing in hydropower infrastructure.">
 <meta name="theme-color" content="#07331f">
 <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
@@ -73,9 +73,9 @@ pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
 #find{width:100%;font:300 28px/1.2 "SD Display",system-ui,sans-serif;font-stretch:112%;padding:8px 0 12px;border:0;border-bottom:1.5px solid var(--fg);border-radius:0;background:none;color:var(--fg)}#find::placeholder{color:var(--soft);opacity:1}
 #cats{display:flex;flex-wrap:wrap;gap:4px 24px;margin:12px 0 18px}#cats button{font:inherit;padding:10px 0;border:0;border-bottom:1.5px solid transparent;background:none;color:var(--soft);cursor:pointer}#cats [aria-pressed=true]{color:var(--fg);border-color:currentColor}
 #keys{list-style:none;padding:0;margin-bottom:22px}#keys li{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0;padding:11px 0;border-top:1px solid var(--rule)}#keys li:last-child{border-bottom:1px solid var(--rule)}kbd{font:500 15px "SD Text",system-ui,sans-serif;white-space:nowrap}
-.guides{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}.guides span{display:block;color:var(--soft)}[hidden]{display:none!important}
+.guides{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}.guides span{display:block;color:var(--soft)}.more{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:16px}[hidden]{display:none!important}
 @media(max-width:1099px){#nav{gap:18px}#about{grid-template-columns:36% 1fr;grid-template-rows:1fr auto}#about h1{align-self:end}#about .note{grid-row:2;justify-self:start;margin-top:18px}.work{gap:0 36px}}
-@media(max-width:919px){#menu{display:block;font:inherit;font-weight:500;padding:11px 0;border:0;background:none;color:inherit;cursor:pointer}
+@media(max-width:979px){#menu{display:block;font:inherit;font-weight:500;padding:11px 0;border:0;background:none;color:inherit;cursor:pointer}
 #nav{display:none;position:fixed;inset:0;z-index:-1;background:var(--bg);flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:0;padding:84px var(--pad) 28px;overflow:auto}.open #nav{display:flex}
 #nav a,#nav .home,#nav .btn{display:block;width:100%;font:300 clamp(28px,5.4svh,40px)/1.15 "SD Display",system-ui,sans-serif;font-stretch:125%;padding:9px 0!important;background:none;color:inherit;clip-path:none}#nav a:not(.btn){border:0}#nav [aria-current]{text-decoration:underline;text-decoration-thickness:1.5px}}
 /* phones and upright tablets */
@@ -92,7 +92,7 @@ summary{grid-template-columns:minmax(0,1fr) 15px;font-size:19px}summary small{gr
 <div id="fill"></div><canvas id="draw" aria-hidden="true"></canvas>
 <header id="bar"><a class="logo" href="#home" aria-label="Subhangi Das, home page">S.Das</a>
 <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="Pages"><a class="home" href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#codes">Codes</a><a href="#resources">Resources</a><a class="btn" href="#contact">Contact</a></nav></header>
+<nav id="nav" aria-label="Pages"><a class="home" href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#codes">Codes</a><a href="#resources">Resources</a><a href="#lessons">Lessons</a><a href="#wonders">Wonders</a><a class="btn" href="#contact">Contact</a></nav></header>
 <main>
 
 <!-- HOME: one screen -->
@@ -175,6 +175,21 @@ summary{grid-template-columns:minmax(0,1fr) 15px;font-size:19px}summary small{gr
 <ul id="keys"></ul><p id="none" hidden>No shortcut found. Try another word, or check the full list below.</p>
 <p>Selected from Bentley's STAAD.Pro Help. <a href="https://docs.bentley.com/LiveContent/web/STAAD.Pro%20Help-v21/en/GUID-8E9DAF27-0814-4E8E-94D2-F1204A222EDD.html">See the full official list</a>. Keys can differ between versions.</p>
 <h2>Official guides worth saving</h2><div class="guides" id="more"></div>
+<a class="next" href="#lessons">Next<span>Lessons</span></a></div></section>
+
+<!-- LESSONS: failures to learn from, magazines, and research papers. The lists are in the script at the end of this file -->
+<section class="page work" id="lessons" data-t="mist" data-draw="strut"><div class="head"><h1 tabindex="-1">Lessons</h1></div><div class="side">
+<h2>Failures worth studying, for juniors and for me</h2><div id="faillist"></div>
+<h2>Magazines and sites to come back to</h2><div class="guides" id="mags"></div>
+<h2>Research papers I’ve studied</h2><div id="paperlist"></div>
+<p class="soft" style="margin-top:14px">I share what I learn on <a href="https://substack.com/@helluolibrorum1">Substack</a>.</p>
+<a class="next" href="#wonders">Next<span>Wonders</span></a></div></section>
+
+<!-- WONDERS: beautiful structures, then scientists. The lists are in the script at the end of this file -->
+<section class="page work" id="wonders" data-t="pine" data-draw="jewel"><div class="head"><h1 tabindex="-1">Wonders</h1></div><div class="side">
+<h2>The world’s most beautiful structures, and why they stand</h2><div id="wonderlist"></div>
+<h2>Scientists who changed the world</h2><div id="mindlist"></div>
+<p class="soft" style="margin-top:14px">Open a row to see its drawing. The drawings are illustrations, not to scale.</p>
 <a class="next" href="#contact">Next<span>Contact</span></a></div></section>
 
 <!-- CONTACT: messages go to Netlify Forms, which emails them on. The phone number is left out on purpose -->
@@ -228,7 +243,49 @@ const K=[['Model','Run the analysis','Ctrl + F5'],['Model','Group the selected p
 const B0='https://docs.bentley.com/LiveContent/web/STAAD.Pro%20Help-v21/en/';
 const G=[['Tutorials','Learn by building models',B0+'GUID-5540BACD-468C-4F26-8FC8-18A58C126F72.html'],['Modeling','Set up geometry and supports',B0+'GUID-172EF5F0-7E45-4424-B803-FC8E2E00F0D8.html'],['Verification examples','Compare results with known answers',B0+'GUID-8C62E6A3-4470-4E9E-92DB-4878EB27DF9D.html'],['Command reference','Look up input file commands',B0+'STD_COMMANDS_SECTION.html']];
 
+// LESSONS FROM FAILURES: ['Name','Place, year','What happened','The lesson','Article title','Who published it','Link','drawing']
+const FAIL=[
+['Nicoll Highway','Singapore, 2004','The steel supports of a deep tunnel excavation gave way. Four people died.','Check the software with a hand calculation. Design temporary works as carefully as permanent ones, and stop work when warning signs appear.','Revisiting Lessons Learned from the Nicoll Highway Collapse','STRUCTURE magazine','https://www.structuremag.org/article/revisiting-lessons-learned-from-the-nicoll-highway-collapse/','strut'],
+['Gorkha earthquake','Nepal, 2015','In concrete buildings, one of the most common failures began at the open ground floor: shops and parking below, brick walls above.','Don’t leave the ground floor weaker than the floors above. Keep columns stronger than beams, and stirrups close together.','Common structural and construction deficiencies of Nepalese buildings','Free research paper, 2016','https://link.springer.com/article/10.1007/s41062-016-0001-3','soft'],
+['Hyatt Regency walkways','Kansas City, 1981','One long hanger rod was changed to two shorter ones. That doubled the load on a single connection, and two walkways fell. 114 people died.','Recheck every small change, and follow the load through each connection.','Hyatt Regency Skywalk Collapse Remembered','STRUCTURE magazine','https://www.structuremag.org/article/hyatt-regency-skywalk-collapse-remembered/','hang'],
+['FIU footbridge','Miami, 2018','The design overestimated the strength of one joint. Cracks grew there for days before the bridge fell onto the road. Six people died.','Growing cracks mean stop, and close the road. Have someone independent check the design.','Deadly Miami Pedestrian Bridge Collapse','STRUCTURE magazine','https://www.structuremag.org/article/deadly-miami-pedestrian-bridge-collapse/','node'],
+['Oroville Dam spillway','California, 2017','Water got through joints and cracks in the concrete chute, built up pressure underneath and lifted the slab. Nearly 190,000 people had to leave home.','Years of good service don’t prove a structure is safe. Check the joints, the drains and the rock below.','Oroville Dam (California, 2017)','DamFailures.org','https://damfailures.org/case-study/oroville-dam-california-2017','chute'],
+['Tacoma Narrows Bridge','USA, 1940','The deck was so slim and flexible that the wind twisted it until it broke.','Strength is not enough. Check how a light, flexible structure moves in the wind.','Lessons from the failure of a great machine','Washington State Department of Transportation','https://wsdot.wa.gov/tnbhistory/bridges-failure.htm','gallop']];
+// MAGAZINES AND SITES: ['Name','Short note','Link']
+const MAGS=[
+['STRUCTURE','Articles by practising structural engineers','https://www.structuremag.org/'],
+['CROSS','Safety reports from real projects, names removed','https://www.cross-safety.org/uk'],
+['DamFailures.org','Why dams failed, and what we learned','https://damfailures.org/'],
+['International Water Power','Hydropower and dam news','https://www.waterpowermagazine.com/'],
+['e-mosty','Bridge magazine, four issues a year','https://e-mosty.cz/'],
+['Structurae','A database of structures around the world','https://structurae.net/en/']];
+// RESEARCH PAPERS I'VE STUDIED: ['Short name','Year','Full title','Authors','Journal',['What I learned','one line each'],'Link to the paper','Link to my notes, or leave empty','drawing']
+const PAPERS=[
+['Rocking steel bridge piers','2018','Analytical Prediction and Finite-Element Simulation of the Lateral Response of Rocking Steel Bridge Piers with Energy-Dissipating Steel Bars','Ahmad Rahmzadeh, M. Shahria Alam and Robert Tremblay','Journal of Structural Engineering, ASCE',['A pier that can lift and rock in an earthquake avoids the severe damage a fixed one takes.','Seismic-resistant doesn’t mean immune. The aim is no collapse and controlled damage.','A plastic hinge is permanent damage, like a bent paperclip.','Tensioned cables pull the pier upright again, and sacrificial steel bars absorb the shock.'],'https://doi.org/10.1061/(ASCE)ST.1943-541X.0002216','https://substack.com/@helluolibrorum1/note/c-374117952','rock']];
+// WONDERS: ['Name','Place, year','What makes it special','Who made it','Where to read more','Link','drawing']
+const WONDERS=[
+['Jewel Changi Airport','Singapore, 2019','A steel and glass roof shaped like a ring, 200 m across at its widest. It rests on the outer edge of the building and on 14 tree-shaped columns. The middle dips down and lets a 40 m waterfall drop through.','Safdie Architects, BuroHappold and RSP','Engineering an Icon, STRUCTURE magazine','https://www.structuremag.org/article/engineering-an-icon/','jewel'],
+['Nyatapola Temple','Bhaktapur, 1702','Five roofs above a stepped base with five levels, 33 m high. Built of brick and timber in about six months, it has stood through four major earthquakes, including 2015.','Built for King Bhupatindra Malla','Nyatapola Temple, Wikipedia','https://en.wikipedia.org/wiki/Nyatapola_Temple','pagoda'],
+['Sagrada Família','Barcelona, since 1882','Inside, the stone columns lean and branch like trees. They carry the weight of the vaults down to the ground, so the church needs no flying buttresses.','Antoni Gaudí','The columns explained, Sagrada Família blog','https://blog.sagradafamilia.org/en/columnes-sagrada-familia-geometria-mecanica-materials-bosc-pedra/','forest'],
+['Sydney Opera House','Australia, 1973','Every roof shell is cut from the same imaginary sphere. That one idea let the ribs be cast in repeated pieces and lifted into place.','Jørn Utzon and Ove Arup & Partners','The spherical solution, Sydney Opera House','https://www.sydneyoperahouse.com/our-story/the-spherical-solution','shells'],
+['Eiffel Tower','Paris, 1889','330 m of wrought iron: 18,038 parts and 2.5 million rivets. The legs curve inwards as they rise, a shape worked out to stand up to the wind.','Gustave Eiffel, Maurice Koechlin, Émile Nouguier and Stephen Sauvestre','Key figures, Eiffel Tower','https://www.toureiffel.paris/en/the-monument/key-figures','eiffel'],
+['Millau Viaduct','France, 2004','A road 2.46 km long that touches the valley at only seven points. The tallest pier is 245 m, and cables from seven masts hold up the thin steel deck.','Michel Virlogeux and Norman Foster','Millau Viaduct, Institution of Civil Engineers','https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/millau-viaduct','viaduct'],
+['Burj Khalifa','Dubai, 2010','Three wings grow out of a six-sided core, and each wing props up the other two. This idea, called a buttressed core, made it possible to reach 828 m.','Bill Baker and SOM','A Tall Adventure, International Code Council','https://www.iccsafe.org/building-safety-journal/bsj-technical/a-tall-adventure-the-burj-khalifa-the-worlds-tallest-structure/','burj'],
+['Pantheon','Rome, about AD 125','A concrete dome 43 m across with no steel in it, standing for about 1,900 years. It gets thinner and lighter towards the open eye at the top.','Built under Emperor Hadrian','The dome, MIT','https://web.mit.edu/21h.405/www/Pantheon/Pantheon/Dome.html','pantheon']];
+// SCIENTISTS: ['Name','Years','What they gave us','Where to read more','Link','drawing']
+const MINDS=[
+['Nikola Tesla','1856–1943','Invented the induction motor, driven by a rotating magnetic field, and helped make alternating current the way we send power. It is how hydropower leaves the plant today.','National Inventors Hall of Fame','https://www.invent.org/inductees/nikola-tesla','coil'],
+['Richard Feynman','1918–1988','Drew simple pictures, now called Feynman diagrams, that made the physics of light and electrons easier to work out, and shared the 1965 Nobel Prize. In 1986 a glass of ice water helped him show why the Challenger shuttle was lost: its rubber seals had stiffened in the cold.','The Nobel Prize','https://www.nobelprize.org/prizes/physics/1965/feynman/facts/','quanta'],
+['James Clerk Maxwell','1831–1879','Showed that electricity, magnetism and light belong to one theory. Structural engineers use him too: his 1864 work on frames gave us a way to count truss bars, and the reciprocal theorem for deflections.','James Clerk Maxwell Foundation','https://www.clerkmaxwellfoundation.org/','wave'],
+['Marie Curie','1867–1934','Discovered polonium and radium with her husband Pierre. She was the first person to win two Nobel Prizes: physics in 1903 and chemistry in 1911.','The Nobel Prize','https://www.nobelprize.org/prizes/physics/1903/marie-curie/facts/','atom']];
+
 /* ---------- LISTS ---------- */
+const row=(group,draw,name,side,body)=>`<details name="${group}" data-draw="${draw}"><summary>${name}<small>${side}</small></summary><div>${body}</div></details>`;
+$('faillist').innerHTML=FAIL.map(([n,p,h,l,t,w,u,d])=>row('fail',d,n,p,`<p>${h}</p><p><b>Lesson:</b> ${l}</p><p><a href="${u}">${t}</a><br><span class="soft">${w}</span></p>`)).join('');
+$('mags').innerHTML=MAGS.map(([t,n,u])=>`<div><a href="${u}">${t}</a><span>${n}</span></div>`).join('');
+$('paperlist').innerHTML=PAPERS.map(([n,y,t,a,j,l,u,m,d])=>row('fail',d,n,y,`<p>${t}<br><span class="soft">${a}. ${j}</span></p><p><b>What I learned</b></p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="more"><a href="${u}">Read the paper</a>${m?`<a href="${m}">My notes on Substack</a>`:''}</p>`)).join('');
+$('wonderlist').innerHTML=WONDERS.map(([n,p,t,w,r,u,d])=>row('wonder',d,n,p,`<p>${t}</p><p class="soft">${w}</p><p><a href="${u}">${r}</a></p>`)).join('');
+$('mindlist').innerHTML=MINDS.map(([n,y,t,r,u,d])=>row('wonder',d,n,y,`<p>${t}</p><p><a href="${u}">${r}</a></p>`)).join('');
 $('work').innerHTML=WORK.map(([t,l])=>`<h2>${t}</h2>`+l.map(([n,d,u,w])=>`<details name="work" data-draw="${w}"><summary>${n}</summary><div><p>${d}</p><p class="soft">${u}</p></div></details>`).join('')).join('');
 $('codelist').innerHTML=CODES.map(([c,t,u,m,w])=>`<details name="code" data-draw="${w}"><summary>${c}<small>${t}</small></summary><div><p>${u}</p>${m?'<pre></pre>':''}</div></details>`).join('');
 {const notes=CODES.filter(c=>c[3]);$('codelist').querySelectorAll('pre').forEach((p,i)=>p.textContent=notes[i][3])}
@@ -306,7 +363,139 @@ joint:{yaw:-.7,pitch:.2,f(L,B,P){const I=(b,d,t,w)=>[[-b,-d],[b,-d],[b,-d+t],[w,
   for(const y of[-3.4,3.4])P(c.map(([x,z])=>[x,y,z]),1,1);for(const[x,z]of c)L([x,-3.4,z],[x,3.4,z],.9);
   for(const s of[1,-1]){const z0=.85*s,z1=z0+.18*s,z2=4.6*s;for(const z of[z1,z2])P(b.map(([x,y])=>[x,y,z]),1,1);for(const[x,y]of b)L([x,y,z1],[x,y,z2],.9);B(-.68,-1.35,Math.min(z0,z1),1.36,2.7,.18,.9);
     for(const x of[-.4,.4])for(const y of[-1.15,-.6,.6,1.15]){const h=[];for(let k=0;k<6;k++)h.push([x+.12*Math.cos(k*Math.PI/3),y+.12*Math.sin(k*Math.PI/3)]);P(h.map(q=>[...q,z1]),.8,1);P(h.map(q=>[...q,z1+.14*s]),.8,1);for(const q of h)L([...q,z1],[...q,z1+.14*s],.5)}}
-  for(const y of[-.88,.88])for(const x of[-.75,.07])P([[x,y,-.69],[x+.68,y,-.69],[x+.68,y,.69],[x,y,.69]],.7,1)}}};
+  for(const y of[-.88,.88])for(const x of[-.75,.07])P([[x,y,-.69],[x+.68,y,-.69],[x+.68,y,.69],[x,y,.69]],.7,1)}},
+// drawings for LESSONS
+strut:{yaw:-.6,pitch:.3,f(L,B,P,A){const W=11,D=10.5,S=18;
+  for(const s of[0,1]){const x=s?W:-.7,o=s?1:-1,e=s?W+.7:-.7;B(x,-D-2.4,0,.7,D+2.4,S,.9);P([[e,0,0],[e+o*4,0,0],[e+o*4,0,S],[e,0,S]],.6);for(let z=1.5;z<S;z+=1.5)L([e,0,z],[e+o*4,0,z],.25);for(let y=-1;y>-D;y-=1.55)A([e+o*(.9-y*.27),y,S],[e+o*.25,y,S],.2)}
+  P([[0,-D,0],[W,-D,0],[W,-D,S],[0,-D,S]],.6,1);
+  [-1,-3.6,-6.2,-8.8].forEach((y,k)=>{for(const x of[0,W-.4])B(x,y-.3,0,.4,.6,S,.7);for(let i=0;i<6;i++){const z=1.5+i*3,d=k>2&&i>2?(i-2)*.75:0;for(const a of[-.22,.22])for(const b of[-.22,.22])L([.4,y+a,z+b],[W-.4-d*.12,y+a-d,z+b],.8)}});
+  for(let z=3;z<S;z+=6)B(W/2-.2,-D-1.4,z-.2,.4,D+1.4,.4,.5)}},
+hang:{yaw:-.62,pitch:.13,f(L,B,P){const N=11;B(-1.9,4,-.5,3.8,.45,N+1,.6);
+  for(const y of[0,-4.4]){for(const x of[-1.15,.95])B(x,y,-.8,.2,.34,N+1.6,.6);B(-1.2,y+.34,-.8,2.4,.14,N+1.6,.9);for(let z=-.4;z<N+.8;z+=.6)L([-1.2,y+.48,z],[1.2,y+.48,z],.25);
+    for(const x of[-1.2,1.2]){for(const h of[1.05,1.6])L([x,y+h,-.8],[x,y+h,N+.8],h>1.5?.9:.5);for(let z=-.8;z<=N+.8;z+=1.05)L([x,y+.48,z],[x,y+1.6,z],.5)}
+    for(const z of[0,N/2,N])B(-1.75,y-.36,z-.17,3.5,.36,.34,1.2)}
+  const nut=(x,y,z)=>{const h=[];for(let k=0;k<6;k++)h.push([x+.15*Math.cos(k*Math.PI/3),z+.15*Math.sin(k*Math.PI/3)]);for(const v of[y,y+.16])P(h.map(q=>[q[0],v,q[1]]),1,1)};
+  for(const z of[0,N/2,N])for(const s of[-1,1]){L([s*1.6,4.4,z],[s*1.6,-.52,z],1.5);nut(s*1.6,-.52,z);L([s*1.36,.2,z],[s*1.36,-4.92,z],1.5);nut(s*1.36,0,z);nut(s*1.36,-4.92,z)}}},
+node:{yaw:-.62,pitch:.16,f(L,B,P){const E=53,b=[1.5,12,22,31.5,41.5,51.3],t=[1.5,7,17,26.5,36.5,46,51.3],M=(x,u)=>{for(const z of[-.4,.4])for(const d of[-.35,.35])L([x+d,0,z],[u+d,5.4,z],1)};
+  B(0,-.7,-4.8,E,.7,9.6,1);B(0,5.4,-2.5,E,.35,5,1);for(let x=2;x<E;x+=2){L([x,0,-4.8],[x,0,4.8],.25);L([x,5.75,-2.5],[x,5.75,2.5],.25)}
+  for(const z of[-4.6,4.6]){L([0,1.2,z],[E,1.2,z],.7);for(let x=0;x<=E;x+=2.65)L([x,0,z],[x,1.2,z],.4)}
+  b.forEach((x,i)=>{M(x,t[i]);M(x,t[i+1])});
+  for(const x of[-1.4,E-1.2]){B(x,-6.4,-3,2.6,5.7,6,.8);B(x-.8,-7.2,-4,4.2,.8,8,.6)}
+  for(const z of[.5])for(const c of[[[48.2,2.2],[48.9,1.7],[48.8,1.3],[49.6,.9],[49.5,.4],[50.2,0],[50.1,-.4],[50.8,-.7]],[[49.7,2.6],[50.1,2],[49.9,1.6],[50.5,1.1],[50.4,.6],[51,.2]],[[47.5,-.1],[48.3,-.35],[48.9,-.2],[49.6,-.5]]])P(c.map(([x,y])=>[x,y,z]),1.9)}},
+chute:{yaw:-.72,pitch:.36,f(L,B,P,A){const s=x=>x<4?0:-(x-4)*.42,U=31,q=[0,3,6,9];
+  for(const z of q)P([[0,0,z],[4,0,z],[U,s(U),z]],.7);for(let x=4;x<=U;x+=3)L([x,s(x),0],[x,s(x),9],.55);
+  for(const z of[0,9]){P([[4,1.6,z],[U,s(U)+1.6,z]],.9);for(let x=4;x<=U;x+=1.5)L([x,s(x),z],[x,s(x)+1.6,z],.45)}
+  for(const z of q)B(-3,-1.2,z-.3,7,6.2,.6,.8);B(-3,5,-.9,3.2,.4,10.8,.9);
+  for(let i=0;i<3;i++){const a=[];for(let k=0;k<=5;k++)a.push([1.9-1.5*Math.cos((k-2.2)*.3),2.1+2.1*Math.sin((k-2.2)*.3)]);for(const z of[q[i]+.3,q[i+1]-.3])P(a.map(([x,y])=>[x,y,z]),.8);for(const[x,y]of a)L([x,y,q[i]+.3],[x,y,q[i+1]-.3],.5)}
+  // one slab lifted by the water under it
+  const a=16,c=19,h=2.1;for(const[u,v]of[[3,3],[6,6]]){P([[a,s(a),u],[a,s(a)-1.1,u],[c,s(c)-1.1,u],[c,s(c),u]],.8);P([[a+.15,s(a)+h,u],[c,s(c)+.2,u],[c,s(c)-.12,u],[a+.05,s(a)+h-.32,u]],1.4,1)}
+  L([a,s(a)-1.1,3],[a,s(a)-1.1,6],.8);L([c,s(c)-1.1,3],[c,s(c)-1.1,6],.8);for(const[x,y]of[[a+.15,s(a)+h],[a+.05,s(a)+h-.32],[c,s(c)+.2],[c,s(c)-.12]])L([x,y,3],[x,y,6],1.4);
+  for(const z of[3.6,4.5,5.4])A([a+.7,s(a)-1.9,z],[a+.7,s(a)+1,z],.26);
+  for(const z of[.8,1.7,3.5,4.5,5.5,7.3,8.2])for(let x=4.4+z%1.3;x<15.4;x+=2.4)L([x,s(x)+.25,z],[x+1.5,s(x+1.5)+.25,z],.5)}},
+gallop:{yaw:-.72,pitch:.22,f(L,B,P,A){const S=12,E=17,w=1.7,h=4.8,t=x=>Math.abs(x)<S?.66*Math.sin(Math.PI*x/S):0,e=(x,s,d=0)=>[x,s*w*Math.sin(t(x))-d*Math.cos(t(x)),s*w*Math.cos(t(x))+d*Math.sin(t(x))],c=x=>Math.abs(x)<S?.35+(h-.35)*(x/S)**2:h*(E-Math.abs(x))/(E-S);
+  for(let x=-E;x<E;x+=.5){for(const s of[-1,1]){L(e(x,s),e(x+.5,s),1);L(e(x,s,.42),e(x+.5,s,.42),.8);L([x,c(x),s*w],[x+.5,c(x+.5),s*w],1.1);if(x%1===0){L([x,c(x),s*w],e(x,s),.35);L(e(x,s),e(x,s,.42),.5)}}L(e(x,1),e(x,-1),.4);if(x%1===0)L(e(x,1,.42),e(x,-1,.42),.35)}
+  for(const x of[-S,S]){for(const s of[-1,1])B(x-.17,-4.2,s*w-.17,.34,h+4.4,.34,.9);for(const y of[4.5,2.7,-1.6])for(const d of[0,.4])L([x,y-d,-w],[x,y-d,w],.9);L([x,2.7,-w],[x,4.1,w],.6);L([x,4.1,-w],[x,2.7,w],.6);B(x-.8,-5,-2.7,1.6,.8,5.4,.7)}
+  for(const x of[-6,0,6])A([x,0,6],[x,0,3.4],.28)}},
+soft:{yaw:-.62,pitch:.17,f(L,B,P,A){const X=[0,3.6,7.2],Z=[0,3.4,6.8],h=3,o=1.25,c=.17;
+  for(const x of X)for(const z of Z){for(const a of[-c,c])for(const b of[-c,c])L([x+a,0,z+b],[x+o+a,h,z+b],.9);B(x-.45,-.35,z-.45,.9,.35,.9,.5);L([x+o,h,z],[x+o,4*h,z],.8);
+    if(z>5||x>7)for(const[u,y]of[[x,0],[x+o,h]])for(const k of[-1,1])L([u-.42,y-.42*k,z+.02],[u+.42,y+.42*k,z+.02],1.6)}
+  for(let k=1;k<5;k++)B(o-.7,k*h,-.7,8.6,.2,8.2,.9);
+  for(let k=1;k<4;k++){const y=k*h+.2;for(let i=0;i<2;i++){const x=X[i]+o,z=Z[i];for(let v=.35;v<2.8;v+=.35){const g=v>.9&&v<2.2;for(const[a,b]of g?[[.1,1.05],[2.55,3.5]]:[[.1,3.5]])L([x+a,y+v,6.8],[x+b,y+v,6.8],.35);for(const[a,b]of g?[[.1,1],[2.4,3.3]]:[[.1,3.3]])L([X[2]+o,y+v,z+a],[X[2]+o,y+v,z+b],.35)}
+    P([[x+1.05,y+.9,6.8],[x+2.55,y+.9,6.8],[x+2.55,y+2.2,6.8],[x+1.05,y+2.2,6.8]],.7,1);P([[X[2]+o,y+.9,z+1],[X[2]+o,y+.9,z+2.4],[X[2]+o,y+2.2,z+2.4],[X[2]+o,y+2.2,z+1]],.7,1)}}
+  A([-1.2,-.7,6.8],[-3.4,-.7,6.8],.36);A([8.6,-.7,6.8],[10.8,-.7,6.8],.36)}},
+rock:{yaw:-.62,pitch:.14,f(L,B,P,A){const a=.13,p=1.15,T=([x,y,z])=>[p+(x-p)*Math.cos(a)+y*Math.sin(a),(p-x)*Math.sin(a)+y*Math.cos(a),z],TB=(x,y,z,w,h,d,t)=>{const c=[[x,z],[x+w,z],[x+w,z+d],[x,z+d]];for(const v of[y,y+h])P(c.map(([i,j])=>T([i,v,j])),t,1);for(const[i,j]of c)L(T([i,y,j]),T([i,y+h,j]),t)},n=18,R=y=>Array.from({length:n},(_,i)=>T([.66*Math.cos(i/n*2*Math.PI),y,.66*Math.sin(i/n*2*Math.PI)]));
+  B(-2.4,-1.7,-2.4,4.8,1.7,4.8,1);TB(-1.15,0,-1.15,2.3,.16,2.3,1.1);const lo=R(.16),hi=R(7.4);for(const y of[.16,1.6,3.1,4.6,6.1,7.4])P(R(y),.7,1);lo.forEach((q,i)=>L(q,hi[i],.6));
+  TB(-1.3,7.4,-2.7,2.6,.8,5.4,.9);for(const z of[-2.3,-.75,.75,2.3])TB(-4.6,8.2,z-.2,9.2,.8,.4,.6);TB(-4.6,9,-3.1,9.2,.3,6.2,.9);
+  L([0,-1.7,0],T([0,8.2,0]),2);for(const x of[-.98,.98])for(const z of[-.5,.5]){L([x,-1,z],T([x,1.3,z]),1.7);TB(x-.14,1.3,z-.14,.28,.3,.28,.9)}
+  A([-7.4,9.2,0],[-5.2,9.2,0],.4)}},
+// drawings for WONDERS
+jewel:{yaw:-.5,pitch:.44,f(L,B,P){const N=42,M=13,PI=Math.PI,pt=(h,r,y)=>[1.16*r*Math.cos(h)+.1*(1-r),y,.94*r*Math.sin(h)],p=(i,j)=>{const f=PI*.955*j/M;return pt(2*PI*(i+j/2)/N,.56+.44*Math.cos(f),.4*Math.sin(f))},ring=(r,y,w,n=48)=>P(Array.from({length:n},(_,i)=>pt(2*PI*i/n,r,y)),w,1),top=r=>.4*Math.sqrt(1-((r-.56)/.44)**2);
+  for(let i=0;i<N;i++)for(let j=0;j<=M;j++){L(p(i,j),p(i+1,j),j%M?.4:1);if(j<M){L(p(i,j),p(i,j+1),.5);L(p(i,j),p(i-1,j+1),.5)}}
+  for(let i=0;i<N;i+=2){const h=2*PI*i/N;L(pt(h,1,0),pt(h,1,-.3),.6)}ring(1,-.3,.8);ring(.72,-.34,.4);ring(.56,-.44,.4);ring(.42,-.54,.4);for(const r of[.14,.21,.29])ring(r,-.64,.5,28);
+  for(let i=0;i<16;i++){const h=2*PI*i/16;L(pt(h,.115,.06),pt(h,.1,-.64),.8)}
+  for(let i=0;i<14;i++){const h=2*PI*i/14,b=pt(h,.46,-.4);for(const[d,r]of[[-.13,.34],[.13,.34],[-.1,.52],[.1,.52]])L(b,pt(h+d,r,top(r)),.7)}}},
+pagoda:{yaw:-.6,pitch:.15,f(L,B,P){const sq=(h,y)=>[[-h,y,-h],[h,y,-h],[h,y,h],[-h,y,h]],turn=(x,y,z,k)=>k?k<2?[z,y,-x]:k<3?[-x,y,-z]:[-z,y,x]:[x,y,z];
+  [11,9.5,8,6.6,5.3].forEach((h,k)=>{B(-h,k*1.7,-h,2*h,1.7,2*h,.9);for(const x of[-2.7,2.7])B(x-.4,(k+1)*1.7,h-1.1,.8,1.5-k*.12,.8,.6)});
+  for(const x of[-1.6,1.6]){const s=[];for(let i=0;i<20;i++)s.push([x,i*.425,15.2-i*.5],[x,(i+1)*.425,15.2-i*.5]);P(s,.5)}for(let i=0;i<20;i++)L([-1.6,(i+1)*.425,15.2-i*.5],[1.6,(i+1)*.425,15.2-i*.5],.5);
+  let w=2.9,y0=8.5;for(let k=0;k<4;k++){for(let i=0;i<6;i++){const x=-4.3+i*1.72;L(turn(x,8.5,4.3,k),turn(x,13.2,4.3,k),.7)}}
+  for(const[y,h,Y,H]of[[12.4,7.6,15.6,3.3],[17.2,6.2,19.9,2.7],[21.2,4.9,23.5,2.1],[24.6,3.7,26.6,1.5],[27.5,2.6,30.4,.2]]){
+    P(sq(h,y),1.2,1);P(sq(h,y-.22),.6,1);P(sq(H,Y),.7,1);sq(h,y).forEach((q,i)=>L(q,sq(H,Y)[i],1.1));sq(w,y0).forEach((q,i)=>L(q,sq(w,y+1)[i],.8));
+    for(let k=0;k<4;k++){for(let i=1;i<12;i++){const u=-1+i/6;L(turn(u*h,y,h,k),turn(u*H,Y,H,k),.35)}for(let i=0;i<5;i++){const u=-1+i/2;L(turn(u*w,y-1,w,k),turn(u*h*.72,y+.35,h*.86,k),.6);L(turn(u*w,y0,w,k),turn(u*w,y+.6,w,k),.35)}}w=H;y0=Y}
+  B(-.4,30.4,-.4,.8,.5,.8,.7);L([0,30.9,0],[0,33.2,0],1.4)}},
+forest:{yaw:-.56,pitch:.06,f(L,B,P){const PI=Math.PI,X=[0,8.4,16.8],Z=[0,8.4],C=(x,z,r,y,n=8,o=0)=>Array.from({length:n},(_,i)=>[x+r*Math.cos(2*PI*i/n+o),y,z+r*Math.sin(2*PI*i/n+o)]);
+  for(const x of X)for(const z of Z){P(C(x,z,1.25,0),1,1);P(C(x,z,1.25,.5),.7,1);
+    for(let k=0;k<8;k++)for(const s of[-1,1]){const l=[];for(let j=0;j<=8;j++){const a=2*PI*k/8+s*j*.13,r=.95-j*.035;l.push([x+r*Math.cos(a),.5+j*1.5,z+r*Math.sin(a)])}P(l,.6)}
+    const a=C(x,z,.68,12.5),b=C(x,z,1.15,13.4),c=C(x,z,.8,14.3);for(const q of[a,b,c])P(q,.8,1);a.forEach((q,i)=>{L(q,b[i],.6);L(b[i],c[i],.6)});
+    for(const u of[-1,1])for(const v of[-1,1]){const e=[x+u*2.3,20.6,z+v*2.3];for(const[i,j]of[[.28,0],[-.14,.24],[-.14,-.24]])L([x+u*.45+i,14.3,z+v*.45+j],[e[0]+i*.6,e[1],e[2]+j*.6],.9);P(C(e[0],e[2],.36,20.6,6),.7,1);
+      for(const[p,q,h]of[[4.2,4.2,25],[1.3,4.2,25.6],[4.2,1.3,25.6],[2.9,2.9,26.2]])L(e,[x+u*p,h,z+v*q],.8)}
+    P(Array.from({length:24},(_,i)=>{const r=i%2?2.1:3.5,h=2*PI*i/24;return[x+r*Math.cos(h),i%2?27:26,z+r*Math.sin(h)]}),.6,1);P(C(x,z,1.2,27.2,12),.6,1);for(let i=0;i<24;i+=2){const h=2*PI*i/24;L([x+3.5*Math.cos(h),26,z+3.5*Math.sin(h)],[x+1.2*Math.cos(h),27.2,z+1.2*Math.sin(h)],.4)}
+    P([[4.2,1.3],[4.2,4.2],[1.3,4.2],[-1.3,4.2],[-4.2,4.2],[-4.2,1.3],[-4.2,-1.3],[-4.2,-4.2],[-1.3,-4.2],[1.3,-4.2],[4.2,-4.2],[4.2,-1.3]].map(([p,q])=>[x+p,Math.abs(p*q)>9?25:25.6,z+q]),.7,1)}
+  for(const x of[4.2,12.6])for(const z of[4.2]){P(Array.from({length:20},(_,i)=>{const r=i%2?1.1:2.3,h=2*PI*i/20;return[x+r*Math.cos(h),i%2?26.6:25.6,z+r*Math.sin(h)]}),.7,1);P(C(x,z,.7,26.9,10),.6,1)}}},
+shells:{yaw:-.62,pitch:.17,f(L,B,P){const R=75,sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],X=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  // every shell is cut from the same sphere, radius 75 m
+  const half=(F,A,Q,s,d)=>{const u=sub(A,F),v=sub(Q,F),n=X(u,v),m=dot(n,n),a=X(n,u),b=X(v,n),c=F.map((f,i)=>f+(a[i]*dot(v,v)+b[i]*dot(u,u))/(2*m)),q=sub(F,c),k=Math.sqrt((R*R-dot(q,q))/m)*(n[1]>0?-1:1),O=c.map((f,i)=>f+n[i]*k),r=Math.sqrt(R*R-(A[2]-O[2])**2),g=p=>Math.atan2(p[1]-O[1],p[0]-O[0]);
+    let g0=g(A),g1=g(Q);if(g1-g0>Math.PI)g0+=2*Math.PI;if(g0-g1>Math.PI)g1+=2*Math.PI;const N=11,out=[];
+    for(let i=0;i<=N;i++){const h=g0+(g1-g0)*i/N,p=[O[0]+r*Math.cos(h),O[1]+r*Math.sin(h),A[2]],e=sub(F,O),f=sub(p,O),w=Math.acos(dot(e,f)/R/R),l=[];for(let j=0;j<=8;j++){const t=j/8;l.push(O.map((o,z)=>o+(Math.sin((1-t)*w)*e[z]+Math.sin(t*w)*f[z])/Math.sin(w)))}P(l,i<N?.55:1.2);out.push(l)}
+    for(let i=0;i<N;i++){L(out[i][8],out[i+1][8],1.3);for(const j of[3,5.5,7].map(Math.floor))L(out[i][j],out[i+1][j],.3)}return out[N]};
+  const shell=(x,z,s,d)=>{const A=[x-d*37*s,12+8*s,z],Q=[x+d*21*s,12+49*s,z],a=half([x,12,z+23*s],A,Q,s,d),b=half([x,12,z-23*s],A,Q,s,d);a.forEach((p,i)=>i&&i<8&&L(p,b[i],.35))};
+  for(const[z,k,o]of[[0,1,0],[52,.8,8]]){shell(o+20*k,z,k,1);shell(o+56*k,z,.72*k,1);shell(o+82*k,z,.46*k,1);shell(o-12*k,z,.62*k,-1)}
+  B(-44,4,-26,154,8,100,.8);for(let i=1;i<7;i++)P([[-44-i*2.2,12-i*1.3,-26],[-44-i*2.2,12-i*1.3,74]],.5);for(const z of[-26,74])L([-44,12,z],[-57.2,4.2,z],.7)}},
+eiffel:{yaw:-.62,pitch:.07,f(L,B,P){const o=y=>Math.max(4.6,62.5*Math.exp(-y/99)),n=y=>y<186?37.5*Math.pow(1-y/186,1.5):0,Y=[0,14,28,43,57.6,72,87,101,115.7,130,144,158,172,186];
+  for(let i=0;i<Y.length-1;i++){const a=Y[i],b=Y[i+1];for(const u of[-1,1])for(const v of[-1,1]){const c=y=>[[o(y),o(y)],[n(y),o(y)],[n(y),n(y)],[o(y),n(y)]].map(([p,q])=>[u*p,y,v*q]),l=c(a),h=c(b);for(let k=0;k<4;k++){const m=(k+1)%4;L(l[k],h[k],k?.8:1.2);L(l[k],l[m],.45);L(l[k],h[m],.45);L(l[m],h[k],.45)}}}
+  for(let y=186;y<276;y+=10){const c=v=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([p,q])=>[p*o(v),v,q*o(v)]),l=c(y),h=c(y+10);for(let k=0;k<4;k++){const m=(k+1)%4;L(l[k],h[k],1);L(l[k],l[m],.4);L(l[k],h[m],.45);L(l[m],h[k],.45)}}
+  for(const[y,w,h]of[[56,37.5,5],[114,21.5,4],[275,8.5,4]])for(const d of[0,h])P([[-w,y+d,-w],[w,y+d,-w],[w,y+d,w],[-w,y+d,w]],1,1);
+  for(let k=0;k<4;k++)for(const r of[35.5,39.5]){const l=[];for(let i=0;i<=20;i++){const a=Math.PI*i/20,x=-r*Math.cos(a),y=9+r*1.02*Math.sin(a),z=o(Math.min(y,57));l.push(k<2?[x,y,k?z:-z]:[k<3?z:-z,y,x])}P(l,r>37?1:.7)}
+  B(-5,279,-5,10,9,10,.7);B(-2.6,288,-2.6,5.2,10,5.2,.7);L([0,298,0],[0,330,0],1.6);
+  for(const u of[-50,50])for(const v of[-50,50])B(u-15,-5,v-15,30,5,30,.5)}},
+viaduct:{yaw:-.86,pitch:.1,f(L,B,P){const H=[9.45,24.5,22.1,14.4],S=34.2,x0=-20,x1=S*3+20,E=[2.5,...H,9];
+  for(const z of[-1.6,1.6])for(const y of[0,-.45])L([x0,y,z],[x1,y,z],y?.8:1.2);for(const z of[-1.6,1.6])L([x0,.32,z],[x1,.32,z],.4);for(let x=x0;x<x1;x+=3)L([x,0,-1.6],[x,0,1.6],.3);
+  H.forEach((h,i)=>{const x=i*S,k=Math.min(9,h*.6),R=(y,a,b,c)=>[[x+a,y,-c],[x+b,y,-c],[x+b,y,c],[x+a,y,c]],T=(a,b,w)=>{P(a,w,1);P(b,w,1);a.forEach((q,j)=>L(q,b[j],w))};
+    for(const s of[-1,1])T(R(-.45,s*.75-.28,s*.75+.28,.75),R(-k,s*.75-.28,s*.75+.28,.95),.8);T(R(-k,-1.03,1.03,.95),R(-h,-1.03-(h-k)*.035,1.03+(h-k)*.035,.95+(h-k)*.045),.9);
+    for(const s of[-1,1]){L([x+s*.8,0,0],[x,4,0],1.3);for(let j=0;j<11;j++)L([x,4+j*.44,0],[x+s*(2.6+j*1.33),0,0],.5)}L([x,4,0],[x,8.9,0],1.9)});
+  const G=[x0,...H.map((_,i)=>i*S),x1],gy=(x,z)=>{let i=0;while(i<G.length-2&&x>G[i+1])i++;const t=(x-G[i])/(G[i+1]-G[i]),e=(1-Math.cos(Math.PI*t))/2;return-(E[i]+(E[i+1]-E[i])*e)+z*.05*Math.sin(x*.05)};
+  for(const z of[-13,-8.5,-4,0,4,8.5,13]){const l=[];for(let x=x0;x<=x1;x+=5)l.push([x,gy(x,z),z]);P(l,.55)}for(let x=x0;x<=x1;x+=15){const l=[];for(let z=-13;z<=13;z+=4.33)l.push([x,gy(x,z),z]);P(l,.35)}}},
+burj:{yaw:-.36,pitch:.13,f(L,B,P){const q=1.75,Q=Math.PI*2/3,rot=(a,u,v)=>[(u*Math.cos(a)-v*Math.sin(a))*q,(u*Math.sin(a)+v*Math.cos(a))*q],hex=(r,y,w)=>P(Array.from({length:6},(_,i)=>{const[x,z]=rot(i*Math.PI/3+.52,r,0);return[x,y,z]}),w,1);
+  for(let w=0;w<3;w++){const a=w*Q-.5;let last=0;for(let j=8;j>=0;j--){const l=12+j*4.7,b=8.2-j*.25,h=600-(j*3+w)*18.5,n=[[l-6,-b],[l-1.5,-b*.72],[l,0],[l-1.5,b*.72],[l-6,b]].map(([u,v])=>rot(a,u,v));
+      P([[6,-b],...[[l-6,-b],[l-1.5,-b*.72],[l,0],[l-1.5,b*.72],[l-6,b]],[6,b]].map(([u,v])=>{const[x,z]=rot(a,u,v);return[x,h,z]}),.8);n.forEach(([x,z],i)=>L([x,j===8?0:h-75,z],[x,h,z],i===2?1:.6));for(let y=h-15;y>(j===8?0:h-75);y-=15)P(n.map(([x,z])=>[x,y,z]),.25)}}
+  for(let w=0;w<3;w++)for(let j=0;j<=8;j++){const h=600-(j*3+w)*18.5,g=j<8?h-55.5:0,l=6+j*4.7;for(let y=h;y>g;y-=18.5)for(const v of[-7.4,7.4]){const[x,z]=rot(w*Q-.5,5,v),[X,Z]=rot(w*Q-.5,l+4,v);L([x,y,z],[X,y,Z],.25)}}
+  for(const[r,a,b]of[[9.5,0,625],[7,625,690],[4.8,690,738]]){hex(r,a,.6);hex(r,b,.9);for(let i=0;i<6;i++){const[x,z]=rot(i*Math.PI/3+.52,r,0);L([x,a,z],[x,b,z],.8)}for(let y=a+15;y<b;y+=15)hex(r,y,.25)}
+  for(const[x,z]of[[1.6,0],[-1.6,0],[0,1.6],[0,-1.6]])L([x*q,738,z*q],[x*.35,800,z*.35],.7);L([0,738,0],[0,828,0],1.5);
+  for(const r of[62,72])P(Array.from({length:48},(_,i)=>[r*q*Math.cos(i*Math.PI/24),r>70?-6:0,r*q*Math.sin(i*Math.PI/24)]),.5,1)}},
+pantheon:{yaw:-.66,pitch:.2,f(L,B,P){const PI=Math.PI,r=21.65,C=(R,y,n=56,z=0)=>Array.from({length:n},(_,i)=>[R*Math.cos(2*PI*i/n),y,z+R*Math.sin(2*PI*i/n)]),D=(i,f,k=1)=>{const h=2*PI*i/28;return[r*k*Math.cos(f)*Math.cos(h),r+r*k*Math.sin(f),r*k*Math.cos(f)*Math.sin(h)]},f=j=>[.08,.32,.55,.77,.97,1.14][j];
+  // inside: the dome with 5 rings of 28 hollows, and the open eye
+  for(let i=0;i<28;i++){for(let j=0;j<5;j++){const a=f(j),b=f(j+1),m=(b-a)*.17;P([D(i+.17,a+m),D(i+.83,a+m),D(i+.83,b-m),D(i+.17,b-m)],.7,1)}const l=[];for(let k=0;k<=5;k++)l.push(D(i,1.14+k*.046));P(l,.35)}
+  P(C(r,r),.8,1);P(C(4.4,42.8,28),1.6,1);P(C(4.4,43.8,28),1,1);P(C(r,0),.8,1);
+  // outside: wall, steps and shell
+  for(const[R,y,w]of[[28,0,1],[28,12.5,.6],[28,21.5,.6],[28,30.4,1],[26,31.6,.5],[24.6,33,.5],[23,34.4,.5],[21.2,36,.5]])P(C(R,y),w,1);for(let i=0;i<28;i++){const h=2*PI*i/28;L([28*Math.cos(h),0,28*Math.sin(h)],[28*Math.cos(h),30.4,28*Math.sin(h)],.35)}
+  // porch: 8 columns across the front
+  const z0=31,z1=45,col=(x,z)=>{for(const[R,y]of[[1.05,0],[.78,.9],[.68,12.4],[1.05,14]])P(C(R,y,8,z).map(([a,b,c])=>[a+x,b,c]),.6,1);for(let i=0;i<8;i++){const h=2*PI*i/8;const c=Math.cos(h),q=Math.sin(h);P([[x+1.05*c,0,z+1.05*q],[x+.78*c,.9,z+.78*q],[x+.68*c,12.4,z+.68*q],[x+1.05*c,14,z+1.05*q]],.5)}};
+  for(let i=0;i<8;i++)col(-15.4+i*4.4,z1-1.4);for(const x of[-15.4,-6.6,6.6,15.4])for(const z of[34,38.6])col(x,z);
+  B(-17,14,z0-3,34,3.2,z1-z0+3,.9);for(const z of[z0-3,z1]){P([[-17.6,17.2,z],[0,24.6,z],[17.6,17.2,z]],1.2,1);if(z===z1)P([[-14.6,17.9,z],[0,23.6,z],[14.6,17.9,z]],.6,1)}for(const[x,y]of[[-17.6,17.2],[0,24.6],[17.6,17.2]])L([x,y,z0-3],[x,y,z1],.9);for(let z=z0-1.5;z<z1;z+=1.9)P([[-17.6,17.2,z],[0,24.6,z],[17.6,17.2,z]],.25);
+  B(-18.5,-1.2,z0-3,37,1.2,z1-z0+4.5,.7);
+  // the beam of light from the eye
+  for(let i=0;i<14;i++){const h=2*PI*i/14;L([4.3*Math.cos(h),42.8,4.3*Math.sin(h)],[-11+5*Math.cos(h),0,-5+5*Math.sin(h)],.3)}P(C(5,0,28).map(([x,y,z])=>[x-11,y,z-5]),.6,1)}},
+// drawings for SCIENTISTS
+coil:{yaw:-.45,pitch:.2,f(L,B,P){const PI=Math.PI,C=(R,y,n=36)=>Array.from({length:n},(_,i)=>[R*Math.cos(2*PI*i/n),y,R*Math.sin(2*PI*i/n)]);B(-2.2,-.9,-2.2,4.4,.7,4.4,.9);for(const x of[-1.9,1.9])for(const z of[-1.9,1.9])B(x-.13,-.2,z-.13,.26,.6,.26,.6);
+  const a=[];for(let i=0;i<=5*30;i++){const h=i/30*2*PI,r=1+i/150*1.1;a.push([r*Math.cos(h),.42,r*Math.sin(h)])}P(a,1.4);
+  const s=[],T=46;for(let i=0;i<=T*18;i++){const h=i/18*2*PI;s.push([.6*Math.cos(h),.3+i/(T*18)*4.3,.6*Math.sin(h)])}P(s,.55);for(let i=0;i<8;i++){const h=2*PI*i/8;L([.56*Math.cos(h),-.2,.56*Math.sin(h)],[.56*Math.cos(h),4.9,.56*Math.sin(h)],.3)}
+  for(let j=0;j<12;j++){const f=2*PI*j/12;P(C(1.05+.36*Math.cos(f),5.2+.36*Math.sin(f)),j%3?.45:.9,1)}for(let i=0;i<36;i++){const h=2*PI*i/36;P(Array.from({length:12},(_,j)=>{const f=2*PI*j/12,r=1.05+.36*Math.cos(f);return[r*Math.cos(h),5.2+.36*Math.sin(f),r*Math.sin(h)]}),.4,1)}
+  // sparks
+  const rnd=k=>{const v=Math.sin(k*127.1)*43758.5453;return v-Math.floor(v)-.5};for(let k=0;k<9;k++){const h=k*.7+.2,e=.25+rnd(k+3)*.9;let p=[1.4*Math.cos(h),5.25,1.4*Math.sin(h)];const l=[p];for(let j=1;j<=9;j++){const r=1.4+j*(.24+.05*rnd(k*9+j));p=[r*Math.cos(h+rnd(k*31+j)*.22),5.25+j*.22*e+rnd(k*17+j)*.34,r*Math.sin(h+rnd(k*31+j)*.22)];l.push(p);if(j===4||j===6)P([p,p.map((v,i)=>v+(i-1?Math.cos(h+i):1)*.3+rnd(k+j+i)*.3),p.map((v,i)=>v+(i-1?Math.cos(h+i):1)*.55+rnd(k*2+j+i)*.5)],.6)}P(l,1.1)}}},
+quanta:{yaw:-.42,pitch:.14,f(L,B,P,A){const wave=(a,b,n,m,z,w)=>{const u=[b[0]-a[0],b[1]-a[1]],d=Math.hypot(...u),l=[];for(let i=0;i<=n*12;i++){const t=i/(n*12),s=m*Math.sin(2*Math.PI*n*t);l.push([a[0]+u[0]*t-u[1]/d*s,a[1]+u[1]*t+u[0]/d*s,z])}P(l,w)},arm=(a,b,z,w)=>{const m=[(a[0]+b[0])/2+(b[0]-a[0])*.06,(a[1]+b[1])/2+(b[1]-a[1])*.06];L([...a,z],[...b,z],w);for(const k of[-1,1]){const h=Math.atan2(b[1]-a[1],b[0]-a[0])+Math.PI+k*.42;L([...m,z],[m[0]+.26*Math.cos(h),m[1]+.26*Math.sin(h),z],w)}},dot=(x,y,z)=>P(Array.from({length:10},(_,i)=>[x+.075*Math.cos(i*.628),y+.075*Math.sin(i*.628),z]),1.8,1);
+  // two electrons swap a photon: the simplest picture in front, richer ones behind it
+  [[1.9,1.9],[0,1.1],[-1.9,.7]].forEach(([z,w],k)=>{const q=k>1?.55:0;for(const s of[-1,1]){arm([s*2.5,-2.3],[s*1.15,-q],z,w);if(q)arm([s*1.15,-q],[s*1.15,q],z,w);arm([s*1.15,q],[s*2.5,2.3],z,w);dot(s*1.15,q,z);if(q)dot(s*1.15,-q,z)}
+    if(!k)wave([-1.15,0],[1.15,0],5,.19,z,w);if(k===1){wave([-1.15,0],[-.42,0],2,.15,z,w);wave([.42,0],[1.15,0],2,.15,z,w);P(Array.from({length:28},(_,i)=>[.42*Math.cos(i*Math.PI/14),.42*Math.sin(i*Math.PI/14),z]),w,1)}if(k===2)for(const y of[-q,q])wave([-1.15,y],[1.15,y],5,.14,z,w);
+    P([[-2.8,-2.6,z],[2.8,-2.6,z],[2.8,2.6,z],[-2.8,2.6,z]],.45,1)})}},
+wave:{yaw:-.5,pitch:.27,f(L,B,P,A){const E=8.8,k=Math.PI*2/4.4,a=1.55,e=[],b=[];A([-.7,0,0],[E+1.1,0,0],.26);for(let x=0;x<=E+.001;x+=.1){const s=a*Math.sin(k*x);e.push([x,s,0]);b.push([x,0,s])}P(e,1.7);P(b,1.7);
+  for(let x=0;x<=E;x+=.2){const s=a*Math.sin(k*x);if(Math.abs(s)>.05){L([x,0,0],[x,s,0],.6);L([x,0,0],[x,0,s],.6)}}
+  for(const x of[1.1,3.3,5.5,7.7]){const s=Math.sign(Math.sin(k*x));A([x,0,0],[x,s*a,0],.17);A([x,0,0],[x,0,s*a],.17)}
+  P([[0,-a,0],[0,a,0]],.5);P([[0,0,-a],[0,0,a]],.5)}},
+atom:{yaw:-.4,pitch:.2,f(L,B,P,A){const PI=Math.PI,turn=(p,a,b)=>{const[x,y,z]=p,Y=y*Math.cos(a)-z*Math.sin(a),Z=y*Math.sin(a)+z*Math.cos(a);return[x*Math.cos(b)-Y*Math.sin(b),x*Math.sin(b)+Y*Math.cos(b),Z]},ball=(c,r,w)=>{for(let k=0;k<3;k++)P(Array.from({length:14},(_,i)=>{const h=i*PI/7,u=r*Math.cos(h),v=r*Math.sin(h);return c.map((q,j)=>q+(k===0?[u,v,0]:k===1?[u,0,v]:[0,u,v])[j])}),w,1)};
+  for(const c of[[0,0,0],[.36,.1,.1],[-.34,.14,.08],[.05,.36,-.05],[-.04,-.36,.06],[.22,-.24,-.3],[-.24,.2,-.32],[.2,.26,.32],[-.2,-.2,.34]])ball(c,.2,.6);
+  [[1.35,.35,2.35],[1.35,-.72,2.6],[1.35,1.42,2.5],[.25,.1,3.05]].forEach(([a,b,r],i)=>{P(Array.from({length:72},(_,j)=>turn([r*Math.cos(j*PI/36),0,r*Math.sin(j*PI/36)],a-PI/2,b)),.9,1);for(const h of[.9+i*1.7,.9+i*1.7+PI])ball(turn([r*Math.cos(h),0,r*Math.sin(h)],a-PI/2,b),.1,.9)});
+  // rays leaving the nucleus
+  for(const h of[.32,2.5,4.35])A([.75*Math.cos(h),.75*Math.sin(h),0],[3.5*Math.cos(h),3.5*Math.sin(h),0],.2);
+  for(const h of[1.25,3.45,5.55]){const l=[];for(let i=0;i<=72;i++){const d=.75+i/72*2.9,s=.11*Math.sin(i*PI/6);l.push([d*Math.cos(h)-s*Math.sin(h),d*Math.sin(h)+s*Math.cos(h),0])}P(l,1.1)}}}};
 const cv=$('draw'),g=cv.getContext('2d'),INK={pine:'#cdeea6',lime:'#0a3a22',mist:'#17502f'},PAPER={pine:'#07331f',lime:'#b9e284',mist:'#e6f2d6'};
 const PHONE=matchMedia('(max-width:759px),(max-aspect-ratio:1/1) and (max-width:1100px)'),NP=PHONE.matches?2200:3200,FOC=4.2,bank={},v1=[0,0,0],v2=[0,0,0],clamp=(x,a,b)=>x<a?a:x>b?b:x,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 let W=0,H=0,dpr=1,small=false,page=null,cy=1,sy=0,cp=1,sp=0;
