@@ -397,7 +397,7 @@ addEventListener('pointermove',e=>{if(!cur)return;if(cur.face){const y=e.clientY
   if(grab){const d=(e.clientX-grab.x)/spot.s;grab.m=Math.max(grab.m,Math.abs(d));if(cur.sway)hold=clamp(d*.9,-.3,.3);else spin=grab.s+d*2.2}
   else if(e.pointerType==='mouse'&&!calm){ty=cur.yaw+(e.clientX/W-.5)*.3;tp=cur.pitch+(e.clientY/H-.5)*.12}wake()});
 const drop=e=>{if(!grab)return;if(cur.sway&&grab.m<.02&&!calm)vu+=1.5;grab=null;hold=null;if(calm)u=vu=0;if(cur.face&&e.pointerType!=='mouse')setTimeout(()=>{if(!grab){eye.to=0;wake()}},900);wake()};
-addEventListener('pointerup',drop);addEventListener('pointercancel',drop);document.addEventListener('pointerleave',()=>{eye.to=0;wake()});
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);document.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){eye.to=0;wake()}});
 function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||(w===W&&h===H))return;const had=W;W=w;H=h;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;small=PHONE.matches;if(!had){show(drawing(page),1);return}if(cur.face){buildFace();from=null}else place();fit();wake()}
 photo.src='photos/portrait-cut.webp';tone.src='photos/portrait-tone.webp';
 tone.decode().then(()=>{const c=document.createElement('canvas');c.width=tone.width;c.height=tone.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(tone,0,0);td=x.getImageData(0,0,c.width,c.height);if(page.id==='about'&&W&&!face.ok){key='';show('face')}}).catch(()=>{face.plain=1;if(page.id==='about')show('face',1)});
