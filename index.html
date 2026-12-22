@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Subhangi Das portfolio</title>
-<meta name="claude:search" content="Portfolio website of Subhangi Das, a civil engineer in Kathmandu: about, experience, education, skills, training, site photos and contact, plus a services section with a price calculator. Off-white page with serif headings and rose accents. Also known as a personal website or online CV.">
+<meta name="claude:search" content="Portfolio website of Subhangi Das, a civil engineer in Kathmandu: about, experience, education, skills, training, site photos and contact, plus services with a price calculator and a searchable STAAD.Pro shortcut sheet. Off-white page with serif headings and rose accents. Also known as a personal website or online CV.">
 <meta name="description" content="Portfolio of an Assistant Civil Engineer specializing in hydropower infrastructure.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap">
 <style>
@@ -19,7 +19,7 @@ ul{margin:0;padding-left:18px}li{margin:4px 0}
 .btn.p{background:var(--rose);border-color:var(--rose);color:#fff}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px;align-items:center}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px;display:flex;gap:20px;align-items:center}
-.logo{font-size:21px;text-decoration:none;margin-right:auto}.logo i{color:var(--rose);font-style:normal}
+.logo{font-size:21px;text-decoration:none;margin-right:auto;flex:none}.logo i{color:var(--rose);font-style:normal}
 .links{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}.links a{text-decoration:none;color:var(--soft);font-size:15px;padding:10px 0;flex:none}.links a:hover{color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px}.chips span{background:var(--pink);color:#a3214d;font-size:14px;padding:4px 12px}
 .face{max-width:340px;margin:auto;box-shadow:16px 16px 0 var(--pink)}
@@ -30,7 +30,7 @@ nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body id="top">
 
-<nav><a class="logo" href="#top">S<i>.</i>Das</a><div class="links"><a href="#about">About</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#training">Training</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div></nav>
+<nav><a class="logo" href="#top">S<i>.</i>Das</a><div class="links"><a href="#about">About</a><a href="#services">Services</a><a href="#resources">Resources</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#training">Training</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div></nav>
 
 <!-- INTRO -->
 <section class="g2"><div>
@@ -61,6 +61,24 @@ nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid
 <section class="alt" id="services"><p class="tag">Services</p><h2>Work With Me</h2>
 <div class="shop"><form id="f"><div id="picks"></div><div class="num"><label for="qty"><span id="ql">Area of one floor (sq ft)</span><input id="qty" type="number" min="1" value="870"></label><label for="floors" id="fl">Number of floors<input id="floors" type="number" min="1" max="4" value="2"></label></div></form>
 <div class="bill"><p id="what"></p><p class="big" id="total" aria-live="polite"></p><p id="calc"></p><button class="btn p" id="copy" type="button">Copy my request</button><a class="btn" id="mail" href="mailto:imsuvh@gmail.com">Email my request</a><p>Send it to imsuvh@gmail.com or message @subhangitheengineer on TikTok.</p></div></div></section>
+
+<!-- RESOURCES: shortcuts and links are lists in the script at the end of this file -->
+<style>
+.res{background:var(--ink);color:#fff}.res .tag{color:#f2a3bd}.res h2{margin-bottom:12px}
+.find{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.find input{flex:1 1 260px;font:inherit;min-height:46px;padding:8px 14px;border:0;background:#fff;color:#282621}
+.find button{font:inherit;min-height:46px;padding:8px 16px;border:1px solid #fff;background:none;color:#fff;cursor:pointer}.find button[aria-pressed=true]{background:#fff;color:#282621}
+.res :focus-visible{outline-color:#f2a3bd}
+#keys{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}#keys li{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0;padding:10px 0;border-bottom:1px solid #56524a}
+kbd{font:700 14px "DM Sans",system-ui,sans-serif;background:#fff;color:#282621;padding:4px 10px;border-radius:4px;white-space:nowrap}
+.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:20px 0 0}.more a{font-weight:700}.more span{display:block;color:#d5d0c7;font-size:15px}
+@media(max-width:720px){#keys{grid-template-columns:minmax(0,1fr)}.more{grid-template-columns:1fr 1fr}}
+</style>
+<section class="res" id="resources"><p class="tag">Resources</p><h2>STAAD.Pro Shortcuts</h2>
+<p>The keys I would learn first. Search by what you want to do.</p>
+<div class="find"><input id="find" type="search" placeholder="Try: node, load, rotate" aria-label="Search shortcuts"><div id="cats" class="find" style="margin:0"></div></div>
+<ul id="keys"></ul><p id="none" hidden>No shortcut found. Try another word, or check the full list below.</p>
+<p style="margin-top:20px">Selected from Bentley's STAAD.Pro Help. <a href="https://docs.bentley.com/LiveContent/web/STAAD.Pro%20Help-v21/en/GUID-8E9DAF27-0814-4E8E-94D2-F1204A222EDD.html">See the full official list</a>. Keys can differ between versions.</p>
+<h3 style="margin-top:40px">Official guides worth saving</h3><div class="more" id="more"></div></section>
 
 <!-- EXPERIENCE -->
 <section id="experience"><p class="tag">Experience</p><h2>Professional Journey</h2>
@@ -120,5 +138,17 @@ msg=`Namaste Subhangi, I'd like: ${s.n}\n${size}\nPrice shown: Rs. ${F(t)}`;$('c
 $('mail').href=`mailto:imsuvh@gmail.com?subject=${encodeURIComponent(s.n)}&body=${encodeURIComponent(msg)}`}
 $('f').onsubmit=e=>e.preventDefault();$('f').addEventListener('input',e=>{if(e.target.name==='s')$('qty').value=S[cur()].d;go()});
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg);$('copy').textContent='Copied'}catch{$('copy').textContent='Could not copy. Use email'}};go();
+
+// RESOURCES: add a shortcut as ['Group','What it does','Keys'], or a guide as ['Title','Note','Link']
+const K=[['Model','Run the analysis','Ctrl + F5'],['Model','Group the selected parts','Ctrl + G'],['Model','Move the selection','F2'],['Model','Undo','Ctrl + Z'],['Model','Redo','Ctrl + Y'],['Model','Open help for this screen','F1'],
+['Labels','Node numbers','Shift + N'],['Labels','Beam numbers','Shift + B'],['Labels','Plate numbers','Shift + P'],['Labels','Supports','Shift + S'],['Labels','Load values','Shift + V'],['Labels','Member sections','Shift + X'],['Labels','Member releases','Shift + R'],['Labels','Beam local axes','Shift + O'],['Labels','Dimensions','Shift + D'],['Labels','Floor load spread','Shift + Y'],
+['View','Rotate the model','Arrow keys'],['View','Set an exact view angle and zoom','F4'],['View','Refresh the window','F5'],['View','Wireframe view','Ctrl + 1'],['View','Solid view','Ctrl + 2'],['View','Rendered view','Ctrl + 4']];
+const B='https://docs.bentley.com/LiveContent/web/STAAD.Pro%20Help-v21/en/';
+const G=[['Tutorials','Learn by building models',B+'GUID-5540BACD-468C-4F26-8FC8-18A58C126F72.html'],['Modeling','Set up geometry and supports',B+'GUID-172EF5F0-7E45-4424-B803-FC8E2E00F0D8.html'],['Verification examples','Compare results with known answers',B+'GUID-8C62E6A3-4470-4E9E-92DB-4878EB27DF9D.html'],['Command reference','Look up input file commands',B+'STD_COMMANDS_SECTION.html']];
+let cat='All';
+$('cats').innerHTML=['All',...new Set(K.map(k=>k[0]))].map(c=>`<button type="button" aria-pressed="${c===cat}">${c}</button>`).join('');
+$('more').innerHTML=G.map(([t,n,u])=>`<div><a href="${u}">${t}</a><span>${n}</span></div>`).join('');
+function keys(){const q=$('find').value.trim().toLowerCase(),l=K.filter(k=>(cat==='All'||k[0]===cat)&&k.join(' ').toLowerCase().includes(q));$('keys').innerHTML=l.map(k=>`<li><span>${k[1]}</span><kbd>${k[2]}</kbd></li>`).join('');$('none').hidden=l.length>0}
+$('find').oninput=keys;$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;for(const x of $('cats').children)x.setAttribute('aria-pressed',x===b);keys()};keys();
 const h=window.claude?.hot;h?.snapshot?.(()=>({s:cur(),q:$('qty').value,f:$('floors').value}));h?.ready?.(d=>{if(!d?.s)return;$('s-'+d.s).checked=true;$('qty').value=d.q;$('floors').value=d.f;go()});
 }</script></body></html>
