@@ -76,6 +76,11 @@ dialog h3:not(.q h3){font-size:26px;font-stretch:120%;margin:46px 0 14px}dialog 
 .top{list-style:none;margin:0;padding:0}.top li{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:6px 14px;border-top:1px solid var(--rule)}.top li:last-child{border-bottom:1px solid var(--rule)}
 .top a{padding:15px 0;text-decoration:none;font:340 19px/1.25 "SD Display",sans-serif;font-stretch:110%}.top a:hover{text-decoration:underline}.top a span{color:var(--soft);display:inline-block;min-width:62px}
 .top input{appearance:none;color:inherit;width:24px;height:24px;margin:10px;border:1.5px solid currentColor;cursor:pointer;background:currentColor content-box;padding:12px;transition:padding .2s}.top input:checked{padding:4px}
+/* editing */
+dialog header{align-items:center;gap:20px}#est{margin-right:auto;color:var(--soft)}
+.f{display:block;color:var(--soft);font-size:15px;margin:0 0 14px}.f textarea,.et input:not([type=checkbox]){display:block;width:100%;font:16px/1.4 "SD Text",system-ui,sans-serif;color:var(--fg);background:none;border:1px solid var(--rule);border-radius:0;padding:11px 12px;margin-top:5px;resize:vertical;field-sizing:content;min-height:46px}
+.top .et{grid-template-columns:76px minmax(0,1fr) auto;padding:8px 0}.top .et input{appearance:none;height:auto;margin:0;cursor:text}
+.eq{border-top:1px solid var(--rule)}.eq:last-child{border-bottom:1px solid var(--rule)}.eq summary{cursor:pointer;padding:14px 0;font-size:17px;line-height:1.35}.eq[open]{padding-bottom:20px}.eq .acts{margin-top:4px}.ans{margin-top:14px}.ans p{margin-bottom:12px}
 /* loader */
 #load{position:fixed;inset:0;z-index:9;background:#b9e284;color:#0a3a22;display:none;align-items:flex-end;padding:0 var(--pad) 10px;font:300 min(40vw,60vh)/.9 "SD Display",sans-serif;font-stretch:75%;transition:clip-path .8s cubic-bezier(.7,0,.2,1),visibility 0s .8s;clip-path:inset(0)}
 .js #load{display:flex}#load.off{clip-path:inset(0 0 100%);visibility:hidden}
@@ -103,12 +108,13 @@ dialog h3:not(.q h3){font-size:26px;font-stretch:120%;margin:46px 0 14px}dialog 
 <div><b>40</b><p>marks to pass the paper.</p></div><div><b>−20%</b><p>of a mark for each wrong answer. Leave wild guesses blank.</p></div></div>
 <p class="soft">From the Public Service Commission syllabus for the 7th level civil engineering post. Check the notice for your own year before the exam.</p></div></section>
 <section class="solid" id="shelf" data-t="mist"><div class="wide"><h2>The core boxes</h2><p>On site, drilled cores are laid in wooden boxes so nothing gets lost. Every other study page is kept here the same way.</p><div id="trays"></div></div></section>
-<footer class="solid" data-t="lime"><div class="wide"><nav aria-label="Main site"><a href="#top">Back to the surface</a><a href="../#about">About</a><a href="../#services">Services</a><a href="../#resources">Resources</a><a href="../#contact">Contact</a></nav><div class="dis">Keep drilling</div></div></footer>
+<footer class="solid" data-t="lime"><div class="wide"><nav aria-label="Main site"><a href="#top">Back to the surface</a><a href="../#about">About</a><a href="../#services">Services</a><a href="../#resources">Resources</a><a href="../#contact">Contact</a><button class="txtb" type="button" id="edm" style="font-size:18px;padding:10px 0"></button></nav><div class="dis">Keep drilling</div></div></footer>
 </main>
 <dialog id="dlg" aria-labelledby="dh"></dialog>
 
 <script src="data.js"></script>
 <script type="module">
+import{editing}from"./edit.js";
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]),calm=matchMedia("(prefers-reduced-motion:reduce)").matches,B=document.body;
 const N=SUBJECTS.length,by=Object.fromEntries(SUBJECTS.map(s=>[s.id,s])),mk=s=>s.marks?s.marks+" marks":"Paper II";
 // ticks stay in this browser
@@ -122,6 +128,11 @@ const marks=()=>{SUBJECTS.forEach(s=>{$(s.id).querySelector(".mk").textContent=`
 const skin={"Play":["#1f7f78","#8a7449","#7d6a45","#2a968c"],"Read":["#5f8d57","#87a873","#6a5636","#8f7a50","#a65332","#7c877b"],"Revise":["#0f4a63","#a88b3f","#4f8f63","#98a396"]};
 $("trays").innerHTML=SHELF.map(([n,L])=>`<div class="tray"><h3>${n}</h3>${L.map(([a,b,u,w],i)=>`<a href="${u}" target="_blank" rel="noopener" style="--a:${skin[n]?.[i]||"#7c877b"}"><b>${E(a)}</b><span>${E(b)}</span><small>${w==="open"?"Open to everyone":"Private: owner sign-in"}</small></a>`).join("")}</div>`).join("");
 
+/* ---------- editing: always on in the private copy; on the website, press "Edit this site" in the footer ---------- */
+let edOn=false;const lines=()=>{SUBJECTS.forEach(s=>$(s.id).querySelector("h2+p").textContent=s.line);marks()};
+const ED=await editing(SUBJECTS,lines);lines();try{edOn=ED.mode()||localStorage.getItem("sd-core-ed")==="1"}catch(e){edOn=ED.mode()}
+const edl=()=>{$("edm").textContent=edOn?"Stop editing":"Edit this site";$("edm").hidden=ED.mode()};edl();$("edm").onclick=()=>{edOn=!edOn;try{localStorage.setItem("sd-core-ed",edOn?"1":"")}catch(e){}edl();if(edOn)open(SUBJECTS[0].id)};
+
 /* ---------- questions ---------- */
 const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function ask(box,q,head,next,label,after){box.innerHTML=`<p class="soft">${head}</p><h3>${E(q[0])}</h3><div class="opts">${mix(q.slice(1,5)).map(o=>`<button type="button">${E(o)}</button>`).join("")}</div><div class="why" aria-live="polite"></div>`;
@@ -129,13 +140,12 @@ function ask(box,q,head,next,label,after){box.innerHTML=`<p class="soft">${head}
 let run=0,bag=[];function sample(){if(!bag.length)bag=mix(SUBJECTS.flatMap(s=>s.quiz.map(q=>[s,q])));const[s,q]=bag.pop();ask($("sq"),q,`A sample from ${E(s.name)}${run>1?`. ${run} right in a row`:""}`,sample,"Take another sample",ok=>run=ok?run+1:0)}sample();
 
 /* ---------- an opened slice ---------- */
-const D=$("dlg");function open(id){const s=by[id];D.dataset.t=s.t;D.innerHTML=`<header><button class="txtb" type="button" id="dx">Close</button></header><h2 id="dh">${E(s.name)}</h2><p class="soft" id="dl" style="margin-top:12px"></p>
-<h3>Topics</h3><ul class="top">${s.topics.map((t,i)=>`<li><input type="checkbox" id="c${i}" data-k="${t[2]}" aria-label="Done: ${E(t[1])}" ${done[t[2]]?"checked":""}><a href="${SITE}#t-${t[2]}" target="_blank" rel="noopener"><span>${E(t[0])}</span>${E(t[1])}</a></li>`).join("")}</ul>
+const D=$("dlg");function open(id){const s=by[id];D.dataset.t=s.t;D.innerHTML=`<header><span id="est" role="status"></span>${edOn?`<button class="btn" type="button" id="ded">Edit this slice</button>`:""}<button class="txtb" type="button" id="dx">Close</button></header><h2 id="dh">${E(s.name)}</h2><p class="soft" id="dl" style="margin-top:12px"></p>
+<h3>Topics</h3><ul class="top">${s.topics.map((t,i)=>`<li><input type="checkbox" id="c${i}" data-k="${E(t[2])}" aria-label="Done: ${E(t[1])}" ${done[t[2]]?"checked":""}><a ${t[3]?"":`href="${SITE}#t-${E(t[2])}" target="_blank" rel="noopener"`}><span>${E(t[0])}</span>${E(t[1])}</a></li>`).join("")}</ul>
 <p class="soft" style="margin-top:14px">Topics open in the owner’s private study site on Claude. The quiz below is open to everyone.</p><h3>Quick quiz</h3><div class="q" id="dq"></div>`;
-  const lab=()=>$("dl").textContent=`${s.marks?mk(s):"Paper II and design questions"}, ${left(s)}`;lab();
+  D.onchange=null;const lab=()=>$("dl").textContent=`${s.marks?mk(s):"Paper II and design questions"}, ${left(s)}`;lab();
   let i=0,r=0;const L=mix(s.quiz),step=()=>{if(i>=L.length){$("dq").innerHTML=`<h3>${r} of ${L.length} right</h3><p style="margin-bottom:18px">${r===L.length?"A clean core. Move to the next slice.":r>=L.length*.6?"Solid ground. Reread the ones you missed.":"Soft ground here. Read the topics once, then try again."}</p><button class="btn" type="button">Try again</button>`;$("dq").querySelector("button").onclick=()=>{i=r=0;step()};return}ask($("dq"),L[i],`Question ${i+1} of ${L.length}`,step,i+1<L.length?"Next question":"See the result",ok=>{if(ok)r++;i++})};step();
-  D.onchange=e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)done[k]=1;else delete done[k];save();lab();marks()};$("dx").onclick=()=>D.close();D.showModal();D.scrollTop=0}
-D.addEventListener("click",e=>{if(e.target===D)D.close()});
+  D.onchange=e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)done[k]=1;else delete done[k];save();lab();marks()};$("dx").onclick=()=>D.close();D.oninput=null;D.onclick=e=>{if(e.target===D)D.close()};if($("ded"))$("ded").onclick=()=>ED.open(D,id,()=>open(id));if(!s.quiz.length)$("dq").innerHTML="<p>No questions yet.</p>";if(!D.open)D.showModal();D.scrollTop=0}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)open(b.dataset.open)});
 
 /* ---------- menu ---------- */
