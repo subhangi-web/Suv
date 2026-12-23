@@ -41,7 +41,8 @@ ul{margin:0;padding-left:18px}ul+p{margin-top:14px}li{margin:5px 0}small{font-si
 .cover{display:grid;height:100vh;height:100svh;min-height:520px;padding:104px var(--pad) 26px;overflow:hidden;overflow:clip}
 .word{align-self:end;font-size:calc((100vw - 2*var(--pad))/9.86);margin-left:-.03em}
 .lead{font-size:20px;line-height:1.45;max-width:370px;margin:0 0 24px}
-#home{grid-template-rows:auto auto 1fr}#home .btn{justify-self:start}
+#home{grid-template-rows:auto auto 1fr auto}#home .btn{justify-self:start}
+#say{align-self:center;justify-self:start;max-width:min(400px,32vw);margin:0;padding:14px 0}#say blockquote{margin:0;font:300 clamp(22px,2.2vw,34px)/1.25 "SD Display","SD Text",system-ui,sans-serif;font-stretch:125%;text-wrap:balance}#say figcaption{margin-top:8px;color:var(--soft)}#say figcaption:empty{display:none}#say button{font:inherit;margin-top:8px;padding:8px 0;border:0;border-bottom:1.5px solid;background:none;color:inherit;cursor:pointer}
 .hint{position:absolute!important;right:var(--pad);top:104px;margin:0;color:var(--soft)}
 #about{grid-template-columns:1fr 1fr;align-items:end;justify-content:space-between}
 .giant{position:absolute!important;z-index:0!important;left:var(--pad);top:88px;font-size:calc((100vw - 2*var(--pad))/7.1);font-weight:300;font-stretch:165%;line-height:1;margin-left:-.03em;color:#f4ffe6}
@@ -84,7 +85,7 @@ pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:759px),(max-aspect-ratio:1/1) and (max-width:1100px){body{--pad:20px}#bar{padding-block:12px}#draw{position:absolute}
 .cover{padding:76px var(--pad) 22px}.lead{font-size:18px;max-width:320px;margin-bottom:0}
 .word{font-size:calc((100vw - 2*var(--pad))/5.3);font-stretch:100%;line-height:.98;white-space:normal}.word span{display:block}
-#home{grid-template-rows:auto 1fr auto}#home .btn{order:3;margin-top:18px}#home .word{order:2}.hint{top:auto;bottom:34px}
+#home{grid-template-rows:auto auto 1fr auto}#say{align-self:start;max-width:320px;padding:14px 0 0}#say blockquote{font-size:20px}#home .btn{order:3;margin-top:18px}#home .word{order:2}.hint{top:auto;bottom:34px}
 #about.on,#about.out{display:block}.giant{position:relative!important;left:auto;top:auto;font-size:calc((100vw - 2*var(--pad))/5.98);font-stretch:125%;margin-top:14px}#about h1{font-size:clamp(20px,5.7vw,30px);max-width:none}#about .note{position:static!important;margin:10px 0 0;max-width:none}#about .note p{margin:0}#about .btn{position:absolute;z-index:2;left:var(--pad);bottom:24px;background:#f4ffe6;color:var(--fg)}
 #contact h1{font-size:calc((100vw - 2*var(--pad))/8.7)}
 .work{display:block}.head{position:relative!important;height:max(330px,48vh);height:max(330px,48svh);padding-bottom:18px}.head h1{font-size:calc((100vw - 2*var(--pad))/7.2);font-stretch:125%}.side{padding:0 0 48px}
@@ -103,6 +104,7 @@ summary{grid-template-columns:minmax(0,1fr) 15px;font-size:19px}summary small{gr
 <section class="page cover" id="home" data-t="pine" data-draw="frame">
 <p class="lead">Civil engineer in Kathmandu. I design concrete and steel structures, from family homes to hydropower.</p>
 <a class="btn" href="#services">Work with me</a>
+<figure id="say"><blockquote id="say-text"></blockquote><figcaption id="say-by"></figcaption><button type="button" id="say-next" hidden>Another line</button></figure>
 <h1 class="word" tabindex="-1">Subhangi <span>Das</span></h1>
 <p class="hint">Push the building.</p></section>
 
@@ -216,6 +218,10 @@ const $=i=>document.getElementById(i),F=n=>n.toLocaleString('en-IN'),calm=matchM
 {const t=new Date(),m=(t.getFullYear()-2025)*12+t.getMonth(),y=Math.floor(m/12),x=m%12;$('yrs').textContent=x>8?`nearly ${y+1}`:x>5?`${y}.5+`:x?`${y}+`:`${y}`}
 
 /* ---------- CONTENT YOU CAN EDIT ---------- */
+// LINES I KEEP: ['The line','Who said it, or leave empty']. Add new ones at the end: the newest shows first on the home page
+const LINES=[['If all the seats are taken, take the stage darling.','']];
+{let i=LINES.length-1;const say=()=>{const[t,by]=LINES[i];$('say-text').textContent=`“${t}”`;$('say-by').textContent=by};say();$('say-next').hidden=LINES.length<2;
+$('say-next').onclick=()=>{i=(i+LINES.length-1)%LINES.length;say()}}
 // SERVICES AND PRICES (rupees)
 const S={design:{n:'House structural design',r:16,u:'sq ft',q:'Area of one floor (sq ft)',d:870,t:'Analysis, design, drawings and report'},
 class:{n:'STAAD.Pro weekend class',r:1000,u:'seat',q:'Number of seats',d:1,t:'Live online: model a two-floor house step by step',draw:'quake'},
@@ -576,7 +582,7 @@ const nook=()=>{if(performance.now()<lock)return home;const s=small&&page.queryS
 function place(old=0){if(!cur||cur.face){cv.style.top='';return}at=home;
   if(home){const q=home.getBoundingClientRect(),y=q.top+scrollY,T=clamp(old<q.top+q.height/2?y+q.height+8-H:y-8,0,Math.max(0,page.offsetHeight-H)),b=cur.box,s=Math.min((W-40)/(b[2]-b[0]),(q.height-12)/(b[3]-b[1]));cv.style.top=T+'px';spot={s,x:W/2-(b[0]+b[2])/2*s,y:y-T+q.height/2-(b[1]+b[3])/2*s};return}
   cv.style.top='';const t=page.querySelector('h1').getBoundingClientRect(),off=small?scrollY:0,pad=small?20:40,top=small?70:100,cover=page.classList.contains('cover');let r;
-  if(cover&&small){const l=page.querySelector('.lead').getBoundingClientRect();r=[pad,l.bottom+14,W-pad,t.top+4,1]}
+  if(cover&&small){const l=(page.querySelector('#say')||page.querySelector('.lead')).getBoundingClientRect();r=[pad,l.bottom+14,W-pad,t.top+4,1]}
   else if(cover)r=[W*.44,top+10,W-pad,t.top+t.height*.1,1];else r=small?[pad,top,W-pad,t.top+off-14,0]:[pad,top+10,W*.515,t.top-26,0];
   const b=cur.box,s=Math.min((r[2]-r[0])/(b[2]-b[0]),(r[3]-r[1])/(b[3]-b[1]));spot={s,x:(r[0]+r[2])/2-(b[0]+b[2])/2*s,y:(r[4]?r[3]-b[3]*s:(r[1]+r[3])/2-(b[1]+b[3])/2*s)}}
 function project(arr,n,out){cam(yaw,pit);const{x,y,s}=spot,sw=cur.sway&&Math.abs(u)>1e-5,bend=Y=>u*Math.pow(clamp((Y-cur.y0)/cur.yh,0,1),1.35);
@@ -661,6 +667,6 @@ addEventListener('pointerup',drop);addEventListener('pointercancel',drop);docume
 function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||(w===W&&h===H))return;const had=W;W=w;H=h;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;small=PHONE.matches;home=nook();if(!had){show(drawing(page),1);return}if(cur.face){buildFace();from=null}else{place();show(drawing(page))}fit();wake()}
 photo.src='photos/portrait-cut.webp';tone.src='photos/portrait-tone.webp';
 tone.decode().then(()=>{const c=document.createElement('canvas');c.width=tone.width;c.height=tone.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(tone,0,0);td=x.getImageData(0,0,c.width,c.height);if(page.id==='about'&&W&&!face.ok){key='';show('face')}}).catch(()=>{face.plain=1;if(page.id==='about')show('face',1)});
-route(true);price();new ResizeObserver(size).observe(cv);document.fonts?.ready.then(()=>{if(!W)return;fit();if(cur.face){if(!from)buildFace()}else place();wake()});
+route(true);price();new ResizeObserver(size).observe(cv);$('say-next').addEventListener('click',()=>{if(!W)return;place();wake()});document.fonts?.ready.then(()=>{if(!W)return;fit();if(cur.face){if(!from)buildFace()}else place();wake()});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({s:pick(),q:$('qty').value,f:$('floors').value,m:['m-name','m-reply','m-text'].map(i=>$(i).value)}));hot?.ready?.(d=>{if(!d?.s)return;d.m?.forEach((v,i)=>$(['m-name','m-reply','m-text'][i]).value=v);$('s-'+d.s).checked=true;$('qty').value=d.q;$('floors').value=d.f;price()});
 }</script></body></html>
