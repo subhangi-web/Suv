@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Subhangi Das — Civil Engineer Portfolio</title>
-<meta name="claude:search" content="Portfolio website of Subhangi Das, a civil engineer in Kathmandu. Each menu item opens its own full-screen page: about, experience, services with a price calculator, projects with photos, design codes, STAAD.Pro shortcuts, lessons from structural failures with engineering magazines and research papers, famous structures and scientists, and a contact page with a message form and a WhatsApp button. One moving line drawing rebuilds itself on every page, from a building frame to a portrait, on deep green, lime and pale green. Also known as a personal website or online CV.">
+<meta name="claude:search" content="Portfolio website of Subhangi Das, a civil engineer in Kathmandu. Each menu item opens its own full-screen page: about, experience, services with a price calculator, projects with photos, design codes, STAAD.Pro shortcuts, structures to aspire to (the CCTV Headquarters in Beijing first), lessons from structural failures with engineering magazines and research papers, famous structures and scientists, and a contact page with a message form and a WhatsApp button. One moving line drawing rebuilds itself on every page, from a building frame to a portrait, on deep green, lime and pale green. Also known as a personal website or online CV.">
 <meta name="description" content="Portfolio of an Assistant Civil Engineer specializing in hydropower infrastructure.">
 <meta name="theme-color" content="#07331f">
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
@@ -23,7 +23,7 @@ h1,h2,.logo,.giant,summary,.big,.links a{font-family:"SD Display","SD Text",syst
 h1{font-weight:300;font-stretch:150%;line-height:1;margin:0;outline:0;white-space:nowrap}
 h2{font:400 16px/1.3 "SD Text",system-ui,sans-serif;color:var(--soft);margin:44px 0 10px}h2:first-child{margin-top:0}
 p{margin:0 0 14px;max-width:62ch}a{color:inherit;text-underline-offset:4px}img{display:block;width:100%;height:auto}
-ul{margin:0;padding-left:18px}li{margin:5px 0}small{font-size:15px}.soft{color:var(--soft)}
+ul{margin:0;padding-left:18px}ul+p{margin-top:14px}li{margin:5px 0}small{font-size:15px}.soft{color:var(--soft)}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}h1:focus-visible{outline:0}summary:focus-visible{outline:0;box-shadow:inset 0 2px 0 currentColor,inset 0 -2px 0 currentColor}
 .btn{display:inline-block;font:inherit;font-weight:500;line-height:1.3;padding:14px 24px;border:0;background:var(--fg);color:var(--on);text-decoration:none;cursor:pointer;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
 .btn:focus-visible{outline-color:var(--on);outline-offset:-6px}
@@ -182,7 +182,8 @@ summary{grid-template-columns:minmax(0,1fr) 15px;font-size:19px}summary small{gr
 <a class="next" href="#lessons">Next<span>Lessons</span></a></div></section>
 
 <!-- LESSONS: failures to learn from, magazines, and research papers. The lists are in the script at the end of this file -->
-<section class="page work" id="lessons" data-t="mist" data-draw="strut"><div class="head"><h1 tabindex="-1">Lessons</h1></div><div class="side">
+<section class="page work" id="lessons" data-t="mist" data-draw="cctv"><div class="head"><h1 tabindex="-1">Lessons</h1></div><div class="side">
+<h2>Structures I want to design</h2><div id="aimlist"></div>
 <h2>Failures worth studying, for juniors and for me</h2><div id="faillist"></div>
 <h2>Magazines and sites to come back to</h2><div class="guides" id="mags"></div>
 <h2>Research papers I’ve studied</h2><div id="paperlist"></div>
@@ -247,6 +248,18 @@ const K=[['Model','Run the analysis','Ctrl + F5'],['Model','Group the selected p
 const B0='https://docs.bentley.com/LiveContent/web/STAAD.Pro%20Help-v21/en/';
 const G=[['Tutorials','Learn by building models',B0+'GUID-5540BACD-468C-4F26-8FC8-18A58C126F72.html'],['Modeling','Set up geometry and supports',B0+'GUID-172EF5F0-7E45-4424-B803-FC8E2E00F0D8.html'],['Verification examples','Compare results with known answers',B0+'GUID-8C62E6A3-4470-4E9E-92DB-4878EB27DF9D.html'],['Command reference','Look up input file commands',B0+'STD_COMMANDS_SECTION.html']];
 
+// STRUCTURES I WANT TO DESIGN: ['Name','Place, year','What it is','Who made it, and its size',[['The idea','Why it works'],one pair per idea],'What to learn to design one','Something small to try',[['Title','Who published it','Link'],one per source],'drawing','Note about the drawing, or leave empty']
+const AIM=[
+['CCTV Headquarters','Beijing, 2012','Two leaning towers meet 36 storeys up, in a corner that reaches 75 m over open air.','OMA and Arup, 234 m high',[
+['The skin is the structure.','Columns, beams and diagonals wrap the whole loop into one closed tube. Inside, the columns and cores stand straight.'],
+['The diagonals follow the force.','From a regular pattern, the engineers added or removed diagonals until it was strong and stiff enough. A tight pattern means high force.'],
+['Earthquakes set the targets.','No structural damage in a 50-year earthquake, repairable damage in a 475-year one, no collapse in a 2,500-year one.'],
+['The building order was designed too.','The corner columns under the overhang went in last, to keep their strength for wind and earthquakes. The two halves were pinned together in the morning, while both towers were at the same temperature.']],
+'braced tubes, staged construction, performance-based earthquake design and piled rafts.','in STAAD.Pro, model a small cantilever frame. Take out the diagonals and compare how far the tip drops.',[
+['CCTV Headquarters: history, architecture and facts','In Architecture','https://varhitekture.ru/en/architecture/cctv-headquarters/'],
+['Structural design, by its engineers','Steel Structures journal, 2006','https://www.xiaonianduan.com/media/China_Central_Television_Headquarters_-_Structural_Design.pdf'],
+['Building the structure','The Arup Journal, 2/2008, from page 40','https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-2008-issue-2.pdf']],
+'cctv','In the drawing, heavier diagonals carry more force, in a simple model of its weight and a sideways push.']];
 // LESSONS FROM FAILURES: ['Name','Place, year','What happened','The lesson','Article title','Who published it','Link','drawing']
 const FAIL=[
 ['Nicoll Highway','Singapore, 2004','The steel supports of a deep tunnel excavation gave way. Four people died.','Check the software with a hand calculation. Design temporary works as carefully as permanent ones, and stop work when warning signs appear.','Revisiting Lessons Learned from the Nicoll Highway Collapse','STRUCTURE magazine','https://www.structuremag.org/article/revisiting-lessons-learned-from-the-nicoll-highway-collapse/','strut'],
@@ -285,6 +298,7 @@ const MINDS=[
 
 /* ---------- LISTS ---------- */
 const row=(group,draw,name,side,body)=>`<details name="${group}" data-draw="${draw}"><summary>${name}<small>${side}</small></summary><div>${body}</div></details>`;
+$('aimlist').innerHTML=AIM.map(([n,p,h,m,w,l,t,r,d,x])=>row('fail',d,n,p,`<p>${h}<br><span class="soft">${m}</span></p><p><b>Why it stands</b></p><ul>${w.map(([a,b])=>`<li><b>${a}</b> ${b}</li>`).join('')}</ul>${x?`<p class="soft">${x}</p>`:''}<p><b>To design one, learn</b> ${l}</p><p><b>Try it:</b> ${t}</p>${r.map(([a,b,u])=>`<p><a href="${u}">${a}</a><br><span class="soft">${b}</span></p>`).join('')}`)).join('');
 $('faillist').innerHTML=FAIL.map(([n,p,h,l,t,w,u,d])=>row('fail',d,n,p,`<p>${h}</p><p><b>Lesson:</b> ${l}</p><p><a href="${u}">${t}</a><br><span class="soft">${w}</span></p>`)).join('');
 $('mags').innerHTML=MAGS.map(([t,n,u])=>`<div><a href="${u}">${t}</a><span>${n}</span></div>`).join('');
 $('paperlist').innerHTML=PAPERS.map(([n,y,t,a,j,l,u,m,d])=>row('fail',d,n,y,`<p>${t}<br><span class="soft">${a}. ${j}</span></p><p><b>What I learned</b></p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="more"><a href="${u}">Read the paper</a>${m?`<a href="${m}">My notes on Substack</a>`:''}</p>`)).join('');
@@ -373,6 +387,16 @@ joint:{yaw:-.7,pitch:.2,f(L,B,P){const I=(b,d,t,w)=>[[-b,-d],[b,-d],[b,-d+t],[w,
     for(const x of[-.4,.4])for(const y of[-1.15,-.6,.6,1.15]){const h=[];for(let k=0;k<6;k++)h.push([x+.12*Math.cos(k*Math.PI/3),y+.12*Math.sin(k*Math.PI/3)]);P(h.map(q=>[...q,z1]),.8,1);P(h.map(q=>[...q,z1+.14*s]),.8,1);for(const q of h)L([...q,z1],[...q,z1+.14*s],.5)}}
   for(const y of[-.88,.88])for(const x of[-.75,.07])P([[x,y,-.69],[x+.68,y,-.69],[x+.68,y,.69],[x,y,.69]],.7,1)}},
 // drawings for LESSONS
+cctv:{yaw:.73,pitch:-.03,f(L){
+  // heavier lines carry more force. F holds one letter per panel, from a simple model: the building's weight plus a sideways push
+  const F='UMHBBCIIGFFFAAVAXBTXXNIDIHFBBGLQPQPKQFRFTGTXTILEPCGBBIJGGAAAAAWAYASSXRHDIFFABGBFQVQLQFTGTFTSXTKDQCBGGJGFAAAAAATAXAXXSWMEAFFABABBAGUWSHTGTFTTTXFINHBCPJSFXGXXSSITXQGBVDSFTFTTSSGRMMHDLHRPSMXXXSHMNQMCLHXPTGTSSNHMRMHCGBRKSMXXXRHMNLMHLGSKTMTSSNHMQHGCGCRKSLSXWRMMNMMHKGNKTGTSSNHHQGGCGCRLSLSWWRLRNMHHKGSKOGTNSNGHGFGCBBWLRKRWWWMRNMHHFFTKTLONNNGLCGBCBBHFWPRRWWLRNHDBFFOKTKNNOQGKCLHCABDAHAVSRWWVJOFAAAOFSLRJQPMLCLHBAACACCIEUUFFBBBACAABEUPFAACFBLAAKKKFABEPKKMMHMNCKBDMDOACQPWWMLHHHLMJDKWRAHBKALAAAFLQMOIAPLMMMMMHGAINBMACLGRQXVNKHHOIBKMRALHGBMAAFKMRTSMABMMMMMLGGALHFGBBHBHFMPRQMIIHBFLMAMGBFHAAFLMSRLKKBCMMFGFFGAKGFBBBBACACFHLMHBBAFFGAGGBFCAAAGLLKKKLHCGB',G=[.01,.35,.8,1.6,2.8],A=4,M=4,V=[3,8,5],n=2*A+M,T=V[0]+V[1],K=T+V[2],h=y=>8-.1051*y,
+    X=(i,y,a,b)=>{const H=h(y);return i<=A?i/A*a-H:i>=A+M?H-(n-i)/A*b:a-H+(2*H-a-b)*(i-A)/M},
+    p=(i,j,k)=>{const r=22.2-.6*(X(i,19,4.2,5.3)+X(j,19,4.5,4.2))/h(19),y=k<=V[0]?k/V[0]*4.5:k<=T?4.5+(k-V[0])/V[1]*11.7:16.2+(k-T)/V[2]*(r-16.2);return[X(i,y,4.2,5.3),y,X(j,y,4.5,4.2)]},
+    on=(i,j,k)=>i>=0&&j>=0&&k>=0&&i<n&&j<n&&k<K&&(i<A&&j<A||i>=A+M&&j>=A+M||k>=T&&(i<A||j>=A+M)||k<V[0]&&(j<A||i>=A+M)),
+    edge=(a,b,...v)=>v.filter(c=>on(...c)).length%2&&L(p(...a),p(...b),1.1);let q=0;
+  for(let k=0;k<K;k++)for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(on(i,j,k))for(const[u,v,a,b,c,d]of[[-1,0,0,0,0,1],[1,0,1,0,1,1],[0,-1,0,0,1,0],[0,1,0,1,1,1]]){
+    if(on(i+u,j+v,k))continue;const w=F.charCodeAt(q++)-65;if((k>=T||k<V[0])&&(v?i:j)>=A&&(v?i:j)<A+M&&(u>0&&i<A||u<0&&i>=A+M||v>0&&j<A||v<0&&j>=A+M))continue;const far=u>0||v<0,s=G[w/5|0],t=G[w%5];if(s>.1||!far)L(p(i+a,j+b,k),p(i+c,j+d,k+1),s);if(t>.1||!far)L(p(i+c,j+d,k),p(i+a,j+b,k+1),t)}
+  for(let k=0;k<=K;k++)for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){edge([i,j,k],[i,j,k+1],[i-1,j-1,k],[i,j-1,k],[i-1,j,k],[i,j,k]);edge([i,j,k],[i+1,j,k],[i,j-1,k-1],[i,j,k-1],[i,j-1,k],[i,j,k]);edge([i,j,k],[i,j+1,k],[i-1,j,k-1],[i,j,k-1],[i-1,j,k],[i,j,k])}}},
 strut:{yaw:-.6,pitch:.3,f(L,B,P,A){const W=11,D=10.5,S=18;
   for(const s of[0,1]){const x=s?W:-.7,o=s?1:-1,e=s?W+.7:-.7;B(x,-D-2.4,0,.7,D+2.4,S,.9);P([[e,0,0],[e+o*4,0,0],[e+o*4,0,S],[e,0,S]],.6);for(let z=1.5;z<S;z+=1.5)L([e,0,z],[e+o*4,0,z],.25);for(let y=-1;y>-D;y-=1.55)A([e+o*(.9-y*.27),y,S],[e+o*.25,y,S],.2)}
   P([[0,-D,0],[W,-D,0],[W,-D,S],[0,-D,S]],.6,1);
