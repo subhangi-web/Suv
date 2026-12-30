@@ -8,17 +8,21 @@
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/text.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js','still',matchMedia('(max-width:759px),(max-aspect-ratio:1/1) and (max-width:1100px)').matches?'tall':'wide')</script>
 <style>
 @font-face{font-family:"SD Display";src:url(fonts/display.woff2) format("woff2");font-weight:200 500;font-stretch:75% 200%;font-display:swap}
 @font-face{font-family:"SD Text";src:url(fonts/text.woff2) format("woff2");font-weight:400 700;font-display:swap}
-/* THE THREE GREENS: change a colour here and it changes everywhere */
-[data-t=pine]{--bg:#07331f;--fg:#e4f3d3;--soft:#abd0a3;--rule:#2f6848;--on:#07331f}
-[data-t=lime]{--bg:#b9e284;--fg:#0a3a22;--soft:#1c4f30;--rule:#7bab53;--on:#e9f7d8}
-[data-t=mist]{--bg:#e6f2d6;--fg:#0a3a22;--soft:#3b6248;--rule:#aecb95;--on:#e9f7d8}
-*{box-sizing:border-box;min-width:0}
-html{color-scheme:light;overflow-anchor:none;-webkit-tap-highlight-color:#8fc56a38;-webkit-text-size-adjust:100%;background:#07331f}
-body{--pad:40px;margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "SD Text",system-ui,sans-serif;min-height:100vh;min-height:100svh;overflow-x:hidden;overflow-x:clip;font-variant-ligatures:no-common-ligatures}
+/* THE THREE GREENS: change a colour here and it changes everywhere. data-t is the background, data-w the words on it */
+html{--bg:#07331f;--fg:#e4f3d3;--soft:#abd0a3;--rule:#2f6848;--on:#07331f}
+html[data-t=lime]{--bg:#b9e284}html[data-t=mist]{--bg:#e6f2d6}
+html[data-w=lime]{--fg:#0a3a22;--soft:#1c4f30;--rule:#7bab53;--on:#e9f7d8}html[data-w=mist]{--fg:#0a3a22;--soft:#3b6248;--rule:#aecb95;--on:#e9f7d8}
+/* the whole screen changes colour as one: a single layer behind everything melts from one green to the next (#sky). The words switch at the moment it passes the middle, so they can always be read */
+#sky,.bar::before,.btn.line::before,.shots{background-color:var(--bg);transition:background-color .9s cubic-bezier(.5,0,.3,1)}
+#sky{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:-1;pointer-events:none;will-change:transform}
+@media(prefers-reduced-motion:reduce){#sky,.bar::before,.btn.line::before,.shots{transition:none}}
+*{box-sizing:border-box;min-width:0}.still,.still *{transition:none!important}
+html{color-scheme:light;overflow-anchor:none;-webkit-tap-highlight-color:#8fc56a38;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{--pad:40px;margin:0;color:var(--fg);font:16px/1.55 "SD Text",system-ui,sans-serif;min-height:100vh;min-height:100svh;overflow-x:hidden;overflow-x:clip;font-variant-ligatures:no-common-ligatures}
 h1,h2,.logo,.giant,summary,.big,.links a{font-family:"SD Display","SD Text",system-ui,sans-serif}
 h1{font-weight:300;font-stretch:150%;line-height:1;margin:0;outline:0;white-space:nowrap}
 h2{font:400 16px/1.3 "SD Text",system-ui,sans-serif;color:var(--soft);margin:44px 0 10px}h2:first-child{margin-top:0}
@@ -28,14 +32,16 @@ ul{margin:0;padding-left:18px}ul+p{margin-top:14px}li{margin:5px 0}small{font-si
 .btn{display:inline-block;font:inherit;font-weight:500;line-height:1.3;padding:14px 24px;border:0;background:var(--fg);color:var(--on);text-decoration:none;cursor:pointer;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
 .btn:focus-visible{outline-color:var(--on);outline-offset:-6px}
 .btn.line{position:relative;z-index:0;color:var(--fg)}.btn.line::before{content:"";position:absolute;z-index:-1;inset:1.5px;background:var(--bg);clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}.btn.line:focus-visible{outline-color:currentColor}
-/* layers: page colour, big name, drawing, words. Wide screens share one sheet (#draw); on phones each page has its own (.art) */
+/* layers: background, big name, drawing, words. Wide screens share one sheet (#draw); on phones each page has its own (.art) */
 #draw{position:fixed;inset:0;width:100%;height:100vh;height:100svh;z-index:1;touch-action:pan-y;cursor:grab}.art{position:absolute!important;z-index:1!important;left:0;top:0;width:100%;height:100vh;height:100svh;touch-action:pan-y;cursor:grab}:is(#draw,.art):active{cursor:grabbing}
-.page{position:relative;background:var(--bg);color:var(--fg);pointer-events:none}.page>*{position:relative;z-index:2}.page :is(a,button,input,label,summary,li,p,h1,h2,figure,.side){pointer-events:auto}
+.page{position:relative;pointer-events:none}.page>*{position:relative;z-index:2}.page :is(a,button,input,label,summary,li,p,h1,h2,figure,.side){pointer-events:auto}
 /* menu */
-.bar{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);color:var(--fg);pointer-events:none}.bar>*{pointer-events:auto}.bar.solid{background:var(--bg)}.open{overflow:hidden}
+.bar{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);color:var(--fg);pointer-events:none}.bar>*{pointer-events:auto}
+.bar::before{content:'';position:absolute;inset:0;z-index:-1;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}.open{overflow:hidden}
 .logo{font-size:21px;font-weight:400;font-stretch:140%;text-decoration:none}
-.nav{display:flex;align-items:center;gap:26px}.nav a{text-decoration:none}.nav a:not(.btn){padding:10px 0;border-bottom:1px solid transparent}.nav a:not(.btn):hover,.nav [aria-current]:not(.btn){border-color:currentColor}.nav .home,.menu,.reach{display:none}.nav .btn{padding:12px 20px}
-/* covers: Home and About are one screen each. Titles wait at the bottom of the screen while their page rises behind them (sticky) */
+.nav{display:flex;align-items:center;gap:26px}.nav a{text-decoration:none}.nav a:not(.btn){padding:10px 0;border-bottom:1px solid transparent;transition:border-color .4s}.nav a:not(.btn):hover,.nav [aria-current]:not(.btn){border-color:currentColor}.nav .home,.menu,.reach{display:none}.nav .btn{padding:12px 20px}
+/* covers: Home and About are one screen each. Their words appear when the page takes over and fade as it leaves */
+.cover>*{opacity:var(--show,1);transition:opacity .5s .12s}.cover.off>*{transition:opacity .2s}
 .cover{display:grid;height:100vh;height:100svh;min-height:520px;padding:104px var(--pad) 26px;overflow:hidden;overflow:clip}
 .word{align-self:end;font-size:calc((100vw - 2*var(--pad))/9.86);margin-left:-.03em}
 .lead{font-size:20px;line-height:1.45;max-width:370px;margin:0 0 24px}
@@ -51,8 +57,15 @@ ul{margin:0;padding-left:18px}ul+p{margin-top:14px}li{margin:5px 0}small{font-si
 .links{display:grid;justify-items:start;gap:4px 44px;align-content:start}.links small{font:400 15px "SD Text",system-ui,sans-serif;color:var(--soft);margin-left:12px}.links a{font-size:clamp(19px,1.6vw,25px);font-weight:340;font-stretch:112%;line-height:1.3;text-decoration:none;padding:7px 0;border-bottom:1px solid var(--rule)}.links a:hover{border-color:currentColor}
 /* working pages: title and drawing on the left, a short list on the right */
 .work{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:0 56px;padding:0 var(--pad)}
-.head{position:sticky!important;top:0;height:100vh;height:100svh;display:flex;align-items:flex-end;padding-bottom:30px}.head h1{position:sticky;bottom:30px;font-size:calc((54vw - 70px)/8);margin-left:-.03em}
-.side{padding:118px 0 56px}
+.head{height:100vh;height:100svh;display:flex;align-items:flex-end;padding-bottom:30px}.head h1{font-size:calc((54vw - 70px)/8);margin-left:-.03em}
+.side{padding:118px 0 26vh;transition:opacity .45s}#contact .side{padding-bottom:56px}
+/* wide screens: every title has the same place. The old one rolls out as the new one rolls in, opening from narrow to wide */
+.wide .head h1{position:fixed;left:var(--pad);bottom:30px;pointer-events:none;transform-origin:0 100%;clip-path:inset(-10% -5% -30%);transition:transform .75s cubic-bezier(.6,0,.15,1),clip-path .75s cubic-bezier(.6,0,.15,1)}
+.wide .page:not(.on) .head h1{transform:translateY(125%) scaleX(.7);clip-path:inset(-10% -5% 110%)}.wide .past:not(.on) .head h1{transform:translateY(-125%) scaleX(.7);clip-path:inset(130% -5% -30%)}
+.wide.leap .side,.wide.leap .cover>*{opacity:0;transition-duration:.18s}
+/* the words beside a cover wait until the cover has gone, so they never lie over the portrait */
+.wide .cover:not(.past)+.page:not(.cover) .side{opacity:0;transition-duration:.18s}
+.wide .cover:not(.on) :is(a,button),.wide .cover:not(.past)+.page:not(.cover) .side *{pointer-events:none!important}
 details{border-top:1px solid var(--rule)}details:last-of-type{border-bottom:1px solid var(--rule)}
 summary{display:grid;grid-template-columns:minmax(0,1fr) auto 15px;gap:4px 18px;align-items:center;padding:17px 0;cursor:pointer;list-style:none;font-size:20px;font-weight:340;font-stretch:112%;line-height:1.25}summary::-webkit-details-marker{display:none}
 summary small{font-family:"SD Text",system-ui,sans-serif;color:var(--soft);text-align:right}
@@ -93,21 +106,20 @@ pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
 .cover{padding:76px var(--pad) 22px}.lead{font-size:18px;max-width:320px;margin-bottom:0}
 .word{font-size:calc((100vw - 2*var(--pad))/5.3);font-stretch:100%;line-height:.98;white-space:normal}.word span{display:block}
 #home{grid-template-rows:auto auto 1fr auto auto}#home-links{position:relative!important;right:auto;bottom:auto;order:4;display:flex;gap:0 22px;margin-top:6px}#say{align-self:start;max-width:320px;padding:14px 0 0}#say blockquote{font-size:20px}#home .btn{order:3;margin-top:18px}#home .word{order:2}.hint{top:auto;bottom:84px;max-width:150px;text-align:right;line-height:1.3}
-#about{display:block}.giant{position:relative!important;left:auto;top:auto;font-size:calc((100vw - 2*var(--pad))/5.98);font-stretch:125%;margin-top:14px}#about h1{position:relative;bottom:auto;font-size:clamp(20px,5.7vw,30px);max-width:none}#about .note{position:static!important;margin:10px 0 0;max-width:none}#about .note p{margin:0}#about .btn{position:absolute;z-index:2;left:var(--pad);bottom:24px;background:#f4ffe6;color:var(--fg)}
+/* the portrait has no hard edge when the page scrolls away: a soft layer in the colour of the screen covers its foot */
+#about::after{content:'';position:absolute;z-index:1;inset:auto 0 0;height:30vh;pointer-events:none;opacity:var(--fade,0);background-color:var(--bg);transition:background-color .9s cubic-bezier(.5,0,.3,1);-webkit-mask-image:linear-gradient(transparent,#000 90%);mask-image:linear-gradient(transparent,#000 90%)}
+#about{display:block}.giant{position:relative!important;left:auto;top:auto;font-size:calc((100vw - 2*var(--pad))/5.98);font-stretch:125%;margin-top:14px}#about h1{position:relative;bottom:auto;font-size:clamp(20px,5.7vw,30px);max-width:none}#about .note{position:static!important;margin:10px 0 0;max-width:none}#about .note p{margin:0}#about .btn{position:absolute;z-index:2;left:var(--pad);bottom:24px;background:#f4ffe6;color:#0a3a22}
 #contact h1{font-size:calc((100vw - 2*var(--pad))/8.7)}
-.work{display:block}.head{position:relative!important;height:max(330px,48vh);height:max(330px,48svh);padding-bottom:18px}.head h1{position:relative;bottom:auto;font-size:calc((100vw - 2*var(--pad))/7.2);font-stretch:125%}.side{padding:0 0 56px}
+.work{display:block}.leap main{opacity:0}main{transition:opacity .18s}.head{height:max(330px,48vh);height:max(330px,48svh);padding-bottom:18px}.head h1{font-size:calc((100vw - 2*var(--pad))/7.2);font-stretch:125%}.side{padding:0 0 72px}
 summary{grid-template-columns:minmax(0,1fr) 15px;font-size:19px}summary small{grid-column:1;grid-row:2;text-align:left}summary::after{grid-column:2;grid-row:1}details>div{padding-right:0}.slot{display:block;height:min(62vw,320px);margin:-6px 0 14px;touch-action:pan-y;cursor:grab}.pick span{grid-column:2/-1}.pick input{align-self:start;margin-top:3px}.num{gap:22px 30px}#find{font-size:21px}.two{grid-template-columns:minmax(0,1fr)}.big{font-size:clamp(34px,11.2vw,72px)}}
 @media(prefers-reduced-motion:no-preference){.word{animation:pull .95s cubic-bezier(.2,.8,.2,1) .1s backwards}@keyframes pull{from{font-stretch:75%}}
-/* the other titles open as their page scrolls in */
-@supports(animation-timeline:view()){.page{view-timeline:--in}.head h1,.giant{animation:pull linear both;animation-timeline:--in;animation-range:entry 25% entry 96%}}}
-/* a jump from the menu: the new page rises like water, or comes down when you go back up */
-::view-transition{pointer-events:none}::view-transition-group(root),::view-transition-old(root){animation:none}::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
-::view-transition-new(root){animation:rise .9s cubic-bezier(.65,0,.35,1) both}.up::view-transition-new(root){animation-name:fall}@keyframes rise{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}@keyframes fall{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+/* the big name on About, and the titles on phones, open as their page scrolls in */
+@supports(animation-timeline:view()){.page{view-timeline:--in}.giant{animation:pull linear both;animation-timeline:--in;animation-range:entry 25% entry 96%}@media(max-width:759px),(max-aspect-ratio:1/1) and (max-width:1100px){.head h1{animation:pull linear both;animation-timeline:--in;animation-range:entry 25% entry 96%}}}}
 /* short phones: smaller words on Home, so the tower keeps its room */
 @media(max-width:759px) and (max-height:719px){#home .lead{font-size:17px}#say{padding-top:10px}#say blockquote{font-size:18px}#home .word{font-size:calc((100vw - 2*var(--pad))/6.3)}#home .btn{margin-top:12px}#home-links{margin-top:0}.cover{padding-bottom:12px}.hint{bottom:66px}}
 /* narrow phones: the two send buttons stack at one width */
 @media(max-width:407px){#msg .acts{display:grid}}
-</style></head><body data-t="pine">
+</style></head><body><div id="sky" aria-hidden="true"></div>
 <canvas id="draw" aria-hidden="true"></canvas>
 <header class="bar" id="bar"><a class="logo" href="#home" aria-label="Subhangi Das, home page">S.Das</a>
 <a class="btn reach" href="#contact">Contact</a><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -698,13 +710,13 @@ atom:{yaw:-.4,pitch:.2,f(L,B,P,A){const PI=Math.PI,turn=(p,a,b)=>{const[x,y,z]=p
   // rays leaving the nucleus
   for(const h of[.32,2.5,4.35])A([.75*Math.cos(h),.75*Math.sin(h),0],[3.5*Math.cos(h),3.5*Math.sin(h),0],.2);
   for(const h of[1.25,3.45,5.55]){const l=[];for(let i=0;i<=72;i++){const d=.75+i/72*2.9,s=.11*Math.sin(i*PI/6);l.push([d*Math.cos(h)-s*Math.sin(h),d*Math.sin(h)+s*Math.cos(h),0])}P(l,1.1)}}}};
-const cv=$('draw'),INK={pine:'#cdeea6',lime:'#0a3a22',mist:'#17502f'},PAPER={pine:'#07331f',lime:'#b9e284',mist:'#e6f2d6'};
+const cv=$('draw'),INK={pine:'#cdeea6',lime:'#0a3a22',mist:'#17502f'},PAPER={pine:[7,51,31],lime:[185,226,132],mist:[230,242,214]};
 const PAGES=[...document.querySelectorAll('.page')],IDS=PAGES.map(p=>p.id),OLD={top:'home',education:'experience',skills:'experience',training:'experience',gallery:'projects',river:'rivers',morphology:'rivers'},TITLE=document.title;
-const PHONE=matchMedia('(max-width:759px),(max-aspect-ratio:1/1) and (max-width:1100px)'),NP=PHONE.matches?2200:3200,FOC=4.2,bank={},v1=[0,0,0],v2=[0,0,0],clamp=(x,a,b)=>x<a?a:x>b?b:x,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const PHONE=matchMedia('(max-width:759px),(max-aspect-ratio:1/1) and (max-width:1100px)'),FOC=4.2,bank={},v1=[0,0,0],v2=[0,0,0],clamp=(x,a,b)=>x<a?a:x>b?b:x,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 let W=0,H=0,dpr=1,small=false,page=null,cy=1,sy=0,cp=1,sp=0;
 const cam=(y,p)=>{cy=Math.cos(y);sy=Math.sin(y);cp=Math.cos(p);sp=Math.sin(p)};
 const pr=(x,y,z,o)=>{const X=x*cy+z*sy,Z=z*cy-x*sy,w=y*sp+Z*cp,f=FOC/(FOC-w);o[0]=X*f;o[1]=(Z*sp-y*cp)*f;o[2]=w};
-// builds a drawing once: its lines, its size on screen, and the same lines cut into NP short pieces
+// builds a drawing once: its lines, and its size on screen
 function make(key){if(bank[key])return bank[key];
   const[n,...a]=key.split(':'),o=SHAPES[n],s=[],L=(p,q,w=1)=>s.push([...p,...q,w]);
   const P=(p,w,c)=>p.forEach((q,i)=>{const r=p[i+1]||(c&&p[0]);if(r)L(q,r,w)});
@@ -716,107 +728,110 @@ function make(key){if(bank[key])return bank[key];
   s.forEach((q,i)=>{for(let j=0;j<6;j++)m[i*7+j]=(q[j]-c[j%3])*k;m[i*7+6]=.55+q[6]*.6});
   const b=[1e9,1e9,-1e9,-1e9];cam(o.yaw,o.pitch);
   for(let i=0;i<m.length;i+=7)for(const j of[0,3]){pr(m[i+j],m[i+j+1],m[i+j+2],v1);b[0]=Math.min(b[0],v1[0]);b[1]=Math.min(b[1],v1[1]);b[2]=Math.max(b[2],v1[0]);b[3]=Math.max(b[3],v1[1])}
-  const d={m,p:chop(m,b),box:b,yaw:o.yaw,pitch:o.pitch,sway:o.sway,y0:(lo[1]-c[1])*k,yh:(hi[1]-lo[1])*k};
+  const d={m,k,box:b,yaw:o.yaw,pitch:o.pitch,sway:o.sway,y0:(lo[1]-c[1])*k,yh:(hi[1]-lo[1])*k};
   // a living drawing (the river) writes its lines again whenever it has moved
-  if(o.live){const M=new Float32Array(7*7000);d.redo=()=>{let j=0;o.live((x,y,z,X,Y,Z,w)=>{if(j>M.length-7)return;M[j++]=(x-c[0])*k;M[j++]=(y-c[1])*k;M[j++]=(z-c[2])*k;M[j++]=(X-c[0])*k;M[j++]=(Y-c[1])*k;M[j++]=(Z-c[2])*k;M[j++]=.55+w*.6});d.m=M.subarray(0,j);d.p=null};d.chop=()=>{cam(o.yaw,o.pitch);d.p=chop(d.m,b)}}
+  if(o.live){const M=new Float32Array(7*7000);d.redo=()=>{let j=0;o.live((x,y,z,X,Y,Z,w)=>{if(j>M.length-7)return;M[j++]=(x-c[0])*k;M[j++]=(y-c[1])*k;M[j++]=(z-c[2])*k;M[j++]=(X-c[0])*k;M[j++]=(Y-c[1])*k;M[j++]=(Z-c[2])*k;M[j++]=.55+w*.6});d.m=M.subarray(0,j)}}
   return bank[key]=d}
-// cuts the lines of a drawing into NP short pieces, sorted from top to bottom, so that one drawing can turn into another
-function chop(m,b){const n=m.length/7,len=[];let tot=0;for(let j=0;j<m.length;j+=7){const l=Math.hypot(m[j+3]-m[j],m[j+4]-m[j+1],m[j+5]-m[j+2]);len.push(l);tot+=l}
-  const cnt=len.map(l=>Math.max(1,Math.floor(l/tot*NP)));let left=NP-cnt.reduce((x,y)=>x+y,0);for(let i=0,guard=0;left&&guard<9e4;i=(i+1)%n,guard++)if(left>0){cnt[i]++;left--}else if(cnt[i]>1){cnt[i]--;left++}
-  const T=[];cnt.forEach((n,i)=>{const j=i*7;for(let q=0;q<n;q++){const t=[];for(const f of[q/n,(q+1)/n])for(let d=0;d<3;d++)t.push(m[j+d]+(m[j+3+d]-m[j+d])*f);t.push(m[j+6]);pr((t[0]+t[3])/2,(t[1]+t[4])/2,(t[2]+t[5])/2,v1);t.push(Math.floor((v1[1]-b[1])/(b[3]-b[1])*12.99)*10+(v1[0]-b[0])/(b[2]-b[0])*9);T.push(t)}});
-  // with more lines than pieces, keep an even spread of them
-  const U=T.length>NP?T.filter((t,i)=>Math.floor(i*NP/T.length)!==Math.floor((i-1)*NP/T.length)).slice(0,NP):T;U.sort((x,y)=>x[7]-y[7]);const p=new Float32Array(NP*7);U.forEach((t,i)=>{for(let j=0;j<7;j++)p[i*7+j]=t[j]});return p}
 
 // THE PORTRAIT: upright lines whose thickness follows the light and dark of the photo
 const photo=new Image(),tone=new Image(),face={face:1,ok:0};let td=null;
 function buildFace(){face.ok=0;if(!td||!W)return;
-  const G=$('about').querySelector('.giant'),top=G.offsetTop+G.offsetHeight*(small?.78:.5),h=(H-top)/.925,w=h*tone.width/tone.height,x=(W<1100&&!small?W*.66:W/2)-w/2-(small?0:w*.02),y=H-h,q=clamp(w/(dpr>1.4?146:114),small?2.2:3.4,7),n=Math.floor(w/q),c=document.createElement('canvas'),k=c.getContext('2d'),R=[];
-  Object.assign(face,{x,y,w,h,q,n,top});c.width=W*dpr;c.height=H*dpr;k.scale(dpr,dpr);
+  const G=$('about').querySelector('.giant'),top=G.offsetTop+G.offsetHeight*(small?.78:.5),h=(H-top)/.925,w=h*tone.width/tone.height,x=(W<1100&&!small?W*.66:W/2)-w/2-(small?0:w*.02),y=H-h,q=clamp(w/(dpr>1.4?146:114),small?2.2:3.4,7),n=Math.floor(w/q),R=[];
+  Object.assign(face,{x,y,w,h,q,n,top});
   const at=(px,py,o)=>{const u=clamp((px-x)/w*td.width,0,td.width-1.01),v=clamp((py-y)/h*td.height,0,td.height-1.01),i=u|0,j=v|0,a=u-i,b=v-j,I=(j*td.width+i)*4,J=I+td.width*4,D=td.data;return(D[I+o]*(1-a)+D[I+4+o]*a)*(1-b)+(D[J+o]*(1-a)+D[J+4+o]*a)*b};
   for(let i=0;i<n;i++){const X=x+(i+.5)*q,u=(i+.5)/n,e=clamp(Math.min(u,1-u)/.1,0,1),fade=e*e*(3-2*e);let run=null;
     for(let Y=y;Y<=H+3;Y+=2){const on=Y>=y&&at(X,Y,1)>128&&fade>.04;if(on){const t=clamp((at(X,Y,0)/255-.1)/.78,0,1);(run||(run=[])).push([Y,(.08+.87*(1-t))*q*fade])}if((!on||Y+2>H+3)&&run){if(run.length>2)R.push([X,run]);run=null}}}
-  k.fillStyle=PAPER.lime;for(const[X,run]of R)k.fillRect(X-q/2-.3,run[0][0],q+.6,run[run.length-1][0]-run[0][0]);
-  k.fillStyle=INK.lime;k.beginPath();for(const[X,run]of R){run.forEach(([Y,t],i)=>i?k.lineTo(X-t/2,Y):k.moveTo(X-t/2,Y));for(let i=run.length-1;i>=0;i--)k.lineTo(X+run[i][1]/2,run[i][0]);k.closePath()}k.fill();
-  // the same lines cut into NP short pieces, for the flight between pages
-  const tot=R.reduce((s,r)=>s+r[1].length,0),step=Math.max(2,tot/NP),T=[];for(const[X,run]of R)for(let i=0;i<run.length-1;i+=step){const a=run[Math.floor(i)],b=run[Math.min(run.length-1,Math.ceil(i+step))];T.push([X,a[0],X,b[0],run[Math.min(run.length-1,Math.floor(i+step/2))][1]])}
-  while(T.length<NP)T.push(T[(Math.random()*T.length)|0]);T.length=NP;T.sort((a,b)=>Math.floor((a[1]-y)/h*12.99)*10+(a[0]-x)/w*9-Math.floor((b[1]-y)/h*12.99)*10-(b[0]-x)/w*9);
-  face.p=new Float32Array(NP*6);T.forEach((t,i)=>{for(let j=0;j<5;j++)face.p[i*6+j]=t[j];face.p[i*6+5]=1});face.c=c;face.pack=null;face.ok=1}
+  const c=document.createElement('canvas'),k=c.getContext('2d');c.width=W*dpr;c.height=H*dpr;k.scale(dpr,dpr);k.fillStyle='#0a3a22';k.beginPath();
+  for(const[X,run]of R){run.forEach(([Y,t],i)=>i?k.lineTo(X-t/2,Y):k.moveTo(X-t/2,Y));for(let i=run.length-1;i>=0;i--)k.lineTo(X+run[i][1]/2,run[i][0]);k.closePath()}k.fill();
+  face.c=c;face.runs=R.map(([X,run])=>[(X-x)/w,X,run[0][0],Math.min(run[run.length-1][0],G.offsetTop+G.offsetHeight)]).filter(c=>c[3]>c[2]);face.ok=1}
 
-// MOTION. Every page keeps its own drawing: which one it is, where it sits, how it is turned, and any change it is halfway through.
-// Wide screens share one sheet that stays still while the pages scroll past, so each structure turns into the next one as you scroll.
-// On phones each page has its own sheet that scrolls with it, and the drawing is built from the ground up when it comes into view.
-const ART=PAGES.map(p=>({p,key:'',d:null,from:null,mid:new Float32Array(NP*6),end:new Float32Array(NP*6),t0:0,dur:0,slot:null,lock:0,seen:null,top:0,spot:{x:0,y:0,s:1},yaw:0,pit:0,ty:0,tp:0,spin:0,u:0,vu:0,hold:null,cv:null,g:null,need:false}));
-const art=id=>ART[IDS.indexOf(id)],sheet=cv.getContext('2d'),between=new Float32Array(NP*6),lag=new Float32Array(NP).map(()=>Math.random()),drift=new Float32Array(NP).map(()=>(Math.random()-.5)*2),eye={x:0,to:0,o:0,scan:0};
-let big=new Float32Array(NP*6),TOPS=[],TALL=[],flow=0,split=false,raf=0,last=0,quiet=0;
+// MOTION. Every page keeps its own drawing. h is how much of it stands: 0 is flat on the ground, 1 is finished.
+// To change a drawing, it is lowered to the ground and the next one is raised there, floor by floor, so what you see is always a clean drawing.
+// Wide screens share one sheet that stays still while the words scroll past; your scrolling lowers one structure and raises the next.
+// On phones each page has its own sheet that scrolls with it, and the drawing rises as it comes into view.
+const ART=PAGES.map((p,i)=>({p,i,key:'',slot:null,d:null,next:null,h:0,vh:0,first:true,fresh:true,side:1,show:'',spot:{x:0,y:0,s:1},goal:null,top:0,tall:0,lock:0,yaw:0,pit:0,ty:0,tp:0,spin:0,u:0,vu:0,hold:null,cv:null,g:null,need:false}));
+const art=id=>ART[IDS.indexOf(id)],sheet=cv.getContext('2d'),root=document.documentElement,sky=getComputedStyle($('sky')),eye={x:0,to:0,o:0,scan:0};
+let big=new Float32Array(6*500),TOPS=[],TALL=[],on=0,aim=0,raf=0,last=0,quiet=0,melt=0,ink=INK.pine,paper='rgb(7,51,31)',sun=0,foot='';
 const wake=a=>{if(a)a.need=true;else for(const x of ART)x.need=true;if(!raf&&W){last=performance.now();raf=requestAnimationFrame(tick)}};
+// puts the whole screen in the colours of one page. The background melts in one second; the words always wear the green that is nearest to it
+function wear(p){const n=p.dataset.t;if(root.dataset.t===n)return;root.dataset.t=n;document.querySelector('meta[name=theme-color]').content=`rgb(${PAPER[n]})`;melt=performance.now()+1000;if(!W||calm||root.classList.contains('still'))tint(true);wake()}
+function tint(now){const n=root.dataset.t,c=now?PAPER[n]:sky.backgroundColor.match(/[\d.]+/g).map(Number),far=k=>Math.hypot(...PAPER[k].map((v,i)=>v-c[i])),w=Object.keys(PAPER).reduce((a,b)=>far(b)<far(a)?b:a);
+  paper=`rgb(${c.slice(0,3)})`;sun=clamp(1-far('lime')/269,0,1);if(root.dataset.w!==w){root.dataset.w=w;ink=INK[w];for(const a of ART)a.need=true}}
 // on phones the drawing moves into the row that is open and in view, and back up when that row scrolls away
-const nook=a=>{if(!small)return null;if(performance.now()<a.lock)return a.slot;const s=a.p.querySelector('details[open]>div>.slot');if(!s)return null;const r=s.getBoundingClientRect();return(r.bottom>90&&r.top<innerHeight-60)||a.p.querySelector('h1').getBoundingClientRect().top<60?s:null};
-const keyOf=a=>{const d=a.p.querySelector('details[open][data-draw]');return d&&(!small||a.slot)?d.dataset.draw:a.p.id==='services'?house():a.p.dataset.draw};
+const asked=a=>a.next||a,nook=a=>{if(!small)return null;if(performance.now()<a.lock)return asked(a).slot;const s=a.p.querySelector('details[open]>div>.slot');if(!s)return null;const r=s.getBoundingClientRect();return(r.bottom>90&&r.top<innerHeight-60)||a.p.querySelector('h1').getBoundingClientRect().top<60?s:null};
+const keyOf=(a,slot)=>{const d=a.p.querySelector('details[open][data-draw]');return d&&(!small||slot)?d.dataset.draw:a.p.id==='services'?house():a.p.dataset.draw};
 // finds the room a drawing has on its page, measured from the top of the page
-function place(a,old=0){const d=a.d,p=a.p,b=d.box;a.top=0;
-  if(a.slot){const P=p.getBoundingClientRect().top,q=a.slot.getBoundingClientRect(),y=q.top-P,T=clamp(old<q.top+q.height/2?y+q.height+8-H:y-8,0,Math.max(0,p.offsetHeight-H)),s=Math.min((W-40)/(b[2]-b[0]),(q.height-12)/(b[3]-b[1]));a.top=T;a.spot={s,x:W/2-(b[0]+b[2])/2*s,y:y-T+q.height/2-(b[1]+b[3])/2*s}}
+function place(a){const d=a.d,p=a.p,b=d.box;a.top=0;a.tall=H;a.goal=null;
+  if(a.slot){const P=p.getBoundingClientRect().top,q=a.slot.getBoundingClientRect(),y=q.top-P,A=a.tall=Math.min(H,Math.ceil(q.height)+110),T=clamp(y+(q.height-A)/2,0,Math.max(0,p.offsetHeight-A)),s=Math.min((W-40)/(b[2]-b[0]),(q.height-12)/(b[3]-b[1]));a.top=T;a.spot={s,x:W/2-(b[0]+b[2])/2*s,y:y-T+q.height/2-(b[1]+b[3])/2*s}}
   else if(!d.face){const h=p.querySelector('h1'),cover=p.classList.contains('cover'),l=$('say'),r=cover?small?[20,l.offsetTop+l.offsetHeight+14,W-20,h.offsetTop+4]:[W*.44,110,W-(W<1200?130:40),h.offsetTop+h.offsetHeight*.1]:small?[20,70,W-20,h.parentElement.offsetHeight-h.offsetHeight-32]:[40,110,W*.515,H-h.offsetHeight-56],
-    s=Math.min((r[2]-r[0])/(b[2]-b[0]),(r[3]-r[1])/(b[3]-b[1]));a.spot={s,x:(r[0]+r[2])/2-(b[0]+b[2])/2*s,y:cover?r[3]-b[3]*s:(r[1]+r[3])/2-(b[1]+b[3])/2*s}}
-  if(a.cv)a.cv.style.top=a.top+'px'}
-function project(a,arr,n,out){cam(a.yaw,a.pit);const{x,y,s}=a.spot,d=a.d,u=a.u,sw=d.sway&&Math.abs(u)>1e-5,bend=Y=>u*Math.pow(clamp((Y-d.y0)/d.yh,0,1),1.35);
-  for(let i=0,j=0,q=0;i<n;i++,j+=7,q+=6){pr(arr[j]+(sw?bend(arr[j+1]):0),arr[j+1],arr[j+2],v1);pr(arr[j+3]+(sw?bend(arr[j+4]):0),arr[j+4],arr[j+5],v2);out[q]=x+v1[0]*s;out[q+1]=y+v1[1]*s;out[q+2]=x+v2[0]*s;out[q+3]=y+v2[1]*s;out[q+4]=arr[j+6];out[q+5]=clamp(.6+(v1[2]+v2[2])*.5,.26,1)}return out}
-// moves every short line part of the way from f to e, the lowest ones first. Returns true once they have all arrived
-function mix(f,e,t,grow,a,out){const yb=a.d.face?H:a.spot.y+a.d.box[3]*a.spot.s,yh=yb-(a.d.face?face.y:a.spot.y+a.d.box[1]*a.spot.s);let done=true;
-  for(let i=0,q=0;i<NP;i++,q+=6){const low=clamp((yb-e[q+1])/yh,0,1),d=grow?low*.62+lag[i]*.08:low*.26+lag[i]*.16,k=ease(clamp((t-d)/(1-(grow?.7:.42)),0,1)),r=1-k,b=grow?0:Math.sin(Math.PI*k)*34*drift[i];if(k<1)done=false;
-    out[q]=f[q]*r+e[q]*k+b;out[q+1]=f[q+1]*r+e[q+1]*k;out[q+2]=f[q+2]*r+e[q+2]*k+b;out[q+3]=f[q+3]*r+e[q+3]*k;out[q+4]=f[q+4]*r+e[q+4]*k;out[q+5]=f[q+5]*r+e[q+5]*k}return done}
-// the short lines of a drawing as they are right now, also halfway through a change
-function lines(a,now){const d=a.d;if(!d||(d.face&&!face.ok))return null;if(d.redo&&!d.p)d.chop();const e=d.face?face.p:project(a,d.p,NP,a.end);if(!a.from)return e;
-  if(mix(a.from,e,(now-a.t0)/a.dur,a.dur>1500,a,a.mid)){a.from=null;if(d.face)eye.scan=now;if(d.sway&&a.dur>1500)a.vu=.42}return a.mid}
-const ready=a=>{if(!a.d){a.key=keyOf(a);a.d=a.key==='face'?face:make(a.key);a.yaw=a.ty=a.d.yaw||0;a.pit=a.tp=a.d.pitch||0;place(a)}return a};
-// changes a drawing. Its lines fly from where they are now; with nothing to start from, it is built from the ground up
-function change(a,k,start){const now=performance.now(),t=a.seen??(a.cv?a.cv.getBoundingClientRect().top:0),old=t+a.spot.y,f=start||(a.d&&(!small||a.g)?lines(a,now)?.slice():null);
-  a.key=k;a.d=k==='face'?face:make(k);a.from=null;a.spin=a.u=a.vu=0;if(a.d.face)eye.o=eye.to=eye.scan=0;else{a.yaw=a.ty=a.d.yaw;a.pit=a.tp=a.d.pitch}place(a,old);
-  if(f&&a.cv){const d=clamp(t-a.cv.getBoundingClientRect().top,-H,H);if(d)for(let i=0;i<f.length;i+=6){f[i+1]+=d;f[i+3]+=d}}
-  const e=calm?null:lines(a,now);if(e){if(f)a.from=f;else{const b=a.d.face?H+20:a.spot.y+a.d.box[3]*a.spot.s;a.from=new Float32Array(e);for(let i=0;i<NP*6;i+=6){a.from[i+1]=a.from[i+3]=b;a.from[i+4]=.5;a.from[i+5]=0}}a.t0=now;a.dur=f?1250:1800}wake(a)}
-function refresh(a,s=nook(a)){const moved=s!==a.slot;a.slot=s;const k=keyOf(a);if(moved||k!==a.key)change(a,k)}
+    s=Math.min((r[2]-r[0])/(b[2]-b[0]),(r[3]-r[1])/(b[3]-b[1]));a.spot={s,x:(r[0]+r[2])/2-(b[0]+b[2])/2*s,y:cover?r[3]-b[3]*s:(r[1]+r[3])/2-(b[1]+b[3])/2*s};if(small&&!cover)a.tall=Math.min(H,h.parentElement.offsetHeight+20)}
+  fold(a)}
+// phones: puts the sheet where the drawing is, and makes it only as tall as the drawing needs
+function fold(a){const c=a.cv;if(!c)return;c.style.top=a.top+'px';c.style.height=a.tall+'px';const w=a.g?Math.round(W*dpr):0,h=a.g?Math.round(a.tall*dpr):0;if(c.width!==w)c.width=w;if(c.height!==h)c.height=h}
+function load(a,k,slot){a.key=k;a.slot=slot;a.next=null;a.d=k==='face'?face:make(k);a.spin=a.u=a.vu=0;if(a.d.face)eye.o=eye.to=eye.scan=0;else{a.yaw=a.ty=a.d.yaw;a.pit=a.tp=a.d.pitch}place(a)}
+const ready=a=>{if(!a.d){const s=nook(a);load(a,keyOf(a,s),s)}return a};
+// asks for another drawing. A house that only gains or loses a floor stays standing: low is the level at which one house can take over from the other
+const real=d=>d.yh/d.k,houses=(a,b)=>a.startsWith('house')&&b.startsWith('house');
+function change(a,key,slot){a.next={key,slot,low:a.d&&houses(a.key,key)&&a.slot===slot?Math.min(1,real(make(key))/real(a.d)):0};
+  // nobody can see the old one (phones: it is off the screen, or its sheet was put away): no need to lower it first
+  const r=small&&a.d&&(a.slot||a.p.querySelector('.head')||a.p).getBoundingClientRect();if(!a.d||small&&(!a.g||r.bottom<60||r.top>innerHeight)){a.next.low=0;a.h=a.vh=0;swap(a)}wake(a)}
+function refresh(a,s=nook(a)){const k=keyOf(a,s),n=asked(a);if(s!==n.slot||k!==n.key){if(a.next&&s===a.slot&&k===a.key){a.next=null;wake(a)}else change(a,k,s)}}
+function swap(a){const{key,slot,low}=a.next,o=a.d,s=a.spot,foot=(d,s)=>{cam(d.yaw,d.pitch);pr(0,d.y0,0,v1);return v1[1]*s};load(a,key,slot);
+  if(low){const n=a.d,z=s.s*o.k/n.k;a.h=Math.min(1,real(o)/real(n));a.goal=a.spot;a.spot={s:z,x:s.x,y:s.y+foot(o,s.s)-foot(n,z)}}else a.h=0}
+// how much of a drawing should stand, going by where the reader has scrolled to
+function want(a){if(a.slot||calm)return 1;const y=scrollY,up=(TOPS[a.i]-y)/H,dn=((TOPS[a.i+1]??1e9)-y)/H;if(a.h>.985)a.side=up>.001?1:dn<1?-1:a.side;
+  return small?clamp((.68-up)/.46,0,1):clamp(Math.min((.56-up)/.46,(dn-.56)/.34),0,1)}
+// moves h like a weight on a soft spring, so it starts and stops gently. True while it is still moving
+function rise(a,to,dt,w){a.vh+=(w*w*(to-a.h)-2*w*a.vh)*dt;a.h+=a.vh*dt;if(Math.abs(to-a.h)<.0008&&Math.abs(a.vh)<.02){a.h=to;a.vh=0;return false}return true}
+function move(a,dt,leave){if(calm){if(a.next)load(a,a.next.key,a.next.slot);a.h=1;return false}
+  if(leave||a.next){const low=leave?0:a.next.low;if(leave&&a.h>.985)a.side=-leave;if(a.h>low)rise(a,low-.35,dt,8.5);if(a.h<=low){a.vh=clamp(-a.vh*.5,0,4);if(leave)a.h=0;else swap(a)}return true}
+  const to=want(a)*(a.d.face?clamp((sun-.12)/.3,0,1):1),go=rise(a,to,dt,a.first?4.2:8.5);a.h=Math.max(0,a.h);if(a.fresh&&a.h>.985){if(a.first&&a.d.sway)a.vu=.42;if(a.d.face)eye.scan=performance.now();a.first=a.fresh=false}return go}
 
-// PAINTING. R lists the page colours behind the sheet, top to bottom: ['pine',from,to]. Lines take the ink that suits each one
+// PAINTING
+// the lines of a drawing on the screen. Whatever belongs above the level that has been reached lies flat on top, like floors waiting on a lift
+function project(a,arr,n,out){const d=a.d,h=clamp(a.h,0,1),{x,y,s}=a.spot,all=h>.9995,top=d.y0+d.yh*h*1.1,band=d.yh*.1*Math.min(1,h*4)+1e-6,cut=top-band,u=a.u,sw=d.sway&&Math.abs(u)>1e-5,bend=Y=>u*Math.pow(clamp((Y-d.y0)/d.yh,0,1),1.35),flat=Y=>Y<cut?Y:top-band*Math.exp((cut-Y)/band);
+  cam(a.yaw+a.side*(1-h)*.55,a.pit);
+  for(let i=0,j=0,q=0;i<n;i++,j+=7,q+=6){let p=arr[j+1],r=arr[j+4],w=1;if(!all){w=1-.86*clamp((Math.min(p,r)-top)/(d.yh*.22),0,1);p=flat(p);r=flat(r)}
+    pr(arr[j]+(sw?bend(p):0),p,arr[j+2],v1);pr(arr[j+3]+(sw?bend(r):0),r,arr[j+5],v2);out[q]=x+v1[0]*s;out[q+1]=y+v1[1]*s;out[q+2]=x+v2[0]*s;out[q+3]=y+v2[1]*s;out[q+4]=arr[j+6];out[q+5]=clamp(.6+(v1[2]+v2[2])*.5,.26,1)*w}return out}
 function pack(a,n){const P={};for(let i=0,q=0;i<n;i++,q+=6){const k=Math.min(11,Math.round((a[q+4]-.4)/.5))*4+Math.min(3,Math.floor(a[q+5]*4));(P[k]||(P[k]=new Path2D())).moveTo(a[q],a[q+1]);P[k].lineTo(a[q+2],a[q+3])}return P}
-function ink(g,P,c,al){g.strokeStyle=c;for(const k in P){g.lineWidth=.4+Math.floor(k/4)*.5;g.globalAlpha=al*(k%4+1)/4;g.stroke(P[k])}g.globalAlpha=1}
-const within=(g,a,b,f)=>{g.save();g.beginPath();g.rect(0,a,W,b-a);g.clip();f();g.restore()};
-function both(g,P,al,R){for(const[t,a,b]of R)if(R.length>1)within(g,a,b,()=>ink(g,P,INK[t],al));else ink(g,P,INK[t],al)}
-function portrait(g,R,al){for(const[t,a,b]of R)within(g,a,b,()=>{if(t==='lime'){g.globalAlpha=al;g.drawImage(face.c,0,0,W,H);g.globalAlpha=1}else ink(g,face.pack||(face.pack=pack(face.p,NP)),INK[t],al)})}
-function paint(a,g,R,now,dt){const d=a.d;if(!d)return false;
-  if(d.face&&face.plain){if(!photo.width){photo.onload=()=>wake();return false}const r=$('about').querySelector('.giant'),h=(H-r.offsetTop-r.offsetHeight*.6)/.925,w=h*photo.width/photo.height;for(const[t,a,b]of R)if(t==='lime')within(g,a,b,()=>g.drawImage(photo,(W<1100&&!small?W*.66:W/2)-w/2,H-h,w,h));return false}
-  if(d.face&&!face.ok)return false;
-  if(a.from){const z=d.face?clamp(((now-a.t0)/a.dur-.78)/.22,0,1):0,l=lines(a,now);if(z<1)both(g,pack(l,NP),1-z*z,R);if(z)portrait(g,R,z);return true}
-  if(d.face){portrait(g,R,1);return blinds(g,R,now,dt)}
-  const n=d.m.length/7;if(n*6>big.length)big=new Float32Array(n*6);both(g,pack(project(a,d.m,n,big),n),1,R);return d.redo?flows(d,dt):false}
+function strokes(g,P,al){g.strokeStyle=ink;for(const k in P){g.lineWidth=.4+Math.floor(k/4)*.5;g.globalAlpha=al*(k%4+1)/4;g.stroke(P[k])}g.globalAlpha=1}
+// the portrait: dark upright lines on paper in the colour of the screen. It grows from the ground up, and comes and goes with the light
+const level=(u,h)=>H-(H-face.y)*clamp(h*1.22-.22*(1-Math.sin(Math.PI*u)),0,1);
+function portrait(g,h){const q=face.q,snap=v=>Math.round(v*dpr)/dpr;g.fillStyle=small?`rgb(${PAPER.lime})`:paper;for(const[u,X,a,b]of face.runs){const y=Math.max(a,level(u,h));if(y<b)g.fillRect(X-q/2-.3,y,q+.6,b-y)}
+  if(h>.9995)g.drawImage(face.c,0,0,W,H);else for(let i=0;i<=face.n;i++){const x=snap(face.x+i*q),w=snap(face.x+(i+1)*q)-x,y=snap(level((i+.5)*q/face.w,h));if(y<H&&w>0)g.drawImage(face.c,x*dpr,y*dpr,w*dpr,(H-y)*dpr,x,y,w,H-y)}}
+function paint(a,g,now,dt){const d=a.d;if(!d||a.h<=0)return false;
+  if(d.face&&face.plain){if(!photo.width){photo.onload=()=>wake();return false}const r=$('about').querySelector('.giant'),h=(H-r.offsetTop-r.offsetHeight*.6)/.925,w=h*photo.width/photo.height;g.globalAlpha=clamp(a.h,0,1);g.drawImage(photo,(W<1100&&!small?W*.66:W/2)-w/2,H-h,w,h);g.globalAlpha=1;return false}
+  if(d.face){if(!face.ok)return false;portrait(g,a.h);return a.h>.9?blinds(g,now,dt):false}
+  const n=d.m.length/7;if(n*6>big.length)big=new Float32Array(n*6);strokes(g,pack(project(a,d.m,n,big),n),clamp(a.h/.08,0,1));return d.redo?flows(d,dt):false}
 // lets the river move, and counts the loops it leaves behind
 function flows(d,dt){if(!RIVER.shown){RIVER.shown=true;if(!calm)RIVER.run=2.4}const n=RIVER.cuts;if(!RIVER.pass(dt))return false;d.redo();if(RIVER.cuts!==n)count();return true}
 const count=()=>{if(RIVER.asked)$('cuts').textContent=RIVER.cuts===1?'1 loop has broken off':RIVER.cuts+' loops have broken off'},ask=()=>{if(!RIVER.asked){RIVER.asked=true;RIVER.cuts=0}};
 $('flow').onclick=()=>{const a=art('rivers');for(const r of a.p.querySelectorAll('details[open]'))r.open=false;ask();if(calm){const d=make('river');RIVER.leap(300);d.redo();count()}else RIVER.run=4.4;wake(a)};
-// halfway between two pages: k says how far the lines have flown from one drawing to the other
-function cross(a,b,k,g,R,now,dt){const A=lines(a,now),B=lines(b,now);if(!A||!B)return paint(B&&(k>.5||!A)?b:a,g,R,now,dt);
-  const z=a.d.face?clamp(1-k/.22,0,1):b.d.face?clamp((k-.78)/.22,0,1):0;mix(A,B,k,false,b,between);if(z<1)both(g,pack(between,NP),1-z*z,R);if(z)portrait(g,R,z);return!!(a.from||b.from)}
 // moving over the portrait opens the lines like blinds and shows the photo
-function blinds(g,R,now,dt){const r=small?74:130;let busy=false;if(eye.scan){const k=(now-eye.scan)/1900;if(k>=1){eye.scan=0;eye.o=0}else{eye.x=face.x-r+(face.w+2*r)*(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2);eye.o=1;busy=true}}
+function blinds(g,now,dt){const r=small?74:130;let busy=false;if(eye.scan){const k=(now-eye.scan)/1900;if(k>=1){eye.scan=0;eye.o=0}else{eye.x=face.x-r+(face.w+2*r)*(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2);eye.o=1;busy=true}}
   else{eye.o+=(eye.to-eye.o)*(1-Math.exp(-dt*8));if(Math.abs(eye.to-eye.o)>.004)busy=true;else eye.o=eye.to}
-  if(eye.o<.01||!photo.width)return busy;const q=face.q,c=photo.width/face.w;
-  for(const[t,a,b]of R)if(t==='lime')within(g,a,b,()=>{for(let i=0;i<face.n;i++){const X=face.x+(i+.5)*q,k=eye.o*(1-Math.abs(X-eye.x)/r);if(k<=.02)continue;const w=Math.min(q+.7,q*1.35*k*(2-k)),sx=(X-w/2-face.x)*c;if(sx<0||sx+w*c>photo.width)continue;g.drawImage(photo,sx,0,w*c,photo.height,X-w/2,face.y,w,face.h)}});return busy}
+  if(eye.o<.01||!photo.width||sun<.6)return busy;const q=face.q,c=photo.width/face.w;
+  for(let i=0;i<face.n;i++){const X=face.x+(i+.5)*q,k=eye.o*(1-Math.abs(X-eye.x)/r);if(k<=.02)continue;const w=Math.min(q+.7,q*1.35*k*(2-k)),sx=(X-w/2-face.x)*c;if(sx<0||sx+w*c>photo.width)continue;g.drawImage(photo,sx,0,w*c,photo.height,X-w/2,face.y,w,face.h)}return busy}
 
-// where the reader is, as one number: 3 is page 3, and 3.4 is 40% of the way through the change to page 4
-function where(){const y=scrollY;let i=TOPS.length-1;while(i&&TOPS[i]>y+1)i--;const n=TOPS[i+1];return n===undefined?i:i+clamp((1-(n-y)/H-.12)/.66,0,1)}
-function inks(){const y=scrollY,R=[];PAGES.forEach((p,i)=>{const a=R.length?TOPS[i]-y:0,b=Math.min(H,(TOPS[i+1]??1e9)-y);if(b<=0||a>=H)return;const l=R[R.length-1],t=p.dataset.t;l&&l[0]===t?l[2]=b:R.push([t,a,b])});return R}
+// one step of everything that moves: turning, swaying, and a house settling into its new size
 function step(a,dt){let run=false;a.yaw+=(a.ty+a.spin-a.yaw)*(1-Math.exp(-dt*7));a.pit+=(a.tp-a.pit)*(1-Math.exp(-dt*7));if(Math.abs(a.ty+a.spin-a.yaw)+Math.abs(a.tp-a.pit)>.0006)run=true;
+  if(a.goal){const k=1-Math.exp(-dt*7),s=a.spot,o=a.goal;let far=0;for(const c of['x','y','s']){far+=Math.abs(o[c]-s[c]);s[c]+=(o[c]-s[c])*k}if(far<.3){a.spot=o;a.goal=null}run=true}
   if(a.d&&a.d.sway){if(a.hold!==null){a.u+=(a.hold-a.u)*(1-Math.exp(-dt*16));run=true}else{const w=6.6;a.vu+=(-w*w*a.u-2*.05*w*a.vu)*dt;a.u+=a.vu*dt;if(Math.abs(a.u)+Math.abs(a.vu)>.0012)run=true;else a.u=a.vu=0}}return run}
 const wipe=g=>{g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H)};
 function tick(now){raf=0;const dt=clamp((now-last)/1000,0,.034);last=now;let run=false;
-  if(small)for(const a of ART){if(!a.g||!a.need)continue;const r=step(a,dt);wipe(a.g);a.need=paint(a,a.g,[[a.p.dataset.t,0,H]],now,dt)||r;run=run||a.need}
-  else{const f=calm?Math.round(where()):where();if(calm||Math.abs(f-flow)>1.6)flow=f;else{flow+=(f-flow)*(1-Math.exp(-dt*14));if(Math.abs(f-flow)<.002)flow=f;else run=true}
-    const i=Math.floor(flow),k=flow-i,a=ready(ART[i]),b=k?ready(ART[i+1]):null,R=inks();run=step(a,dt)||run;if(b)run=step(b,dt)||run;
-    wipe(sheet);run=(b?cross(a,b,k,sheet,R,now,dt):paint(a,sheet,R,now,dt))||run;split=R.length>1}
+  if(melt){tint();if(now>melt)melt=0;else run=true}
+  if(small)for(const a of ART){if(!a.g||!a.need)continue;const r=a.d?step(a,dt)|move(a,dt):false;wipe(a.g);a.need=!!(paint(a,a.g,now,dt)|r);run=run||a.need}
+  else{let a=ready(ART[on]);run=!!(step(a,dt)|move(a,dt,Math.sign(aim-on)))||run;
+    // the old structure has reached the ground: the next page's colours and structure take over
+    if(on!==aim&&(a.h<=0||calm)){const v=a.vh,dir=Math.sign(aim-on);a.vh=0;a.next=null;on=aim;a=ART[on];a.d=null;ready(a);a.h=calm?1:0;a.vh=v;a.side=dir;a.first=false;a.fresh=true;wear(a.p);run=true}
+    wipe(sheet);run=paint(a,sheet,now,dt)||run}
   if(run&&!raf)raf=requestAnimationFrame(tick)}
 // phones: gives a sheet to the pages near the screen and takes it back from the rest
-function sheets(){const y=scrollY,h=innerHeight;ART.forEach((a,i)=>{const t=TOPS[i]-y+a.top,on=t<h*1.3&&t+H>-h*.3;
-  if(on&&!a.g){if(!a.cv){a.cv=document.createElement('canvas');a.cv.className='art';a.cv.setAttribute('aria-hidden','true');a.cv.addEventListener('pointerdown',press);a.p.prepend(a.cv)}a.cv.width=W*dpr;a.cv.height=H*dpr;a.g=a.cv.getContext('2d');if(a.d){a.cv.style.top=a.top+'px';wake(a)}}
-  else if(!on&&a.g){a.cv.width=a.cv.height=0;a.g=null}
-  if(a.g&&!a.d){const r=(a.p.querySelector('.head')||a.p).getBoundingClientRect();if(r.top+r.height*.5<h*.95&&r.bottom>h*.15){a.slot=nook(a);change(a,keyOf(a))}}})}
+function sheets(){const y=scrollY,h=innerHeight;for(const a of ART){const t=TOPS[a.i]-y+a.top,near=t<h*1.3&&t+(a.tall||H)>-h*.3;
+  if(near&&!a.g){if(!a.cv){a.cv=document.createElement('canvas');a.cv.className='art';a.cv.setAttribute('aria-hidden','true');a.cv.addEventListener('pointerdown',press);a.p.prepend(a.cv)}a.g=a.cv.getContext('2d');ready(a);fold(a);wake(a)}
+  else if(!near&&a.g){a.g=null;fold(a)}
+  if(a.g&&Math.abs(want(a)-a.h)>.0005)wake(a)}
+  const f=clamp((y-TOPS[1])/(h*.09),0,1).toFixed(2);if(f!==foot)$('about').style.setProperty('--fade',foot=f)}
 
 /* ---------- THE BROWSER TAB ICON ---------- */
 // An S that is also a column bending in an earthquake: the green wings are its bending moment, the dot is where bending is zero.
@@ -829,26 +844,27 @@ function icon(a){const n=26,up=[[0,0,0,0]],D=Math.PI/180;let x=0,y=0;const ang=s
 function sway(){if(calm||!tab)return;const t0=performance.now(),me=++shake,f=()=>{if(me!==shake)return;const t=(performance.now()-t0)/1000;if(t>1.5){tab.href='icon.svg';return}tab.href='data:image/svg+xml,'+encodeURIComponent(icon(1-Math.exp(-4.4*t)*Math.cos(6.4*t)));setTimeout(f,60)};f()}
 
 /* ---------- SCROLLING AND THE MENU ---------- */
-// the bar wears the colours of the page behind it. A copy of the bar shows the next page's colours below the line where two pages meet
-const bar=$('bar'),bar2=bar.cloneNode(true);let barH=0,topPage=-1,menuOpen=false;
-bar2.removeAttribute('id');for(const e of bar2.querySelectorAll('[id]'))e.removeAttribute('id');bar2.setAttribute('aria-hidden','true');for(const e of bar2.querySelectorAll('a,button'))e.tabIndex=-1;bar2.hidden=true;bar.after(bar2);
-function enter(p){page=p;const h='#'+p.id,home=p.id==='home';document.title=home?TITLE:p.querySelector('h1').textContent+' | Subhangi Das';
+const bar=$('bar');let menuOpen=false,held=0;
+// gives the screen to a page: its title, its name in the menu, its address, and on phones its colours (wide screens change colour when the old structure is down)
+function enter(i){const p=page=PAGES[i],h='#'+p.id,home=!i;aim=i;PAGES.forEach((q,j)=>{q.classList.toggle('on',j===i);q.classList.toggle('past',j<i)});document.title=home?TITLE:p.querySelector('h1').textContent+' | Subhangi Das';
   for(const a of document.querySelectorAll('.nav a'))a.hash===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   if(location.hash!==h&&!(home&&!location.hash))try{history.replaceState(null,'',home?location.pathname+location.search:h)}catch{}
-  sway()}
-function sync(){const y=scrollY;let t=0,c=0;TOPS.forEach((o,i)=>{if(o<=y+1)t=i;if(o<=y+innerHeight*.5)c=i});if(PAGES[c]!==page)enter(PAGES[c]);
-  if(t!==topPage){topPage=t;const n=PAGES[t].dataset.t;document.body.dataset.t=n;document.documentElement.style.background=PAPER[n];document.querySelector('meta[name=theme-color]').content=PAPER[n]}
-  bar.classList.toggle('solid',y-TOPS[t]>8);const d=TOPS[t+1]-y,s=d<barH&&!menuOpen;bar2.hidden=!s;bar.style.clipPath=s?`inset(0 0 ${barH-d}px)`:'';if(s){bar2.dataset.t=PAGES[t+1].dataset.t;bar2.style.clipPath=`inset(${d}px 0 0)`}
-  if(!W)return;if(small){sheets();for(const a of ART)if(a.g&&a.d&&a.p.querySelector('details[open][data-draw]')){const s=nook(a);if(s!==a.slot)refresh(a,s)}}else if(d<H||split||flow!==where())wake()}
+  if(small||!W||on===i)wear(p);sway()}
+// follows the scroll. The next page takes over when it fills 44% of the screen, and gives way again when less than 36% of it is left
+function sync(){const y=scrollY,h=innerHeight,c=PAGES.indexOf(page);let n=0;if(!held){TOPS.forEach((o,i)=>{if(o<=y+h*(i>c?.56:.64))n=i});if(n!==c)enter(n)}
+  if(!W)return;
+  // wide screens: the words on Home and About fade while the page leaves, so they never lie over the next drawing
+  for(const a of ART.slice(0,2)){const v=small?'':a.i!==aim?'0':calm?'1':clamp(Math.min(((TOPS[a.i+1]-y)/H-.68)/.27,(.6-(TOPS[a.i]-y)/H)/.14),0,1).toFixed(2);if(v!==a.show){a.show=v;a.p.classList.toggle('off',v!=='1'&&v!=='1.00');v?a.p.style.setProperty('--show',v):a.p.style.removeProperty('--show')}}
+  if(small){sheets();for(const a of ART)if(a.d&&a.p.querySelector('details[open][data-draw]')){const s=nook(a);if(s!==asked(a).slot){refresh(a,s);sheets()}}}else if(on!==aim||Math.abs(want(ART[on])-ART[on].h)>.0005)wake(ART[on])}
 addEventListener('scroll',sync,{passive:true});
 // remembers where every page starts. If something above changes height, what you are reading stays where it is
 function measure(){const i=PAGES.indexOf(page),o=TOPS[i];TOPS=PAGES.map(p=>p.offsetTop);TALL=PAGES.map(p=>p.offsetHeight);if(i>0&&o!==undefined&&o!==TOPS[i]&&performance.now()>quiet)scrollBy({top:TOPS[i]-o,behavior:'instant'})}
-// opens a page: the next one just scrolls in, a far one rises over this one like water
-function jump(i){const a=ART[i],now=performance.now();let f=null;if(!small&&W&&Math.round(flow)!==i){const j=Math.floor(flow),k=flow-j,A=lines(ready(ART[j]),now),B=k?lines(ready(ART[j+1]),now):null;if(A&&B){mix(A,B,k,false,ART[j+1],between);f=between.slice()}else f=(A||B)?.slice()}
-  menu(false);scrollTo({top:TOPS[i],behavior:'instant'});if(!small&&W&&Math.round(flow)!==i){flow=i;a.d=null;change(a,keyOf(a),f)}sync()}
-function go(i){const top=TOPS[i],far=Math.abs(top-scrollY),root=document.documentElement;if(location.hash!=='#'+IDS[i])try{history.pushState(null,'','#'+IDS[i])}catch{}
-  if(calm)jump(i);else if(far<=innerHeight*1.35){menu(false);scrollTo({top,behavior:'smooth'})}
-  else{root.classList.toggle('up',top<scrollY);const v=document.startViewTransition?.(()=>jump(i));if(v)for(const x of[v.ready,v.finished,v.updateCallbackDone])x.catch(()=>{});else jump(i)}
+// opens a page: the next one just scrolls in; for a far one the words fade, the page jumps, and the structure changes the same way as when you scroll
+function jump(i){menu(false);held=0;scrollTo({top:TOPS[i],behavior:'instant'});sync()}
+function go(i){const top=TOPS[i];if(location.hash!=='#'+IDS[i])try{history.pushState(null,'','#'+IDS[i])}catch{}
+  clearTimeout(held);held=0;root.classList.remove('leap');
+  if(calm)jump(i);else if(Math.abs(top-scrollY)<=innerHeight*1.35){menu(false);scrollTo({top,behavior:'smooth'})}
+  else{menu(false);root.classList.add('leap');enter(i);if(W)wake();held=setTimeout(()=>{jump(i);requestAnimationFrame(()=>root.classList.remove('leap'))},190)}
   PAGES[i].querySelector('h1').focus({preventScroll:true})}
 document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const h=a.hash.slice(1),i=IDS.indexOf(OLD[h]||h);if(i<0)return;e.preventDefault();go(i)});
 addEventListener('hashchange',()=>{const i=IDS.indexOf(OLD[location.hash.slice(1)]);if(i>=0)jump(i)});
@@ -857,16 +873,16 @@ for(const b of document.querySelectorAll('.menu'))b.onclick=()=>menu(!menuOpen);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen){menu(false);$('menu').focus()}});
 // rows: the one you press stays under your finger, even when a row above it closes
 document.addEventListener('toggle',e=>{const p=e.target.matches?.('details')&&e.target.closest('.page');if(p)requestAnimationFrame(()=>{measure();const a=art(p.id);if(a.d)refresh(a)})},true);
-document.addEventListener('click',e=>{const s=e.target.closest?.('summary');if(!s)return;const d=s.parentElement,a=art(d.closest('.page').id),y=s.getBoundingClientRect().top;quiet=performance.now()+500;a.seen=a.cv?a.cv.getBoundingClientRect().top:0;
-  e.preventDefault();d.open=!d.open;const m=s.getBoundingClientRect().top-y;if(Math.abs(m)>1)scrollBy({top:m,behavior:'instant'});measure();a.lock=0;const n=(small&&d.open&&d.querySelector('.slot'))||nook(a);a.lock=performance.now()+900;if(small||a.d)refresh(a,n);a.seen=null;sync();
+document.addEventListener('click',e=>{const s=e.target.closest?.('summary');if(!s)return;const d=s.parentElement,a=art(d.closest('.page').id),y=s.getBoundingClientRect().top;quiet=performance.now()+500;
+  e.preventDefault();d.open=!d.open;const m=s.getBoundingClientRect().top-y;if(Math.abs(m)>1)scrollBy({top:m,behavior:'instant'});measure();a.lock=0;const n=(small&&d.open&&d.querySelector('.slot'))||nook(a);a.lock=performance.now()+900;if(small||a.d)refresh(a,n);sync();
   // phones: if the drawing opened below the screen, bring it into view
   if(small&&d.open&&n){const b=Math.min(n.getBoundingClientRect().bottom+130-innerHeight,y-84);if(b>0)scrollBy({top:b,behavior:calm?'instant':'smooth'})}});
 
 /* ---------- TOUCHING THE DRAWINGS: Home is pushed, other drawings turn, the portrait opens ---------- */
 let grab=null;
-function press(e){const el=e.currentTarget,a=el===cv?ART[Math.round(flow)]:art(el.closest('.page').id);if(!a.d)return;grab={a,x:e.clientX,s:a.spin,m:0};el.setPointerCapture(e.pointerId);if(a.d.sway)a.hold=a.u;if(a.d.redo){ask();RIVER.held=true}if(a.d.face){eye.x=e.clientX;eye.scan=0;eye.to=1}wake(a)}
+function press(e){const el=e.currentTarget,a=el===cv?ART[on]:art(el.closest('.page').id);if(!a.d)return;grab={a,x:e.clientX,s:a.spin,m:0};el.setPointerCapture(e.pointerId);if(a.d.sway)a.hold=a.u;if(a.d.redo){ask();RIVER.held=true}if(a.d.face){eye.x=e.clientX;eye.scan=0;eye.to=1}wake(a)}
 for(const el of[cv,...document.querySelectorAll('.slot')])el.addEventListener('pointerdown',press);
-addEventListener('pointermove',e=>{const a=grab?grab.a:small?null:ART[Math.round(flow)];if(!a||!a.d)return;
+addEventListener('pointermove',e=>{const a=grab?grab.a:small?null:ART[on];if(!a||!a.d)return;
   if(a.d.face){const y=e.clientY-(a.cv?a.cv.getBoundingClientRect().top:0);eye.to=e.clientX>face.x&&e.clientX<face.x+face.w&&y>face.top&&(e.pointerType==='mouse'||grab)?1:0;if(!eye.scan)eye.x=e.clientX}
   else if(grab){const d=(e.clientX-grab.x)/a.spot.s;grab.m=Math.max(grab.m,Math.abs(d));if(a.d.sway)a.hold=clamp(d*.9,-.3,.3);else a.spin=grab.s+d*2.2}
   else if(e.pointerType==='mouse'&&!calm){a.ty=a.d.yaw+(e.clientX/W-.5)*.3;a.tp=a.d.pitch+(e.clientY/H-.5)*.12}else return;wake(a)});
@@ -876,17 +892,17 @@ addEventListener('pointerup',drop);addEventListener('pointercancel',drop);docume
 /* ---------- START ---------- */
 // fits everything to the window, and keeps your place when the window changes
 function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||(w===W&&h===H))return false;const first=!W,i=Math.max(0,PAGES.indexOf(page)),off=scrollY-(TOPS[i]||0),part=off/(TALL[i]||1);
-  W=w;H=h;dpr=Math.min(2,devicePixelRatio||1);small=PHONE.matches;barH=bar.offsetHeight;cv.width=small?0:W*dpr;cv.height=small?0:H*dpr;quiet=performance.now()+500;measure();if(!first)scrollTo({top:off<4?TOPS[i]:TOPS[i]+part*TALL[i],behavior:'instant'});
-  for(const a of ART){a.cv?.remove();a.cv=a.g=a.slot=a.from=null;if(a.d){a.d=null;if(!small||!first)ready(a)}}buildFace();fit();flow=where();
-  if(first&&!small){const a=ART[Math.round(flow)];change(a,keyOf(a))}sync();wake();return true}
+  W=w;H=h;dpr=Math.min(2,devicePixelRatio||1);small=PHONE.matches;root.classList.toggle('wide',!small);root.classList.toggle('tall',small);cv.width=small?0:W*dpr;cv.height=small?0:H*dpr;quiet=performance.now()+500;measure();if(!first)scrollTo({top:off<4?TOPS[i]:TOPS[i]+part*TALL[i],behavior:'instant'});
+  for(const a of ART){a.cv?.remove();a.cv=a.g=a.slot=a.next=a.goal=a.d=null;a.show='-';if(!first){a.h=1;a.vh=0;a.first=a.fresh=false}}buildFace();fit();on=aim=i;wear(PAGES[i]);
+  if(!small)ready(ART[on]);sync();wake();return true}
 photo.src='photos/portrait-cut.webp';tone.src='photos/portrait-tone.webp';
-tone.decode().then(()=>{const c=document.createElement('canvas');c.width=tone.width;c.height=tone.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(tone,0,0);td=x.getImageData(0,0,c.width,c.height)}).catch(()=>{face.plain=1}).then(()=>{buildFace();const a=art('about');if(face.ok&&a.d&&(small?a.g:ART[Math.round(flow)]===a))change(a,'face');wake()});
+tone.decode().then(()=>{const c=document.createElement('canvas');c.width=tone.width;c.height=tone.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(tone,0,0);td=x.getImageData(0,0,c.width,c.height)}).catch(()=>{face.plain=1}).then(()=>{buildFace();const a=art('about');if(face.ok&&a.d&&!calm){a.h=0;a.fresh=true}wake()});
 price();
 {const h=location.hash.slice(1),i=IDS.indexOf(OLD[h]||h),n=performance.getEntriesByType?.('navigation')[0]?.type;measure();if(i>0&&(OLD[h]||n!=='reload'&&n!=='back_forward'))scrollTo({top:TOPS[i],behavior:'instant'})}
-sync();{const o=new ResizeObserver(()=>{if(!size()){measure();sync()}});for(const e of[cv,...PAGES])o.observe(e)}
+sync();requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('still')));{const o=new ResizeObserver(()=>{if(!size()){measure();sync()}});for(const e of[cv,...PAGES])o.observe(e)}
 $('say-next').addEventListener('click',()=>{const a=ART[0];if(a.d){place(a);wake(a)}});
-document.fonts?.ready.then(()=>{if(!W)return;barH=bar.offsetHeight;measure();fit();for(const a of ART)if(a.d&&!a.d.face)place(a);buildFace();sync();wake()});
+document.fonts?.ready.then(()=>{if(!W)return;measure();fit();for(const a of ART)if(a.d&&!a.d.face)place(a);buildFace();sync();wake()});
 // once the page is up, get the other drawings ready so the first scroll is smooth
-addEventListener('load',()=>{const idle=window.requestIdleCallback||(f=>setTimeout(f,200)),l=[...ART],one=()=>{const a=l.shift();if(!a)return;if(W&&!a.d&&a.p.dataset.draw!=='face')small?make(keyOf(a)):ready(a);idle(one)};idle(one)});
+addEventListener('load',()=>{const idle=window.requestIdleCallback||(f=>setTimeout(f,200)),l=[...ART],one=()=>{const a=l.shift();if(!a)return;if(W&&a.p.dataset.draw!=='face')make(keyOf(a));idle(one)};idle(one)});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({s:pick(),q:$('qty').value,f:$('floors').value,m:['m-name','m-reply','m-text'].map(i=>$(i).value)}));hot?.ready?.(d=>{if(!d?.s)return;d.m?.forEach((v,i)=>$(['m-name','m-reply','m-text'][i]).value=v);$('s-'+d.s).checked=true;$('qty').value=d.q;$('floors').value=d.f;price()});
 }</script></body></html>
