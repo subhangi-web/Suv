@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Subhangi Das — Civil Engineer Portfolio</title>
-<meta name="claude:search" content="Portfolio website of Subhangi Das, a civil engineer in Kathmandu. One smooth scroll takes you through every page, and the menu jumps to any of them: services with a price calculator right under the first screen, about, experience, projects with photos, design codes, STAAD.Pro shortcuts, structures to aspire to (the CCTV Headquarters in Beijing first), lessons from structural failures with engineering magazines and research papers, famous structures and scientists, and a contact page with a message form and a WhatsApp button. Every page ends with ways to get in touch and links to YouTube, TikTok and Substack. One moving line drawing rebuilds itself as you scroll, from a building frame to a house to a portrait, on deep green, lime and pale green. Also known as a personal website or online CV.">
+<meta name="claude:search" content="Portfolio website of Subhangi Das, a civil engineer in Kathmandu. One smooth scroll takes you through every page, and the menu jumps to any of them: services with a price calculator right under the first screen, about, experience, projects with photos, design codes, STAAD.Pro shortcuts, structures to aspire to (the CCTV Headquarters in Beijing first), lessons from structural failures with engineering magazines and research papers, river morphology with a small model of a river that really moves (bends grow and break off into lakes) and what it means for bridges and intakes, famous structures and scientists, and a contact page with a message form and a WhatsApp button. Every page ends with ways to get in touch and links to YouTube, TikTok and Substack. One moving line drawing rebuilds itself as you scroll, from a building frame to a house to a portrait, on deep green, lime and pale green. Also known as a personal website or online CV.">
 <meta name="description" content="Portfolio of an Assistant Civil Engineer specializing in hydropower infrastructure.">
 <meta name="theme-color" content="#07331f">
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
@@ -82,6 +82,7 @@ pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
 .guides{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}.guides span{display:block;color:var(--soft)}.more{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:16px}[hidden]{display:none!important}
 @media(max-width:1199px){.hint{max-width:145px;text-align:right;line-height:1.35}}
 @media(max-width:1099px){.nav{gap:18px}#about{grid-template-columns:36% 1fr;grid-template-rows:1fr auto}#about h1{align-self:end}#about .note{grid-row:2;justify-self:start;margin-top:18px}#about :is(h1,.note){position:relative;bottom:auto}.work{gap:0 36px}}
+@media(max-width:1059px){.nav{gap:16px;font-size:15px}}
 @media(max-width:979px){.reach{display:block;margin:0 20px 0 auto;padding:11px 18px}.menu{display:block;font:inherit;font-weight:500;padding:11px 0;border:0;background:none;color:inherit;cursor:pointer}
 .nav{display:none;position:fixed;inset:0;z-index:-1;background:var(--bg);flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:0;padding:84px var(--pad) 28px;overflow:auto;overscroll-behavior:contain}.open .nav{display:flex}
 .nav a,.nav .home,.nav .btn{display:block;width:100%;font:300 clamp(28px,5.4svh,40px)/1.15 "SD Display",system-ui,sans-serif;font-stretch:125%;padding:9px 0!important;background:none;color:inherit;clip-path:none}.nav a:not(.btn){border:0}.nav [aria-current]{text-decoration:underline;text-decoration-thickness:1.5px}}
@@ -108,7 +109,7 @@ summary{grid-template-columns:minmax(0,1fr) 15px;font-size:19px}summary small{gr
 <canvas id="draw" aria-hidden="true"></canvas>
 <header class="bar" id="bar"><a class="logo" href="#home" aria-label="Subhangi Das, home page">S.Das</a>
 <a class="btn reach" href="#contact">Contact</a><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav class="nav" id="nav" aria-label="Pages"><a class="home" href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#codes">Codes</a><a href="#resources">Resources</a><a href="#lessons">Lessons</a><a href="#wonders">Wonders</a><a class="btn" href="#contact">Contact</a></nav></header>
+<nav class="nav" id="nav" aria-label="Pages"><a class="home" href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#codes">Codes</a><a href="#resources">Resources</a><a href="#lessons">Lessons</a><a href="#rivers">Rivers</a><a href="#wonders">Wonders</a><a class="btn" href="#contact">Contact</a></nav></header>
 <main>
 
 <!-- THE SITE IS ONE LONG SCROLL. Each section below is a page with its own colour (data-t), drawing (data-draw) and closing question (data-ask) -->
@@ -185,13 +186,14 @@ summary{grid-template-columns:minmax(0,1fr) 15px;font-size:19px}summary small{gr
 <section class="page work" id="codes" data-t="mist" data-draw="cage" data-ask="Stuck on a clause?"><div class="head"><h1 tabindex="-1">Codes</h1></div><div class="side">
 <h2>The codes I reach for most, in my words</h2><div id="codelist"></div></div></section>
 
-<!-- RESOURCES: shortcuts and links are lists in the script at the end of this file -->
+<!-- RESOURCES: shortcuts, guides and books are lists in the script at the end of this file -->
 <section class="page work" id="resources" data-t="pine" data-draw="keys" data-ask="Stuck in STAAD.Pro?"><div class="head"><h1 tabindex="-1">Resources</h1></div><div class="side">
 <h2>STAAD.Pro shortcuts I would learn first</h2>
 <input id="find" type="search" placeholder="Try: node, load, rotate" aria-label="Search shortcuts"><div id="cats"></div>
 <ul id="keys"></ul><p id="none" hidden>No shortcut found. Try another word, or check the full list below.</p>
 <p>Selected from Bentley's STAAD.Pro Help. <a href="https://docs.bentley.com/LiveContent/web/STAAD.Pro%20Help-v21/en/GUID-8E9DAF27-0814-4E8E-94D2-F1204A222EDD.html">See the full official list</a>. Keys can differ between versions.</p>
-<h2>Official guides worth saving</h2><div class="guides" id="more"></div></div></section>
+<h2>Official guides worth saving</h2><div class="guides" id="more"></div>
+<h2>Reference books</h2><div class="guides" id="books"></div></div></section>
 
 <!-- LESSONS: failures to learn from, magazines, and research papers. The lists are in the script at the end of this file -->
 <section class="page work" id="lessons" data-t="mist" data-draw="cctv" data-ask="Know a lesson I should add?"><div class="head"><h1 tabindex="-1">Lessons</h1></div><div class="side">
@@ -200,6 +202,15 @@ summary{grid-template-columns:minmax(0,1fr) 15px;font-size:19px}summary small{gr
 <h2>Magazines and sites to come back to</h2><div class="guides" id="mags"></div>
 <h2>Research papers I’ve studied</h2><div id="paperlist"></div>
 <p class="soft" style="margin-top:14px">I share what I learn on <a href="https://substack.com/@helluolibrorum1">Substack</a>. Start with <a href="https://helluolibrorum1.substack.com/p/the-column-that-was-too-short-when">The Column That Was Too Short</a>.</p></div></section>
+
+<!-- RIVERS: how rivers move. The river on the left is a small model that really moves. The rows and guides are lists in the script at the end of this file -->
+<section class="page work" id="rivers" data-t="lime" data-draw="river" data-ask="Building near a river?"><div class="head"><h1 tabindex="-1">Rivers</h1></div><div class="side">
+<h2>River morphology, my favourite topic</h2>
+<p>A river balances four things: its flow and slope on one side, its sediment and grain size on the other. Change one, and it cuts, fills or moves until they balance again. Engineers call this <a href="https://www.fhwa.dot.gov/publications/research/infrastructure/hydraulics/05072/02.cfm">Lane’s balance</a>.</p>
+<div class="acts"><button class="btn" type="button" id="flow">Let time pass</button><span class="soft" id="cuts" role="status">or hold the river</span></div>
+<p class="soft">Every bend wears away on the outside, faster where the river also bends just upstream. This is a simple model based on <a href="https://doi.org/10.1029/WR020i011p01659">a 1984 paper</a>, not a real river.</p>
+<h2>How rivers move, and what it means for what we build</h2><div id="riverlist"></div>
+<h2>Free guides to keep</h2><div class="guides" id="riverguides"></div></div></section>
 
 <!-- WONDERS: beautiful structures, then scientists. The lists are in the script at the end of this file -->
 <section class="page work" id="wonders" data-t="pine" data-draw="jewel" data-ask="Which structure should I add next?"><div class="head"><h1 tabindex="-1">Wonders</h1></div><div class="side">
@@ -268,6 +279,8 @@ const K=[['Model','Run the analysis','Ctrl + F5'],['Model','Group the selected p
 ['View','Rotate the model','Arrow keys'],['View','Set an exact view angle and zoom','F4'],['View','Refresh the window','F5'],['View','Wireframe view','Ctrl + 1'],['View','Solid view','Ctrl + 2'],['View','Rendered view','Ctrl + 4']];
 const B0='https://docs.bentley.com/LiveContent/web/STAAD.Pro%20Help-v21/en/';
 const G=[['Tutorials','Learn by building models',B0+'GUID-5540BACD-468C-4F26-8FC8-18A58C126F72.html'],['Modeling','Set up geometry and supports',B0+'GUID-172EF5F0-7E45-4424-B803-FC8E2E00F0D8.html'],['Verification examples','Compare results with known answers',B0+'GUID-8C62E6A3-4470-4E9E-92DB-4878EB27DF9D.html'],['Command reference','Look up input file commands',B0+'STD_COMMANDS_SECTION.html']];
+// REFERENCE BOOKS: ['Title','Who wrote it, and a short note','Link']
+const BOOKS=[['Engineering Statics','Daniel Baker and William Haynes. Free, open and interactive','https://engineeringstatics.org/root-1-2.html']];
 
 // STRUCTURES I WANT TO DESIGN: ['Name','Place, year','What it is','Who made it, and its size',[['The idea','Why it works'],one pair per idea],'What to learn to design one','Something small to try',[['Title','Who published it','Link'],one per source],'drawing','Note about the drawing, or leave empty']
 const AIM=[
@@ -300,6 +313,18 @@ const MAGS=[
 // RESEARCH PAPERS I'VE STUDIED: ['Short name','Year','Full title','Authors','Journal',['What I learned','one line each'],'Link to the paper','Link to my notes, or leave empty','drawing']
 const PAPERS=[
 ['Rocking steel bridge piers','2018','Analytical Prediction and Finite-Element Simulation of the Lateral Response of Rocking Steel Bridge Piers with Energy-Dissipating Steel Bars','Ahmad Rahmzadeh, M. Shahria Alam and Robert Tremblay','Journal of Structural Engineering, ASCE',['A pier that can lift and rock in an earthquake avoids the severe damage a fixed one takes.','Seismic-resistant doesn’t mean immune. The aim is no collapse and controlled damage.','A plastic hinge is permanent damage, like a bent paperclip.','Tensioned cables pull the pier upright again, and sacrificial steel bars absorb the shock.'],'https://doi.org/10.1061/(ASCE)ST.1943-541X.0002216','https://substack.com/@helluolibrorum1/note/c-374117952','rock']];
+// HOW RIVERS MOVE: ['What happens','Its name, or where and when','The story','What it means for engineers',[['Title','Who published it','Link'],one per source],'drawing']
+const FLOW=[
+['Bends grow','Meandering','Water runs faster and deeper along the outside of a bend. It wears that bank away and drops sand on the inside, so the bend keeps growing.','The fastest erosion is usually on the outside, just past the tip of the bend. Don’t trust a bank there just because it looks firm today.',[['How to make a meandering river','Alan Howard, PNAS, 2009','https://pmc.ncbi.nlm.nih.gov/articles/PMC2762660']],'bend'],
+['Loops break off','Oxbow lakes','When two bends meet, the river takes the short way through. The old loop stays behind as a curved lake.','The short way is steeper, so the river starts digging its bed, and the digging travels upstream.',[['Stream Stability at Highway Structures, section 2.3','US Federal Highway Administration, 2012','https://www.fhwa.dot.gov/engineering/hydraulics/pubs/hif12004.pdf']],'neck'],
+['The river splits','Braiding','Where the slope is steep and the banks are loose gravel or sand, the river drops bars in its own path and splits around them.','The channels can move in any flood. Take every pier foundation as deep as the ones in the main channel, unless you can show that channel will stay where it is.',[['Evaluating Scour at Bridges, section 2.3','US Federal Highway Administration, 2012','https://rosap.ntl.bts.gov/view/dot/42053']],'braid'],
+['The river jumps','Koshi, 2008','On 18 August 2008 the Koshi broke through its embankment at Kusaha, Nepal, and moved as much as 120 km to the east. It was no record flood: the flow was only a little above an average August.','Watch the bed, not only the water level. A river that keeps raising its bed with sediment is looking for a new way out.',[['The great avulsion of Kosi on 18 August 2008','Rajiv Sinha, Current Science, 2009','https://repository.ias.ac.in/120175'],['Koshi flood hazards, with the flow records','Griffith University, PDF','https://www.griffith.edu.au/__data/assets/pdf_file/0023/1617314/14_Infosheet_KoshiFloodHazards.pdf']],'fan'],
+['The bed rises','Melamchi, 2021','One flood on 15 June 2021 raised the bed of the Melamchi River by up to 12 m. The intake for Kathmandu’s water supply was buried under rock and mud.','Design an intake for sediment as well as water. Look at what lies loose upstream before you choose the site.',[['How the riverbed changed after 2015 and in 2021','Emma Graf and others, Earth Surface Dynamics, 2024','https://esurf.copernicus.org/articles/12/135/2024/'],['Two climate disasters in one year','World Bank, 2022','https://www.worldbank.org/en/news/feature/2022/03/28/in-nepal-2-major-climate-disasters-in-a-single-year-highlight-the-need-to-build-resilience']],'bed'],
+['The bed drops','Schoharie Creek, 1987','Flood water dug a hole nearly 3 m deep under one pier of a New York bridge. The pier stood on a shallow footing without piles. Two spans fell, and ten people died.','The designer had not studied the creek’s flood history. Read the river first, then put the foundation below the deepest scour.',[['The Schoharie Creek Disaster','STRUCTURE magazine, 2022, PDF','https://www.structuremag.org/wp-content/uploads/2022/06/292207-C-HistoricStructures-Griggs.pdf']],'scour']];
+// GUIDES ABOUT RIVERS: ['Title','Short note','Link']
+const RIVERGUIDES=[
+['HEC-20: Stream Stability','How to judge where a river will move near a bridge','https://www.fhwa.dot.gov/engineering/hydraulics/pubs/hif12004.pdf'],
+['HEC-18: Scour at Bridges','How deep a river can dig at a bridge','https://rosap.ntl.bts.gov/view/dot/42053']];
 // WONDERS: ['Name','Place, year','What makes it special','Who made it','Where to read more','Link','drawing']
 const WONDERS=[
 ['Jewel Changi Airport','Singapore, 2019','A steel and glass roof shaped like a ring, 200 m across at its widest. It rests on the outer edge of the building and on 14 tree-shaped columns. The middle dips down and lets a 40 m waterfall drop through.','Safdie Architects, BuroHappold and RSP','Engineering an Icon, STRUCTURE magazine','https://www.structuremag.org/article/engineering-an-icon/','jewel'],
@@ -323,6 +348,8 @@ $('aimlist').innerHTML=AIM.map(([n,p,h,m,w,l,t,r,d,x])=>row('fail',d,n,p,`<p>${h
 $('faillist').innerHTML=FAIL.map(([n,p,h,l,t,w,u,d])=>row('fail',d,n,p,`<p>${h}</p><p><b>Lesson:</b> ${l}</p><p><a href="${u}">${t}</a><br><span class="soft">${w}</span></p>`)).join('');
 $('mags').innerHTML=MAGS.map(([t,n,u])=>`<div><a href="${u}">${t}</a><span>${n}</span></div>`).join('');
 $('paperlist').innerHTML=PAPERS.map(([n,y,t,a,j,l,u,m,d])=>row('fail',d,n,y,`<p>${t}<br><span class="soft">${a}. ${j}</span></p><p><b>What I learned</b></p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><p class="more"><a href="${u}">Read the paper</a>${m?`<a href="${m}">My notes on Substack</a>`:''}</p>`)).join('');
+$('riverlist').innerHTML=FLOW.map(([n,p,h,e,r,d])=>row('river',d,n,p,`<p>${h}</p><p><b>For engineers:</b> ${e}</p>${r.map(([a,b,u])=>`<p><a href="${u}">${a}</a><br><span class="soft">${b}</span></p>`).join('')}`)).join('');
+for(const[i,l]of[['riverguides',RIVERGUIDES],['books',BOOKS]])$(i).innerHTML=l.map(([t,n,u])=>`<div><a href="${u}">${t}</a><span>${n}</span></div>`).join('');
 $('wonderlist').innerHTML=WONDERS.map(([n,p,t,w,r,u,d])=>row('wonder',d,n,p,`<p>${t}</p><p class="soft">${w}</p><p><a href="${u}">${r}</a></p>`)).join('');
 $('mindlist').innerHTML=MINDS.map(([n,y,t,r,u,d])=>row('wonder',d,n,y,`<p>${t}</p><p><a href="${u}">${r}</a></p>`)).join('');
 $('work').innerHTML=WORK.map(([t,l])=>`<h2>${t}</h2>`+l.map(([n,d,u,w])=>`<details name="work" data-draw="${w}"><summary>${n}</summary><div><p>${d}</p><p class="soft">${u}</p></div></details>`).join('')).join('');
@@ -370,6 +397,51 @@ const wa=$('wa').href;
 $('wa').onclick=()=>{const t=$('m-text').value.trim();$('wa').href=t?wa+'?text='+encodeURIComponent(t):wa;$('m-note').textContent='Opening WhatsApp. If it can’t find me, press Send message instead.'};
 
 /* ---------- THE MOVING DRAWING ---------- */
+// THE MOVING RIVER, on a block of its floodplain. A small model after Howard and Knutson (1984): each stretch moves sideways
+// according to how sharply the river bends there and, more strongly, just upstream. Where it leaves, it drops curved bars of sand.
+// When two bends meet, the river takes the short way and leaves the loop behind as a lake.
+const RIVER=(()=>{const LEN=100,HALF=32,WIDE=2.3,GAP=.95,FEEL=1.45*WIDE,RATE=.085,GX=130,GZ=84,mud=new Uint8Array(GX*GZ),hold=(x,a,b)=>x<a?a:x>b?b:x;
+  let X=[],Z=[],C=[],bars=[],lakes=[],seed=5,age=0,speed=0,owed=0;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const me={run:0,held:false,cuts:0,shown:false};
+  function bends(){const n=X.length,q=new Float64Array(n);C=new Float64Array(n);
+    for(let i=1;i<n-1;i++){const a=X[i]-X[i-1],b=Z[i]-Z[i-1],c=X[i+1]-X[i],d=Z[i+1]-Z[i];q[i]=2*WIDE*(a*d-b*c)/(Math.hypot(a,b)*Math.hypot(c,d)*Math.hypot(a+c,b+d)+1e-9)}
+    for(let i=2;i<n-2;i++)C[i]=(q[i-2]+2*q[i-1]+3*q[i]+2*q[i+1]+q[i+2])/9}
+  function step(){bends();const n=X.length,U=new Float64Array(n),V=new Float64Array(n);let up=0;age++;
+    for(let i=1;i<n-1;i++){const a=X[i+1]-X[i-1],b=Z[i+1]-Z[i-1],m=Math.hypot(a,b)+1e-9,q=hold(C[i],-.5,.5),k=Math.exp(-m/2/FEEL);up=up*k+q*(1-k);
+      const r=(2.5*up-q)*RATE*Math.min(1,i/12,(n-1-i)/12);U[i]=b/m*r;V[i]=-a/m*r;
+      if(V[i]*Z[i]>0)V[i]*=hold((HALF-4.6-Math.abs(Z[i]))/9,0,1)}
+    for(let i=1;i<n-1;i++){X[i]+=U[i];Z[i]+=V[i]-.0005*Z[i]+(i>4&&i<40?.02*Math.sin(age*.011+i*.2):0)}
+    for(let i=1;i<n-1;i++){const k=.02+.5*hold(Math.abs(C[i])-.62,0,.6);X[i]+=k*((X[i-1]+X[i+1])/2-X[i]);Z[i]+=k*((Z[i-1]+Z[i+1])/2-Z[i])}
+    for(let i=X.length-2;i>0;i--){const d=Math.hypot(X[i+1]-X[i],Z[i+1]-Z[i]);
+      if(d>1.55*GAP)for(const A of[X,Z])A.splice(i+1,0,(9*(A[i]+A[i+1])-A[Math.max(0,i-1)]-A[Math.min(A.length-1,i+2)])/16);else if(d<.5*GAP&&i>1){X.splice(i,1);Z.splice(i,1)}}
+    if(age%4===0)for(let i=0;i<X.length-12;i++)for(let j=i+10;j<X.length;){const d=Math.hypot(X[i]-X[j],Z[i]-Z[j])-1.15*WIDE;if(d<0){cut(i,j);break}j+=Math.max(1,Math.floor(d/1.55/GAP))}
+    if(age%22===0){bends();erase();mark()}}
+  function cut(i,j){const x=X.slice(i+2,j-1),z=Z.slice(i+2,j-1);X.splice(i+1,j-i-1);Z.splice(i+1,j-i-1);
+    for(let k=0;k<9;k++)for(let m=Math.max(1,i-5);m<Math.min(X.length-1,i+7);m++)for(const A of[X,Z])A[m]=(A[m-1]+2*A[m]+A[m+1])/4;
+    if(x.length<13)return;const m=x[x.length>>1];lakes.push({x,z,age,ok:new Uint8Array(x.length).fill(1)});if(lakes.length>8)lakes.shift();if(m>0&&m<LEN)me.cuts++}
+  // a sand bar is left along the inside of every bend
+  function mark(){const a=[];for(let i=1;i<X.length-1;i++){const p=X[i+1]-X[i-1],q=Z[i+1]-Z[i-1],m=Math.hypot(p,q),s=C[i]>0?.5:-.5;a.push(X[i]-q/m*WIDE*s,Z[i]+p/m*WIDE*s,Math.abs(C[i])>.07&&X[i]>-4&&X[i]<LEN+4?1:0)}bars.push(a);if(bars.length>20)bars.shift()}
+  // wherever the river flows now, older bars and lakes are gone
+  const cell=(x,z)=>Math.floor((x+2)/.8)+GX*Math.floor((z+33)/.8),gone=(x,z)=>x>-2&&x<LEN+2&&Math.abs(z)<33&&mud[cell(x,z)];
+  function erase(){mud.fill(0);const r=1.05*WIDE,s=.44*WIDE;for(let i=0;i<X.length;i++)if(X[i]>-3&&X[i]<LEN+1)for(let a=-r;a<=r;a+=.7)for(let b=-r;b<=r;b+=.7)if(a*a+b*b<r*r){const x=X[i]+a,z=Z[i]+b;if(x>-2&&x<LEN+1.9&&Math.abs(z)<33){const c=cell(x,z);mud[c]=a*a+b*b<s*s?1:mud[c]||2}}
+    for(const a of bars)for(let i=0;i<a.length;i+=3)if(a[i+2]&&gone(a[i],a[i+1])===1)a[i+2]=0;
+    for(const l of lakes)for(let i=0;i<l.x.length;i++)if(l.ok[i]&&gone(l.x[i],l.z[i]))l.ok[i]=0}
+  // hands every line of the picture to put(x,y,z,x,y,z,weight)
+  function draw(put){bends();erase();const E=12,on=(a,b,c,d,w)=>{if(a>c)[a,b,c,d]=[c,d,a,b];if(c<=0||a>=LEN)return;const t=(d-b)/(c-a||1);if(a<0){b-=a*t;a=0}if(c>LEN){d-=(c-LEN)*t;c=LEN}put(a,0,b,c,0,d,w)};
+    for(const[y,w]of[[0,.75],[-4,0],[-8,0],[-E,.35]]){put(0,y,-HALF,LEN,y,-HALF,w);put(0,y,HALF,LEN,y,HALF,w);put(0,y,-HALF,0,y,HALF,w);put(LEN,y,-HALF,LEN,y,HALF,w)}
+    for(const x of[0,LEN])for(const z of[-HALF,HALF])put(x,0,z,x,-E,z,.5);
+    let e=null;for(let i=1;i<X.length-1;i++){const p=X[i+1]-X[i-1],q=Z[i+1]-Z[i-1],m=Math.hypot(p,q)*2/WIDE,s=hold(C[i]*1.9,-.5,.5),f=[X[i]-q/m,Z[i]+p/m,X[i]+q/m,Z[i]-p/m,X[i]+q/m*s*1.15,Z[i]-p/m*s*1.15];
+      if(e){on(e[0],e[1],f[0],f[1],1.5);on(e[2],e[3],f[2],f[3],1.5);on(e[4],e[5],f[4],f[5],.3);
+        // the river's own cross-section, where it flows into and out of the block
+        for(const x of[0,LEN])if((X[i-1]-x)*(X[i]-x)<=0&&X[i]!==X[i-1]){const z=Z[i-1]+(Z[i]-Z[i-1])*(x-X[i-1])/(X[i]-X[i-1]),h=Math.min(1.6*WIDE,WIDE/2*Math.hypot(p,q)/Math.abs(p)),c=[-1,-.72,-.3,.3,.72,1],y=[0,-1.3,-2,-2,-1.3,0];for(let k=1;k<6;k++)put(x,y[k-1],z+c[k-1]*h,x,y[k],z+c[k]*h,1.1)}}e=f}
+    bars.forEach((a,k)=>{const w=.3*(k+1)/bars.length;for(let i=3;i<a.length;i+=3)if(a[i+2]&&a[i-1])on(a[i-3],a[i-2],a[i],a[i+1],w)});
+    for(const l of lakes){const w=hold(.95-(age-l.age)/900,.15,.95);let e=null;for(let i=1;i<l.x.length-1;i++){const p=l.x[i+1]-l.x[i-1],q=l.z[i+1]-l.z[i-1],m=Math.hypot(p,q)*2/WIDE/hold(Math.min(i,l.x.length-1-i)/3.5,.25,1),f=l.ok[i]?[l.x[i]-q/m,l.z[i]+p/m,l.x[i]+q/m,l.z[i]-p/m]:null;
+      if(f&&e){on(e[0],e[1],f[0],f[1],w);on(e[2],e[3],f[2],f[3],w)}else if(f||e){const c=f||e;on(c[0],c[1],c[2],c[3],w)}e=f;if(i===l.x.length-2&&f)on(f[0],f[1],f[2],f[3],w)}}}
+  for(let x=-75;x<=LEN+40;x+=GAP){X.push(x);Z.push(0)}
+  for(const w of[17,23,29,41]){const a=rnd()*7;for(let i=0;i<X.length;i++)Z[i]+=.35*Math.sin(X[i]*6.283/w+a)}
+  return Object.assign(me,{draw,step,leap(n){while(n--)step()},
+    // lets time pass while the button's time runs or the river is held. Says whether anything moved
+    pass(dt){const go=me.run>0||me.held;speed+=((go?1:0)-speed)*(1-Math.exp(-dt*5));me.run=Math.max(0,me.run-dt);if(!go&&speed<.03){speed=owed=0;return false}owed+=dt*speed*75;let n=Math.min(6,Math.floor(owed));owed-=Math.floor(owed);while(n--)step();return true}})})();
 // DRAWINGS: each one is made only of straight lines. L = line, B = box, P = line through points, E = outline pushed along z, A = arrow
 const SHAPES={
 frame:{yaw:-.62,pitch:.13,sway:1,f(L,B,P,A,n=8){const X=[0,1.15,2.15,3.3],Z=[0,1.05,2.1],h=.62,y=n*h;
@@ -534,6 +606,54 @@ pantheon:{yaw:-.66,pitch:.2,f(L,B,P){const PI=Math.PI,r=21.65,C=(R,y,n=56,z=0)=>
   // the beam of light from the eye
   for(let i=0;i<14;i++){const h=2*PI*i/14;L([4.3*Math.cos(h),42.8,4.3*Math.sin(h)],[-11+5*Math.cos(h),0,-5+5*Math.sin(h)],.3)}P(C(5,0,28).map(([x,y,z])=>[x-11,y,z-5]),.6,1)}},
 // drawings for SCIENTISTS
+// rivers: the first one moves (see THE MOVING RIVER above), the others explain one idea each
+river:{yaw:-.44,pitch:.86,live:RIVER.draw,f(L){if(!RIVER.ready){RIVER.ready=true;RIVER.leap(880);RIVER.cuts=0}RIVER.draw((a,b,c,d,e,f,w)=>L([a,b,c],[d,e,f],w))}},
+bend:{yaw:.12,pitch:.8,f(L,B,P,A){const W=3.7,N=46,pt=[],D=4.3,sec=(k,u)=>(1-k)*-2.2*(1-u**4)+k*(u<.62?-D*((u+1)/1.62)**1.8:-D*(1-u)/.38),U=[-1,-.8,-.55,-.3,0,.3,.62,.8,1];let x=0,z=0,h=-1.86;
+  for(let i=0;i<=N;i++){const k=Math.sin(Math.PI*Math.min(1,Math.max(0,(i/N-.06)/.88)))**.6;pt.push({x,z,h,k});h+=k*.108;x+=Math.cos(h)*1.06;z+=Math.sin(h)*1.06}
+  const at=(q,u,y)=>[q.x+Math.sin(q.h)*u*W,y,q.z-Math.cos(q.h)*u*W];
+  pt.forEach((q,i)=>{if(i%2===0)P(U.map(u=>at(q,u,sec(q.k,u))),i%N?.25:1.3)});
+  for(const[u,w]of[[-1,1.5],[1,1.5],[.62,.7]])P(pt.map(q=>at(q,u,sec(q.k,u))),w);for(const u of[-1.45,1.45])P(pt.map(q=>at(q,u,0)),.5);for(const q of[pt[0],pt[N]])for(const s of[-1,1])L(at(q,s,0),at(q,s*1.45,0),.5);
+  // sand left on the inside, bank worn away on the outside
+  for(const u of[-.88,-.72,-.52])P(pt.filter(q=>q.k>.82).map(q=>at(q,u,sec(q.k,u)+.02)),.6);pt.forEach((q,i)=>{if(q.k>.8&&i%2)L(at(q,1,0),at(q,.8,sec(q.k,.8)),.7)});
+  // the water corkscrews: down the outside, back along the bed
+  const c=[];for(let i=0;i<=260;i++){const f=3+i/260*(N-6),j=Math.floor(f),q=pt[j],r=pt[j+1],e=f-j,a=i*.17,k=.4+.6*q.k;c.push(at({x:q.x+(r.x-q.x)*e,z:q.z+(r.z-q.z)*e,h:q.h+(r.h-q.h)*e},.12+.5*Math.sin(a)*k,-.5-1.05*k+1.15*Math.cos(a)*k))}P(c,1.25);A(c[255],c[260],.7)}},
+neck:{yaw:-.3,pitch:.86,f(L,B,P,A){const W=1.5,R=8.6,C=[],K=[],band=(p,w,cap)=>{const l=[],r=[];p.forEach((q,i)=>{const a=p[Math.max(0,i-1)],b=p[Math.min(p.length-1,i+1)],m=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[(b[1]-a[1])/m*W,-(b[0]-a[0])/m*W],e=cap?Math.min(1,.25+Math.min(i,p.length-1-i)/5):1;l.push([q[0]+n[0]*e,0,q[1]+n[1]*e]);r.push([q[0]-n[0]*e,0,q[1]-n[1]*e])});P(l,w);P(r,w);if(cap){L(l[0],r[0],w);L(l[l.length-1],r[r.length-1],w)}};
+  // the old loop, now a lake, and the sand bars it left as it grew
+  for(let i=0;i<=64;i++){const a=(i/64-.5)*5.15,g=1+.1*Math.cos(a);C.push([R*Math.sin(a)*1.12*g+1.2*Math.cos(a),-R*Math.cos(a)*g-7.4])}band(C,1.15,1);
+  for(let k=0;k<9;k++){const q=[],r=(R-W-.45)*(1-k*.088),m=2.05-k*.07;for(let i=0;i<=36;i++){const a=(i/36*2-1)*m,g=1+.1*Math.cos(a);q.push([r*Math.sin(a)*1.12*g+1.2*Math.cos(a),0,-r*Math.cos(a)*g-7.4+(R-W-.45-r)*.93])}P(q,.42-k*.035)}
+  // the river takes the short way
+  const y=x=>2.7+3.1*Math.sin(x*.165)*(1-Math.exp(-((x/8)**2)));for(let i=0;i<=60;i++){const x=-23+i/60*46;K.push([x,y(x)])}band(K,1.7);
+    for(const[y,w]of[[0,.75],[-2.4,.05],[-4.6,.35]])P([[-23,y,-21],[23,y,-21],[23,y,10],[-23,y,10]],w,1);for(const x of[-23,23])for(const z of[-21,10])L([x,0,z],[x,-4.6,z],.5);
+  for(const x of[-16,-1.8,12.5])A([x,0,y(x)],[x+3.6,0,y(x+3.6)],.55)}},
+braid:{yaw:-.5,pitch:.7,f(L,B,P,A){const S=46,H=13,bars=[],r=(i,j)=>{const v=Math.sin(i*12.9+j*78.2)*43758.5;return v-Math.floor(v)};
+  // every bar of gravel is a pointed island, and the water is what runs between them
+  for(let i=0;i<9;i++){const n=i%2?3:4;for(let j=0;j<n;j++)bars.push([i*5.1+1.6+r(i,j)*1.6,(j-(n-1)/2)*(i%2?7.6:6.3)+(r(j,i)-.5)*1.7,2.5+r(i+3,j)*1.5,.95+r(i,j+5)*.95])}
+  for(const[x,z,a,b]of bars)for(const[k,y,w]of[[1,0,1],[.66,.32,.4],[.3,.5,.2]]){const q=[];for(let i=0;i<28;i++){const t=i/28*Math.PI*2,c=Math.cos(t),s=Math.sin(t);q.push([x+a*k*c,y,z+b*k*s*(1-.45*c*c)-.25*c])}P(q,w,1)}
+  for(const s of[-1,1]){const e=[],f=[];for(let x=-3;x<=S;x+=1){const z=s*(H+.7*Math.sin(x*.33+s)+.4*Math.sin(x*.9));e.push([x,0,z]);f.push([x,1.5,z+s*1.1])}P(e,.9);P(f,1.2);e.forEach((p,i)=>{if(i%2===0)L(p,f[i],.35)})}
+  // a bridge has to be ready for the deep water under any of its piers
+  const x=24.6;B(x-1.3,5.2,-H-2.6,2.6,.8,2*H+5.2,1.2);for(const u of[x-1.3,x+1.3]){L([u,7,-H-2.6],[u,7,H+2.6],.7);for(let z=-H-2.6;z<=H+2.61;z+=2.6)L([u,6,z],[u,7,z],.35)}for(let z=-H+1.5;z<=H-1;z+=4.6)for(const u of[x-.9,x+.9])B(u-.3,-2.6,z-.3,.6,7.8,.6,.75)}},
+fan:{yaw:-.16,pitch:.62,f(L,B,P,A){const Y=r=>4.2*(1-r/42)**1.25,at=(a,r)=>[Math.sin(a)*r,Y(Math.min(42,r)),Math.cos(a)*r],way=(a,p,s=1,r0=5)=>{const q=[];for(let r=r0;r<=42;r+=.9)q.push([a+s*(.055*Math.sin(r*.33+p)+.03*Math.sin(r*.71+p*2.3))*Math.min(1,r/16),r]);return q},two=(q,w,g)=>{for(const s of[-1,1])P(q.map(([a,r])=>at(a+s*g/r,r)),w)};
+  for(let i=0;i<15;i++){const a=-.86+i*.123;P(way(a+.02*Math.sin(i*5),i*1.7).map(q=>at(...q)),i%3?.12:.4)}
+  for(let r=10;r<=42;r+=8){const q=[];for(let a=-.95;a<=.951;a+=.05)q.push(at(a,r));P(q,r===42?1:.15)}for(const s of[-1,1]){const q=[];for(let r=3;r<=42;r+=3)q.push(at(s*.95,r));P(q,.6)}
+  const w=way(-.74,.6,.8),n=w.findIndex(q=>q[1]>13);two(w,1.1,.62);for(const s of[-1,1])P(w.filter(q=>q[1]>9).map(([a,r])=>at(a+s*1.9/r,r)),.45);
+  // the new way out: from the break, back across the fan
+  const z=[];for(let r=w[n][1];r<=42.01;r+=.6){const k=ease(Math.min(1,(r-w[n][1])/17));z.push([w[n][0]*(1-k)+(.16+.06*Math.sin(r*.33+2.2))*k,r])}two(z,1.75,.78);{const e=z[z.length-1],q=at(e[0],42);A([q[0]-.3,q[1],q[2]-1],[q[0]+.2,q[1],q[2]+2.6],1)}
+  // the hills it comes from
+  for(let k=0;k<3;k++){const q=[];for(let i=0;i<=22;i++){const x=(i-11)*3.1,g=Math.exp(-((x)**2)/(9+k*8)),h=(4.6+k*2.6+2.3*Math.sin(i*2.4+k*1.9)+1.2*Math.sin(i*5.1+k))*(1-.8*g);q.push([x,Math.max(3.6,3.4+h),-2-k*4.4])}P(q,1-.28*k);if(k<2)q.forEach((p,i)=>{if(i%2===k%2)L(p,[p[0]*1.02+.6,3.8,p[2]+3.6],.2)})}P([[0,4.4,-9],[.5,4.3,-5],[-.6,4.25,-1],[-1.6,4.1,2],at(-.6,5)],1.2)}},
+bed:{yaw:-.62,pitch:.3,f(L,B,P){const S=30,G=6.2,r=(i,j)=>{const v=Math.sin(i*12.9+j*78.2)*43758.5;return v-Math.floor(v)},side=y=>4.6+Math.max(0,y)*.82,wall=x=>[[x,13,-side(13)-1.5],[x,13,-side(13)],[x,0,-4.6],[x,-1,-2.2],[x,-1.3,0],[x,-1,2.2],[x,0,4.6],[x,13,side(13)],[x,13,side(13)+1.5]];
+  for(let x=0;x<=S;x+=7.5)P(wall(x),x%30?.35:.95);[0,1,2,4,6,7,8].forEach(i=>L(wall(0)[i],wall(S)[i],i===2||i===6?.55:.8));L(wall(0)[3],wall(S)[3],.25);L(wall(0)[5],wall(S)[5],.25);
+  // the new bed, high above the old one
+  const top=(x,k)=>[x,G+.45*Math.sin(x*.8+k*2.1)+.35*(r(Math.round(x*2),Math.round(k*9))-.5),k*(side(G)-.1)];for(let x=0;x<=S+.01;x+=1.25){const q=[];for(let k=-1;k<=1.001;k+=.2)q.push(top(x,k));P(q,x<.1||x>S-.1?1.5:.45)}for(const k of[-1,1,-.6,-.2,.2,.6]){const q=[];for(let x=0;x<=S+.01;x+=1.25)q.push(top(x,k));P(q,Math.abs(k)===1?1.3:.35)}
+  for(const x of[0,S])for(let z=-8.4;z<=8.5;z+=1.05){const b=Math.max(0,(Math.abs(z)-4.6)/.82)-(Math.abs(z)<4.6?1.1*(1-(z/4.6)**2):0);L([x,b,z],[x,G,z],.12)}
+  // the intake: thin where it is buried, strong where it still stands clear
+  const x=11,z=-3.2,w=8,d=6.4;B(x,0,z,w,G,d,.3);B(x,G,z,w,4.2,d,1.5);B(x-.5,G+4.2,z-.5,w+1,.6,d+1,1.2);for(let i=0;i<3;i++){const u=x+.9+i*2.3;P([[u,.6,z+d],[u+1.6,.6,z+d],[u+1.6,3.6,z+d],[u,3.6,z+d]],.3,1);P([[u,G+1.2,z+d],[u+1.6,G+1.2,z+d],[u+1.6,G+3,z+d],[u,G+3,z+d]],.8,1)}
+  for(let i=0;i<20;i++){const a=r(i,1)*S,k=r(i,2)*1.7-.85,h=.45+r(i,3)*.75;if(a>9.4&&a<20&&Math.abs(k)<.5)continue;const p=top(a,k);B(p[0],p[1]-h*.2,p[2],h*1.25,h,h,.7)}}},
+scour:{yaw:-.62,pitch:.4,f(L,B,P,A){const D=(x,z)=>{const r=Math.hypot(x*.95,Math.max(0,Math.abs(z)-1.6)),up=1+.3*Math.max(-1,Math.min(1,-z/5));return-5*up*Math.exp(-(Math.max(0,r-1.2)**2)/10)},N=44,K=[1.6,2.4,3.2,4.1,5.1,6.2,7.5,9.1,11],ring=k=>{const q=[];for(let i=0;i<N;i++){const a=i/N*Math.PI*2,x=Math.cos(a)*k,z=Math.sin(a)*(k+1.5);q.push([x,D(x,z),z])}return q},G=K.map(ring);
+  G.forEach((q,j)=>P(q,j===8?1:j===5?.9:.35,1));for(let i=0;i<N;i+=2)P(G.map(q=>q[i]),.22);
+  B(-2.3,-4.2,-3.5,4.6,1.1,7,1.6);B(-.9,-3.1,-2.4,1.8,11.2,4.8,1.6);B(-1.6,8.1,-3.6,3.2,1,7.2,1);B(-8.5,9.1,-3.2,17,1,6.4,1.1);for(const z of[-3.2,3.2]){L([-8.5,11.4,z],[8.5,11.4,z],.6);for(let x=-8.5;x<=8.6;x+=2.125)L([x,10.1,z],[x,11.4,z],.35)}
+  // the flood runs at the pier, dives down its face, and curls away around both sides
+  for(const[y,x]of[[3.4,-.55],[3.4,.55],[1.9,0]]){P([[x,y,-15],[x,y,-5.2],[x,y-.35,-4.1],[x,y-1.4,-3.3],[x,-1.6,-3]],.7);A([x,y,-10],[x,y,-8.4],.5)}
+for(const[R,w]of[[2.7,1.35],[3.7,.95],[4.8,.6]]){const q=[];for(let i=0;i<=60;i++){const t=i/60*2-1,a=Math.max(-1,Math.min(1,t/.5))*Math.PI/2,x=Math.sin(a)*R,z=-Math.cos(a)*(R-.2)-1.2+Math.max(0,Math.abs(t)-.5)*25;q.push([x+Math.sign(t)*Math.max(0,Math.abs(t)-.5)*3,D(x,z)+.55,z])}P(q,w);A(q[57],q[60],.5);A(q[3],q[0],.5)}}},
 coil:{yaw:-.45,pitch:.2,f(L,B,P){const PI=Math.PI,C=(R,y,n=36)=>Array.from({length:n},(_,i)=>[R*Math.cos(2*PI*i/n),y,R*Math.sin(2*PI*i/n)]);B(-2.2,-.9,-2.2,4.4,.7,4.4,.9);for(const x of[-1.9,1.9])for(const z of[-1.9,1.9])B(x-.13,-.2,z-.13,.26,.6,.26,.6);
   const a=[];for(let i=0;i<=5*30;i++){const h=i/30*2*PI,r=1+i/150*1.1;a.push([r*Math.cos(h),.42,r*Math.sin(h)])}P(a,1.4);
   const s=[],T=46;for(let i=0;i<=T*18;i++){const h=i/18*2*PI;s.push([.6*Math.cos(h),.3+i/(T*18)*4.3,.6*Math.sin(h)])}P(s,.55);for(let i=0;i<8;i++){const h=2*PI*i/8;L([.56*Math.cos(h),-.2,.56*Math.sin(h)],[.56*Math.cos(h),4.9,.56*Math.sin(h)],.3)}
@@ -556,7 +676,7 @@ atom:{yaw:-.4,pitch:.2,f(L,B,P,A){const PI=Math.PI,turn=(p,a,b)=>{const[x,y,z]=p
   for(const h of[.32,2.5,4.35])A([.75*Math.cos(h),.75*Math.sin(h),0],[3.5*Math.cos(h),3.5*Math.sin(h),0],.2);
   for(const h of[1.25,3.45,5.55]){const l=[];for(let i=0;i<=72;i++){const d=.75+i/72*2.9,s=.11*Math.sin(i*PI/6);l.push([d*Math.cos(h)-s*Math.sin(h),d*Math.sin(h)+s*Math.cos(h),0])}P(l,1.1)}}}};
 const cv=$('draw'),INK={pine:'#cdeea6',lime:'#0a3a22',mist:'#17502f'},PAPER={pine:'#07331f',lime:'#b9e284',mist:'#e6f2d6'};
-const PAGES=[...document.querySelectorAll('.page')],IDS=PAGES.map(p=>p.id),OLD={top:'home',education:'experience',skills:'experience',training:'experience',gallery:'projects'},TITLE=document.title;
+const PAGES=[...document.querySelectorAll('.page')],IDS=PAGES.map(p=>p.id),OLD={top:'home',education:'experience',skills:'experience',training:'experience',gallery:'projects',river:'rivers',morphology:'rivers'},TITLE=document.title;
 const PHONE=matchMedia('(max-width:759px),(max-aspect-ratio:1/1) and (max-width:1100px)'),NP=PHONE.matches?2200:3200,FOC=4.2,bank={},v1=[0,0,0],v2=[0,0,0],clamp=(x,a,b)=>x<a?a:x>b?b:x,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 let W=0,H=0,dpr=1,small=false,page=null,cy=1,sy=0,cp=1,sp=0;
 const cam=(y,p)=>{cy=Math.cos(y);sy=Math.sin(y);cp=Math.cos(p);sp=Math.sin(p)};
@@ -573,11 +693,16 @@ function make(key){if(bank[key])return bank[key];
   s.forEach((q,i)=>{for(let j=0;j<6;j++)m[i*7+j]=(q[j]-c[j%3])*k;m[i*7+6]=.55+q[6]*.6});
   const b=[1e9,1e9,-1e9,-1e9];cam(o.yaw,o.pitch);
   for(let i=0;i<m.length;i+=7)for(const j of[0,3]){pr(m[i+j],m[i+j+1],m[i+j+2],v1);b[0]=Math.min(b[0],v1[0]);b[1]=Math.min(b[1],v1[1]);b[2]=Math.max(b[2],v1[0]);b[3]=Math.max(b[3],v1[1])}
-  const len=s.map((q,i)=>Math.hypot(m[i*7+3]-m[i*7],m[i*7+4]-m[i*7+1],m[i*7+5]-m[i*7+2])),tot=len.reduce((x,y)=>x+y,0),cnt=len.map(l=>Math.max(1,Math.floor(l/tot*NP)));
-  let left=NP-cnt.reduce((x,y)=>x+y,0);for(let i=0,guard=0;left&&guard<9e4;i=(i+1)%cnt.length,guard++)if(left>0){cnt[i]++;left--}else if(cnt[i]>1){cnt[i]--;left++}
+  const d={m,p:chop(m,b),box:b,yaw:o.yaw,pitch:o.pitch,sway:o.sway,y0:(lo[1]-c[1])*k,yh:(hi[1]-lo[1])*k};
+  // a living drawing (the river) writes its lines again whenever it has moved
+  if(o.live){const M=new Float32Array(7*7000);d.redo=()=>{let j=0;o.live((x,y,z,X,Y,Z,w)=>{if(j>M.length-7)return;M[j++]=(x-c[0])*k;M[j++]=(y-c[1])*k;M[j++]=(z-c[2])*k;M[j++]=(X-c[0])*k;M[j++]=(Y-c[1])*k;M[j++]=(Z-c[2])*k;M[j++]=.55+w*.6});d.m=M.subarray(0,j);d.p=null};d.chop=()=>{cam(o.yaw,o.pitch);d.p=chop(d.m,b)}}
+  return bank[key]=d}
+// cuts the lines of a drawing into NP short pieces, sorted from top to bottom, so that one drawing can turn into another
+function chop(m,b){const n=m.length/7,len=[];let tot=0;for(let j=0;j<m.length;j+=7){const l=Math.hypot(m[j+3]-m[j],m[j+4]-m[j+1],m[j+5]-m[j+2]);len.push(l);tot+=l}
+  const cnt=len.map(l=>Math.max(1,Math.floor(l/tot*NP)));let left=NP-cnt.reduce((x,y)=>x+y,0);for(let i=0,guard=0;left&&guard<9e4;i=(i+1)%n,guard++)if(left>0){cnt[i]++;left--}else if(cnt[i]>1){cnt[i]--;left++}
   const T=[];cnt.forEach((n,i)=>{const j=i*7;for(let q=0;q<n;q++){const t=[];for(const f of[q/n,(q+1)/n])for(let d=0;d<3;d++)t.push(m[j+d]+(m[j+3+d]-m[j+d])*f);t.push(m[j+6]);pr((t[0]+t[3])/2,(t[1]+t[4])/2,(t[2]+t[5])/2,v1);t.push(Math.floor((v1[1]-b[1])/(b[3]-b[1])*12.99)*10+(v1[0]-b[0])/(b[2]-b[0])*9);T.push(t)}});
-  T.sort((x,y)=>x[7]-y[7]);const p=new Float32Array(NP*7);T.slice(0,NP).forEach((t,i)=>{for(let j=0;j<7;j++)p[i*7+j]=t[j]});
-  return bank[key]={m,p,box:b,yaw:o.yaw,pitch:o.pitch,sway:o.sway,y0:(lo[1]-c[1])*k,yh:(hi[1]-lo[1])*k}}
+  // with more lines than pieces, keep an even spread of them
+  const U=T.length>NP?T.filter((t,i)=>Math.floor(i*NP/T.length)!==Math.floor((i-1)*NP/T.length)).slice(0,NP):T;U.sort((x,y)=>x[7]-y[7]);const p=new Float32Array(NP*7);U.forEach((t,i)=>{for(let j=0;j<7;j++)p[i*7+j]=t[j]});return p}
 
 // THE PORTRAIT: upright lines whose thickness follows the light and dark of the photo
 const photo=new Image(),tone=new Image(),face={face:1,ok:0};let td=null;
@@ -617,7 +742,7 @@ function mix(f,e,t,grow,a,out){const yb=a.d.face?H:a.spot.y+a.d.box[3]*a.spot.s,
   for(let i=0,q=0;i<NP;i++,q+=6){const low=clamp((yb-e[q+1])/yh,0,1),d=grow?low*.62+lag[i]*.08:low*.26+lag[i]*.16,k=ease(clamp((t-d)/(1-(grow?.7:.42)),0,1)),r=1-k,b=grow?0:Math.sin(Math.PI*k)*34*drift[i];if(k<1)done=false;
     out[q]=f[q]*r+e[q]*k+b;out[q+1]=f[q+1]*r+e[q+1]*k;out[q+2]=f[q+2]*r+e[q+2]*k+b;out[q+3]=f[q+3]*r+e[q+3]*k;out[q+4]=f[q+4]*r+e[q+4]*k;out[q+5]=f[q+5]*r+e[q+5]*k}return done}
 // the short lines of a drawing as they are right now, also halfway through a change
-function lines(a,now){const d=a.d;if(!d||(d.face&&!face.ok))return null;const e=d.face?face.p:project(a,d.p,NP,a.end);if(!a.from)return e;
+function lines(a,now){const d=a.d;if(!d||(d.face&&!face.ok))return null;if(d.redo&&!d.p)d.chop();const e=d.face?face.p:project(a,d.p,NP,a.end);if(!a.from)return e;
   if(mix(a.from,e,(now-a.t0)/a.dur,a.dur>1500,a,a.mid)){a.from=null;if(d.face)eye.scan=now;if(d.sway&&a.dur>1500)a.vu=.42}return a.mid}
 const ready=a=>{if(!a.d){a.key=keyOf(a);a.d=a.key==='face'?face:make(a.key);a.yaw=a.ty=a.d.yaw||0;a.pit=a.tp=a.d.pitch||0;place(a)}return a};
 // changes a drawing. Its lines fly from where they are now; with nothing to start from, it is built from the ground up
@@ -638,7 +763,11 @@ function paint(a,g,R,now,dt){const d=a.d;if(!d)return false;
   if(d.face&&!face.ok)return false;
   if(a.from){const z=d.face?clamp(((now-a.t0)/a.dur-.78)/.22,0,1):0,l=lines(a,now);if(z<1)both(g,pack(l,NP),1-z*z,R);if(z)portrait(g,R,z);return true}
   if(d.face){portrait(g,R,1);return blinds(g,R,now,dt)}
-  const n=d.m.length/7;if(n*6>big.length)big=new Float32Array(n*6);both(g,pack(project(a,d.m,n,big),n),1,R);return false}
+  const n=d.m.length/7;if(n*6>big.length)big=new Float32Array(n*6);both(g,pack(project(a,d.m,n,big),n),1,R);return d.redo?flows(d,dt):false}
+// lets the river move, and counts the loops it leaves behind
+function flows(d,dt){if(!RIVER.shown){RIVER.shown=true;if(!calm)RIVER.run=2.4}const n=RIVER.cuts;if(!RIVER.pass(dt))return false;d.redo();if(RIVER.cuts!==n)count();return true}
+const count=()=>{if(RIVER.asked)$('cuts').textContent=RIVER.cuts===1?'1 loop has broken off':RIVER.cuts+' loops have broken off'},ask=()=>{if(!RIVER.asked){RIVER.asked=true;RIVER.cuts=0}};
+$('flow').onclick=()=>{const a=art('rivers');for(const r of a.p.querySelectorAll('details[open]'))r.open=false;ask();if(calm){const d=make('river');RIVER.leap(300);d.redo();count()}else RIVER.run=4.4;wake(a)};
 // halfway between two pages: k says how far the lines have flown from one drawing to the other
 function cross(a,b,k,g,R,now,dt){const A=lines(a,now),B=lines(b,now);if(!A||!B)return paint(B&&(k>.5||!A)?b:a,g,R,now,dt);
   const z=a.d.face?clamp(1-k/.22,0,1):b.d.face?clamp((k-.78)/.22,0,1):0;mix(A,B,k,false,b,between);if(z<1)both(g,pack(between,NP),1-z*z,R);if(z)portrait(g,R,z);return!!(a.from||b.from)}
@@ -712,13 +841,13 @@ document.addEventListener('click',e=>{const s=e.target.closest?.('summary');if(!
 
 /* ---------- TOUCHING THE DRAWINGS: Home is pushed, other drawings turn, the portrait opens ---------- */
 let grab=null;
-function press(e){const el=e.currentTarget,a=el===cv?ART[Math.round(flow)]:art(el.closest('.page').id);if(!a.d)return;grab={a,x:e.clientX,s:a.spin,m:0};el.setPointerCapture(e.pointerId);if(a.d.sway)a.hold=a.u;if(a.d.face){eye.x=e.clientX;eye.scan=0;eye.to=1}wake(a)}
+function press(e){const el=e.currentTarget,a=el===cv?ART[Math.round(flow)]:art(el.closest('.page').id);if(!a.d)return;grab={a,x:e.clientX,s:a.spin,m:0};el.setPointerCapture(e.pointerId);if(a.d.sway)a.hold=a.u;if(a.d.redo){ask();RIVER.held=true}if(a.d.face){eye.x=e.clientX;eye.scan=0;eye.to=1}wake(a)}
 for(const el of[cv,...document.querySelectorAll('.slot')])el.addEventListener('pointerdown',press);
 addEventListener('pointermove',e=>{const a=grab?grab.a:small?null:ART[Math.round(flow)];if(!a||!a.d)return;
   if(a.d.face){const y=e.clientY-(a.cv?a.cv.getBoundingClientRect().top:0);eye.to=e.clientX>face.x&&e.clientX<face.x+face.w&&y>face.top&&(e.pointerType==='mouse'||grab)?1:0;if(!eye.scan)eye.x=e.clientX}
   else if(grab){const d=(e.clientX-grab.x)/a.spot.s;grab.m=Math.max(grab.m,Math.abs(d));if(a.d.sway)a.hold=clamp(d*.9,-.3,.3);else a.spin=grab.s+d*2.2}
   else if(e.pointerType==='mouse'&&!calm){a.ty=a.d.yaw+(e.clientX/W-.5)*.3;a.tp=a.d.pitch+(e.clientY/H-.5)*.12}else return;wake(a)});
-const drop=e=>{if(!grab)return;const a=grab.a;if(a.d.sway&&grab.m<.02&&!calm)a.vu+=1.5;grab=null;a.hold=null;if(calm)a.u=a.vu=0;if(a.d.face&&e.pointerType!=='mouse')setTimeout(()=>{if(!grab){eye.to=0;wake(a)}},900);wake(a)};
+const drop=e=>{if(!grab)return;const a=grab.a;RIVER.held=false;if(a.d.sway&&grab.m<.02&&!calm)a.vu+=1.5;grab=null;a.hold=null;if(calm)a.u=a.vu=0;if(a.d.face&&e.pointerType!=='mouse')setTimeout(()=>{if(!grab){eye.to=0;wake(a)}},900);wake(a)};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);document.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){eye.to=0;wake()}});
 
 /* ---------- START ---------- */
