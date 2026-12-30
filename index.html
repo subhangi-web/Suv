@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Subhangi Das — Civil Engineer Portfolio</title>
-<meta name="claude:search" content="Portfolio website of Subhangi Das, a civil engineer in Kathmandu. Each menu item opens its own full-screen page: about, experience, services with a price calculator, projects with photos, design codes, STAAD.Pro shortcuts, structures to aspire to (the CCTV Headquarters in Beijing first), lessons from structural failures with engineering magazines and research papers, famous structures and scientists, and a contact page with a message form and a WhatsApp button. One moving line drawing rebuilds itself on every page, from a building frame to a portrait, on deep green, lime and pale green. Also known as a personal website or online CV.">
+<meta name="claude:search" content="Portfolio website of Subhangi Das, a civil engineer in Kathmandu. One smooth scroll takes you through every page, and the menu jumps to any of them: services with a price calculator right under the first screen, about, experience, projects with photos, design codes, STAAD.Pro shortcuts, structures to aspire to (the CCTV Headquarters in Beijing first), lessons from structural failures with engineering magazines and research papers, famous structures and scientists, and a contact page with a message form and a WhatsApp button. Every page ends with ways to get in touch and links to YouTube, TikTok and Substack. One moving line drawing rebuilds itself as you scroll, from a building frame to a house to a portrait, on deep green, lime and pale green. Also known as a personal website or online CV.">
 <meta name="description" content="Portfolio of an Assistant Civil Engineer specializing in hydropower infrastructure.">
 <meta name="theme-color" content="#07331f">
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
@@ -28,37 +28,40 @@ ul{margin:0;padding-left:18px}ul+p{margin-top:14px}li{margin:5px 0}small{font-si
 .btn{display:inline-block;font:inherit;font-weight:500;line-height:1.3;padding:14px 24px;border:0;background:var(--fg);color:var(--on);text-decoration:none;cursor:pointer;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
 .btn:focus-visible{outline-color:var(--on);outline-offset:-6px}
 .btn.line{position:relative;z-index:0;color:var(--fg)}.btn.line::before{content:"";position:absolute;z-index:-1;inset:1.5px;background:var(--bg);clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}.btn.line:focus-visible{outline-color:currentColor}
-/* layers: colour, big name, drawing, words */
-#fill{position:fixed;inset:0;height:100vh;height:100lvh;z-index:0;transform:translateY(101%)}
-#draw{position:fixed;inset:0;width:100%;height:100vh;height:100svh;z-index:1;touch-action:pan-y;cursor:grab}#draw:active{cursor:grabbing}
-.page{position:relative;color:var(--fg);pointer-events:none}.page>*{position:relative;z-index:2}.page :is(a,button,input,label,summary,li,p,h1,h2,figure,.side){pointer-events:auto}
-.js .page:not(.on,.out){display:none}.page.out{position:absolute;inset:0 0 auto;width:100%}
+/* layers: page colour, big name, drawing, words. Wide screens share one sheet (#draw); on phones each page has its own (.art) */
+#draw{position:fixed;inset:0;width:100%;height:100vh;height:100svh;z-index:1;touch-action:pan-y;cursor:grab}.art{position:absolute!important;z-index:1!important;left:0;top:0;width:100%;height:100vh;height:100svh;touch-action:pan-y;cursor:grab}:is(#draw,.art):active{cursor:grabbing}
+.page{position:relative;background:var(--bg);color:var(--fg);pointer-events:none}.page>*{position:relative;z-index:2}.page :is(a,button,input,label,summary,li,p,h1,h2,figure,.side){pointer-events:auto}
 /* menu */
-#bar{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);pointer-events:none}#bar>*{pointer-events:auto}#bar.solid{background:var(--bg)}
+.bar{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);color:var(--fg);pointer-events:none}.bar>*{pointer-events:auto}.bar.solid{background:var(--bg)}.open{overflow:hidden}
 .logo{font-size:21px;font-weight:400;font-stretch:140%;text-decoration:none}
-#nav{display:flex;align-items:center;gap:26px}#nav a{text-decoration:none}#nav a:not(.btn){padding:10px 0;border-bottom:1px solid transparent}#nav a:not(.btn):hover,#nav [aria-current]:not(.btn){border-color:currentColor}#nav .home,#menu{display:none}#nav .btn{padding:12px 20px}
-/* covers: Home and About are one screen each */
+.nav{display:flex;align-items:center;gap:26px}.nav a{text-decoration:none}.nav a:not(.btn){padding:10px 0;border-bottom:1px solid transparent}.nav a:not(.btn):hover,.nav [aria-current]:not(.btn){border-color:currentColor}.nav .home,.menu,.reach{display:none}.nav .btn{padding:12px 20px}
+/* covers: Home and About are one screen each. Titles wait at the bottom of the screen while their page rises behind them (sticky) */
 .cover{display:grid;height:100vh;height:100svh;min-height:520px;padding:104px var(--pad) 26px;overflow:hidden;overflow:clip}
 .word{align-self:end;font-size:calc((100vw - 2*var(--pad))/9.86);margin-left:-.03em}
 .lead{font-size:20px;line-height:1.45;max-width:370px;margin:0 0 24px}
 #home{grid-template-rows:auto auto 1fr auto}#home .btn{justify-self:start}
 #say{align-self:center;justify-self:start;max-width:min(400px,32vw);margin:0;padding:14px 0}#say blockquote{margin:0;font:300 clamp(22px,2.2vw,34px)/1.25 "SD Display","SD Text",system-ui,sans-serif;font-stretch:125%;text-wrap:balance}#say figcaption{margin-top:8px;color:var(--soft)}#say figcaption:empty{display:none}#say button{font:inherit;margin-top:8px;padding:8px 0;border:0;border-bottom:1.5px solid;background:none;color:inherit;cursor:pointer}
 .hint{position:absolute!important;right:var(--pad);top:104px;margin:0;color:var(--soft)}
+.social{display:flex;flex-wrap:wrap;gap:0 26px;list-style:none;margin:0;padding:0}.social li{margin:0}.social a{display:inline-block;padding:10px 0;text-decoration-thickness:1px}.social a:hover{text-decoration-thickness:2px}
+#home-links{position:absolute!important;right:var(--pad);bottom:calc((100vw - 2*var(--pad))/9.86 + 46px);display:grid;justify-items:end}
 #about{grid-template-columns:1fr 1fr;align-items:end;justify-content:space-between}
 .giant{position:absolute!important;z-index:0!important;left:var(--pad);top:88px;font-size:calc((100vw - 2*var(--pad))/7.1);font-weight:300;font-stretch:165%;line-height:1;margin-left:-.03em;color:#f4ffe6}
-#about h1{font-size:30px;font-weight:340;font-stretch:112%;line-height:1.2;white-space:normal;text-wrap:balance;max-width:min(400px,30vw)}
-#about .note{justify-self:end;max-width:290px}#about .note p{margin-bottom:20px}
+#about h1{position:sticky;bottom:26px;font-size:30px;font-weight:340;font-stretch:112%;line-height:1.2;white-space:normal;text-wrap:balance;max-width:min(400px,30vw)}
+#about .note{position:sticky;bottom:26px;justify-self:end;max-width:290px}#about .note p{margin-bottom:20px}
 .links{display:grid;justify-items:start;gap:4px 44px;align-content:start}.links small{font:400 15px "SD Text",system-ui,sans-serif;color:var(--soft);margin-left:12px}.links a{font-size:clamp(19px,1.6vw,25px);font-weight:340;font-stretch:112%;line-height:1.3;text-decoration:none;padding:7px 0;border-bottom:1px solid var(--rule)}.links a:hover{border-color:currentColor}
 /* working pages: title and drawing on the left, a short list on the right */
 .work{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:0 56px;padding:0 var(--pad)}
-.head{position:sticky!important;top:0;height:100vh;height:100svh;display:flex;align-items:flex-end;padding-bottom:30px}.head h1{font-size:calc((54vw - 70px)/8);margin-left:-.03em}
-.side{padding:118px 0 40px}
+.head{position:sticky!important;top:0;height:100vh;height:100svh;display:flex;align-items:flex-end;padding-bottom:30px}.head h1{position:sticky;bottom:30px;font-size:calc((54vw - 70px)/8);margin-left:-.03em}
+.side{padding:118px 0 56px}
 details{border-top:1px solid var(--rule)}details:last-of-type{border-bottom:1px solid var(--rule)}
 summary{display:grid;grid-template-columns:minmax(0,1fr) auto 15px;gap:4px 18px;align-items:center;padding:17px 0;cursor:pointer;list-style:none;font-size:20px;font-weight:340;font-stretch:112%;line-height:1.25}summary::-webkit-details-marker{display:none}
 summary small{font-family:"SD Text",system-ui,sans-serif;color:var(--soft);text-align:right}
 summary::after{content:"";grid-column:3;width:15px;height:15px;background:linear-gradient(currentColor 0 0) center/100% 1.5px no-repeat,linear-gradient(currentColor 0 0) center/1.5px 100% no-repeat;transition:background-size .25s}details[open]>summary::after{background-size:100% 1.5px,1.5px 0}
 details>div{padding:0 32px 22px 0}details>div>:last-child{margin-bottom:0}details b{font-weight:600}
-.slot{display:none}.next{display:block;margin-top:56px;text-decoration:none}.next span{display:block;font:300 34px/1.15 "SD Display",system-ui,sans-serif;font-stretch:140%}.next:hover span{text-decoration:underline;text-decoration-thickness:1px}
+.slot{display:none}
+.page :is(a,button,input,textarea,summary){scroll-margin:100px 0 30px}
+/* the end of every page */
+.foot{margin-top:60px}.foot p{font:300 clamp(24px,2.1vw,32px)/1.2 "SD Display",system-ui,sans-serif;font-stretch:130%;margin:0 0 20px;text-wrap:balance}.foot .acts{gap:12px;margin:0 0 12px}
 /* services */
 .pick{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 14px;align-items:center;border-top:1px solid var(--rule);padding:16px 0;cursor:pointer}.pick:last-child{border-bottom:1px solid var(--rule)}
 .pick b{font:340 20px/1.25 "SD Display",system-ui,sans-serif;font-stretch:112%}.pick small{grid-column:2/-1;color:var(--soft)}
@@ -77,45 +80,65 @@ pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
 #cats{display:flex;flex-wrap:wrap;gap:4px 24px;margin:12px 0 18px}#cats button{font:inherit;padding:10px 0;border:0;border-bottom:1.5px solid transparent;background:none;color:var(--soft);cursor:pointer}#cats [aria-pressed=true]{color:var(--fg);border-color:currentColor}
 #keys{list-style:none;padding:0;margin-bottom:22px}#keys li{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0;padding:11px 0;border-top:1px solid var(--rule)}#keys li:last-child{border-bottom:1px solid var(--rule)}kbd{font:500 15px "SD Text",system-ui,sans-serif;white-space:nowrap}
 .guides{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}.guides span{display:block;color:var(--soft)}.more{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:16px}[hidden]{display:none!important}
-@media(max-width:1099px){#nav{gap:18px}#about{grid-template-columns:36% 1fr;grid-template-rows:1fr auto}#about h1{align-self:end}#about .note{grid-row:2;justify-self:start;margin-top:18px}.work{gap:0 36px}}
-@media(max-width:979px){#menu{display:block;font:inherit;font-weight:500;padding:11px 0;border:0;background:none;color:inherit;cursor:pointer}
-#nav{display:none;position:fixed;inset:0;z-index:-1;background:var(--bg);flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:0;padding:84px var(--pad) 28px;overflow:auto}.open #nav{display:flex}
-#nav a,#nav .home,#nav .btn{display:block;width:100%;font:300 clamp(28px,5.4svh,40px)/1.15 "SD Display",system-ui,sans-serif;font-stretch:125%;padding:9px 0!important;background:none;color:inherit;clip-path:none}#nav a:not(.btn){border:0}#nav [aria-current]{text-decoration:underline;text-decoration-thickness:1.5px}}
+@media(max-width:1199px){.hint{max-width:145px;text-align:right;line-height:1.35}}
+@media(max-width:1099px){.nav{gap:18px}#about{grid-template-columns:36% 1fr;grid-template-rows:1fr auto}#about h1{align-self:end}#about .note{grid-row:2;justify-self:start;margin-top:18px}#about :is(h1,.note){position:relative;bottom:auto}.work{gap:0 36px}}
+@media(max-width:979px){.reach{display:block;margin:0 20px 0 auto;padding:11px 18px}.menu{display:block;font:inherit;font-weight:500;padding:11px 0;border:0;background:none;color:inherit;cursor:pointer}
+.nav{display:none;position:fixed;inset:0;z-index:-1;background:var(--bg);flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:0;padding:84px var(--pad) 28px;overflow:auto;overscroll-behavior:contain}.open .nav{display:flex}
+.nav a,.nav .home,.nav .btn{display:block;width:100%;font:300 clamp(28px,5.4svh,40px)/1.15 "SD Display",system-ui,sans-serif;font-stretch:125%;padding:9px 0!important;background:none;color:inherit;clip-path:none}.nav a:not(.btn){border:0}.nav [aria-current]{text-decoration:underline;text-decoration-thickness:1.5px}}
 /* phones and upright tablets */
-@media(max-width:759px),(max-aspect-ratio:1/1) and (max-width:1100px){body{--pad:20px}#bar{padding-block:12px}#draw{position:absolute}
+@media(max-width:759px),(max-aspect-ratio:1/1) and (max-width:1100px){body{--pad:20px}.bar{padding-block:12px}#draw{position:absolute;visibility:hidden}
 .cover{padding:76px var(--pad) 22px}.lead{font-size:18px;max-width:320px;margin-bottom:0}
 .word{font-size:calc((100vw - 2*var(--pad))/5.3);font-stretch:100%;line-height:.98;white-space:normal}.word span{display:block}
-#home{grid-template-rows:auto auto 1fr auto}#say{align-self:start;max-width:320px;padding:14px 0 0}#say blockquote{font-size:20px}#home .btn{order:3;margin-top:18px}#home .word{order:2}.hint{top:auto;bottom:34px}
-#about.on,#about.out{display:block}.giant{position:relative!important;left:auto;top:auto;font-size:calc((100vw - 2*var(--pad))/5.98);font-stretch:125%;margin-top:14px}#about h1{font-size:clamp(20px,5.7vw,30px);max-width:none}#about .note{position:static!important;margin:10px 0 0;max-width:none}#about .note p{margin:0}#about .btn{position:absolute;z-index:2;left:var(--pad);bottom:24px;background:#f4ffe6;color:var(--fg)}
+#home{grid-template-rows:auto auto 1fr auto auto}#home-links{position:relative!important;right:auto;bottom:auto;order:4;display:flex;gap:0 22px;margin-top:6px}#say{align-self:start;max-width:320px;padding:14px 0 0}#say blockquote{font-size:20px}#home .btn{order:3;margin-top:18px}#home .word{order:2}.hint{top:auto;bottom:84px;max-width:150px;text-align:right;line-height:1.3}
+#about{display:block}.giant{position:relative!important;left:auto;top:auto;font-size:calc((100vw - 2*var(--pad))/5.98);font-stretch:125%;margin-top:14px}#about h1{position:relative;bottom:auto;font-size:clamp(20px,5.7vw,30px);max-width:none}#about .note{position:static!important;margin:10px 0 0;max-width:none}#about .note p{margin:0}#about .btn{position:absolute;z-index:2;left:var(--pad);bottom:24px;background:#f4ffe6;color:var(--fg)}
 #contact h1{font-size:calc((100vw - 2*var(--pad))/8.7)}
-.work{display:block}.head{position:relative!important;height:max(330px,48vh);height:max(330px,48svh);padding-bottom:18px}.head h1{font-size:calc((100vw - 2*var(--pad))/7.2);font-stretch:125%}.side{padding:0 0 48px}
+.work{display:block}.head{position:relative!important;height:max(330px,48vh);height:max(330px,48svh);padding-bottom:18px}.head h1{position:relative;bottom:auto;font-size:calc((100vw - 2*var(--pad))/7.2);font-stretch:125%}.side{padding:0 0 56px}
 summary{grid-template-columns:minmax(0,1fr) 15px;font-size:19px}summary small{grid-column:1;grid-row:2;text-align:left}summary::after{grid-column:2;grid-row:1}details>div{padding-right:0}.slot{display:block;height:min(62vw,320px);margin:-6px 0 14px;touch-action:pan-y;cursor:grab}.pick span{grid-column:2/-1}.pick input{align-self:start;margin-top:3px}.num{gap:22px 30px}#find{font-size:21px}.two{grid-template-columns:minmax(0,1fr)}.big{font-size:clamp(34px,11.2vw,72px)}}
-@media(prefers-reduced-motion:no-preference){.word,.head h1,.giant{animation:pull .95s cubic-bezier(.2,.8,.2,1) .1s backwards}@keyframes pull{from{font-stretch:75%}}}
+@media(prefers-reduced-motion:no-preference){.word{animation:pull .95s cubic-bezier(.2,.8,.2,1) .1s backwards}@keyframes pull{from{font-stretch:75%}}
+/* the other titles open as their page scrolls in */
+@supports(animation-timeline:view()){.page{view-timeline:--in}.head h1,.giant{animation:pull linear both;animation-timeline:--in;animation-range:entry 25% entry 96%}}}
+/* a jump from the menu: the new page rises like water, or comes down when you go back up */
+::view-transition{pointer-events:none}::view-transition-group(root),::view-transition-old(root){animation:none}::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
+::view-transition-new(root){animation:rise .9s cubic-bezier(.65,0,.35,1) both}.up::view-transition-new(root){animation-name:fall}@keyframes rise{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}@keyframes fall{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+/* short phones: smaller words on Home, so the tower keeps its room */
+@media(max-width:759px) and (max-height:719px){#home .lead{font-size:17px}#say{padding-top:10px}#say blockquote{font-size:18px}#home .word{font-size:calc((100vw - 2*var(--pad))/6.3)}#home .btn{margin-top:12px}#home-links{margin-top:0}.cover{padding-bottom:12px}.hint{bottom:66px}}
 /* narrow phones: the two send buttons stack at one width */
 @media(max-width:407px){#msg .acts{display:grid}}
 </style></head><body data-t="pine">
-<div id="fill"></div><canvas id="draw" aria-hidden="true"></canvas>
-<header id="bar"><a class="logo" href="#home" aria-label="Subhangi Das, home page">S.Das</a>
-<button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="Pages"><a class="home" href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#codes">Codes</a><a href="#resources">Resources</a><a href="#lessons">Lessons</a><a href="#wonders">Wonders</a><a class="btn" href="#contact">Contact</a></nav></header>
+<canvas id="draw" aria-hidden="true"></canvas>
+<header class="bar" id="bar"><a class="logo" href="#home" aria-label="Subhangi Das, home page">S.Das</a>
+<a class="btn reach" href="#contact">Contact</a><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Pages"><a class="home" href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#codes">Codes</a><a href="#resources">Resources</a><a href="#lessons">Lessons</a><a href="#wonders">Wonders</a><a class="btn" href="#contact">Contact</a></nav></header>
 <main>
 
-<!-- HOME: one screen -->
+<!-- THE SITE IS ONE LONG SCROLL. Each section below is a page with its own colour (data-t), drawing (data-draw) and closing question (data-ask) -->
+
+<!-- HOME: one screen, then straight on to the price calculator -->
 <section class="page cover" id="home" data-t="pine" data-draw="frame">
 <p class="lead">Civil engineer in Kathmandu. I design concrete and steel structures, from family homes to hydropower.</p>
-<a class="btn" href="#services">Work with me</a>
+<a class="btn" href="#services">Get a price</a>
 <figure id="say"><blockquote id="say-text"></blockquote><figcaption id="say-by"></figcaption><button type="button" id="say-next" hidden>Another line</button></figure>
 <h1 class="word" tabindex="-1">Subhangi <span>Das</span></h1>
-<p class="hint">Push the building.</p></section>
+<p class="hint">Push the building, then scroll.</p>
+<ul class="social" id="home-links"></ul></section>
+
+<!-- SERVICES: the price calculator, right under the home screen. Prices are in the script at the end of this file -->
+<section class="page work" id="services" data-t="pine" data-draw="house"><div class="head"><h1 tabindex="-1">Services</h1></div><div class="side">
+<h2>Pick a service to see the price</h2>
+<form id="f"><div id="picks"></div><div class="num"><label for="qty"><span id="ql">Area of one floor (sq ft)</span><input id="qty" type="number" min="1" value="870"></label>
+<div id="fl"><label for="floors">Number of floors</label><div class="step"><button type="button" data-by="-1" aria-label="One floor less">−</button><input id="floors" type="number" min="1" max="4" value="2"><button type="button" data-by="1" aria-label="One floor more">+</button></div></div></div></form>
+<p class="big" id="total" aria-live="polite"></p><p id="calc"></p>
+<div class="acts"><a class="btn" id="send" href="#contact">Send my request</a><a class="btn line" id="wa-ask" href="https://wa.me/subhanngi_">Send on WhatsApp</a><a id="mail" href="mailto:imsuvh@gmail.com">Email it instead</a></div>
+<p class="soft">Your request is already written for you. Add any details before you send it.</p></div></section>
 
 <!-- ABOUT: one screen, only a cover -->
 <section class="page cover" id="about" data-t="lime" data-draw="face">
 <h1 tabindex="-1">Building the future, one structure at a time</h1>
-<div class="note"><p>Civil engineer from Khwopa Engineering College, with <span id="yrs">nearly 2</span> years’ experience in hydropower structures.</p><a class="btn" href="#experience">See my experience</a></div>
+<div class="note"><p>Civil engineer from Khwopa Engineering College, with <span id="yrs">nearly 2</span> years’ experience in hydropower structures.</p><a class="btn" href="#contact">Let’s connect</a></div>
 <div class="giant" aria-hidden="true">Subhangi</div></section>
 
 <!-- EXPERIENCE: work, education, skills, training, languages. data-draw picks the drawing that appears when a row opens -->
-<section class="page work" id="experience" data-t="mist" data-draw="dam"><div class="head"><h1 tabindex="-1">Experience</h1></div><div class="side">
+<section class="page work" id="experience" data-t="mist" data-draw="dam" data-ask="Working on something similar?"><div class="head"><h1 tabindex="-1">Experience</h1></div><div class="side">
 <h2>Work</h2>
 <details name="exp" data-draw="dam"><summary>Assistant Civil Engineer<small>Jan 2026 to now</small></summary><div><p class="soft">International engineering consultancy, New Baneswor, Kathmandu</p>
 <p>Super Trishuli Hydropower Project — RoR type, Dam Toe Powerhouse, 182.6m barrage, 21m gross head, 725 cumecs design discharge, 3 bulb turbines.</p><ul>
@@ -149,57 +172,42 @@ summary{grid-template-columns:minmax(0,1fr) 15px;font-size:19px}summary small{gr
 <p><b>Advanced Application of PLAXIS in Tunneling &amp; Slope Stability Analysis</b><br>Nepal Geotechnical Society<br><span class="soft">December 2025, 1 day</span></p>
 <p><b>Global Navigation Satellite System (GNSS) &amp; Unmanned Aerial Vehicle (UAV) Survey</b><br>Khwopa Engineering College<br><span class="soft">August 2025, 3 days</span></p>
 <p><b>Knowledge Dissemination Seminar and Exhibition on Motorable Bridges</b><br>LRBP &amp; DOLID<br><span class="soft">June 2025, 2 days</span></p></div></details>
-<details name="exp"><summary>Languages</summary><div><p><b>English, Nepali, Hindi, Maithali</b><br><span class="soft">Excellent</span></p><p><b>Bengali</b><br><span class="soft">Basic</span></p></div></details>
-<a class="next" href="#services">Next<span>Services</span></a></div></section>
-
-<!-- SERVICES: prices are in the script at the end of this file -->
-<section class="page work" id="services" data-t="pine" data-draw="house"><div class="head"><h1 tabindex="-1">Services</h1></div><div class="side">
-<form id="f"><div id="picks"></div><div class="num"><label for="qty"><span id="ql">Area of one floor (sq ft)</span><input id="qty" type="number" min="1" value="870"></label>
-<div id="fl"><label for="floors">Number of floors</label><div class="step"><button type="button" data-by="-1" aria-label="One floor less">−</button><input id="floors" type="number" min="1" max="4" value="2"><button type="button" data-by="1" aria-label="One floor more">+</button></div></div></div></form>
-<p class="big" id="total" aria-live="polite"></p><p id="calc"></p>
-<div class="acts"><a class="btn" id="send" href="#contact">Send my request</a><a id="mail" href="mailto:imsuvh@gmail.com">Email it instead</a></div>
-<p class="soft">Next, add any details and send it here or on WhatsApp.</p>
-<a class="next" href="#projects">Next<span>Projects</span></a></div></section>
+<details name="exp"><summary>Languages</summary><div><p><b>English, Nepali, Hindi, Maithali</b><br><span class="soft">Excellent</span></p><p><b>Bengali</b><br><span class="soft">Basic</span></p></div></details></div></section>
 
 <!-- PROJECTS: items are in the WORK list in the script at the end of this file -->
-<section class="page work" id="projects" data-t="lime" data-draw="bridge"><div class="head"><h1 tabindex="-1">Projects</h1></div><div class="side">
+<section class="page work" id="projects" data-t="lime" data-draw="bridge" data-ask="Planning a structure?"><div class="head"><h1 tabindex="-1">Projects</h1></div><div class="side">
 <div id="work"></div><p class="soft" style="margin-top:14px">Open a project to see its drawing. The drawings are illustrations, not project drawings.</p>
 <h2>Final year project, 2024</h2><p class="soft">At Dhokaphedi Bridge, and with the finished report at Khwopa Engineering College.</p>
 <div class="shots set"><img src="photos/project-1.jpg" alt="Subhangi with a measuring tape beside the Dhokaphedi Bridge sign, length 30 metres, one span" loading="lazy" width="1200" height="750"><img src="photos/project-2.jpg" alt="Holding the bridge design report in front of Khwopa Engineering College" loading="lazy" width="700" height="1129"><img src="photos/project-3.jpg" alt="Project team at Dhokaphedi Bridge" loading="lazy" width="700" height="559"><img src="photos/project-4.jpg" alt="Group photo at the entrance of Khwopa Engineering College" loading="lazy" width="700" height="559"></div>
-<h2>On site</h2><div class="shots"><img src="photos/about.jpg" alt="On site at Super Trishuli Hydropower Project" loading="lazy" style="grid-column:1/-1"><img src="photos/site-1.jpg" alt="On site selfie at hydropower project" loading="lazy"><img src="photos/site-2.jpg" alt="Holding drawings at construction site" loading="lazy"><img src="photos/site-3.jpg" alt="Reviewing plans at dam construction" loading="lazy"><img src="photos/site-4.jpg" alt="Team collaboration on site" loading="lazy"><img src="photos/site-5.jpg" alt="Engineering drawings with construction backdrop" loading="lazy"><img src="photos/site-6.jpg" alt="Team photo at hydropower site" loading="lazy"></div>
-<a class="next" href="#codes">Next<span>Codes</span></a></div></section>
+<h2>On site</h2><div class="shots"><img src="photos/about.jpg" alt="On site at Super Trishuli Hydropower Project" loading="lazy" width="1034" height="794" style="grid-column:1/-1"><img src="photos/site-1.jpg" alt="On site selfie at hydropower project" loading="lazy" width="714" height="570"><img src="photos/site-2.jpg" alt="Holding drawings at construction site" loading="lazy" width="714" height="570"><img src="photos/site-3.jpg" alt="Reviewing plans at dam construction" loading="lazy" width="714" height="570"><img src="photos/site-4.jpg" alt="Team collaboration on site" loading="lazy" width="714" height="570"><img src="photos/site-5.jpg" alt="Engineering drawings with construction backdrop" loading="lazy" width="714" height="570"><img src="photos/site-6.jpg" alt="Team photo at hydropower site" loading="lazy" width="714" height="570"></div></div></section>
 
 <!-- CODES: add your own notes in the CODES list in the script at the end of this file -->
-<section class="page work" id="codes" data-t="mist" data-draw="cage"><div class="head"><h1 tabindex="-1">Codes</h1></div><div class="side">
-<h2>The codes I reach for most, in my words</h2><div id="codelist"></div>
-<a class="next" href="#resources">Next<span>Resources</span></a></div></section>
+<section class="page work" id="codes" data-t="mist" data-draw="cage" data-ask="Stuck on a clause?"><div class="head"><h1 tabindex="-1">Codes</h1></div><div class="side">
+<h2>The codes I reach for most, in my words</h2><div id="codelist"></div></div></section>
 
 <!-- RESOURCES: shortcuts and links are lists in the script at the end of this file -->
-<section class="page work" id="resources" data-t="pine" data-draw="keys"><div class="head"><h1 tabindex="-1">Resources</h1></div><div class="side">
+<section class="page work" id="resources" data-t="pine" data-draw="keys" data-ask="Stuck in STAAD.Pro?"><div class="head"><h1 tabindex="-1">Resources</h1></div><div class="side">
 <h2>STAAD.Pro shortcuts I would learn first</h2>
 <input id="find" type="search" placeholder="Try: node, load, rotate" aria-label="Search shortcuts"><div id="cats"></div>
 <ul id="keys"></ul><p id="none" hidden>No shortcut found. Try another word, or check the full list below.</p>
 <p>Selected from Bentley's STAAD.Pro Help. <a href="https://docs.bentley.com/LiveContent/web/STAAD.Pro%20Help-v21/en/GUID-8E9DAF27-0814-4E8E-94D2-F1204A222EDD.html">See the full official list</a>. Keys can differ between versions.</p>
-<h2>Official guides worth saving</h2><div class="guides" id="more"></div>
-<a class="next" href="#lessons">Next<span>Lessons</span></a></div></section>
+<h2>Official guides worth saving</h2><div class="guides" id="more"></div></div></section>
 
 <!-- LESSONS: failures to learn from, magazines, and research papers. The lists are in the script at the end of this file -->
-<section class="page work" id="lessons" data-t="mist" data-draw="cctv"><div class="head"><h1 tabindex="-1">Lessons</h1></div><div class="side">
+<section class="page work" id="lessons" data-t="mist" data-draw="cctv" data-ask="Know a lesson I should add?"><div class="head"><h1 tabindex="-1">Lessons</h1></div><div class="side">
 <h2>Structures I want to design</h2><div id="aimlist"></div>
 <h2>Failures worth studying, for juniors and for me</h2><div id="faillist"></div>
 <h2>Magazines and sites to come back to</h2><div class="guides" id="mags"></div>
 <h2>Research papers I’ve studied</h2><div id="paperlist"></div>
-<p class="soft" style="margin-top:14px">I share what I learn on <a href="https://substack.com/@helluolibrorum1">Substack</a>. Start with <a href="https://helluolibrorum1.substack.com/p/the-column-that-was-too-short-when">The Column That Was Too Short</a>.</p>
-<a class="next" href="#wonders">Next<span>Wonders</span></a></div></section>
+<p class="soft" style="margin-top:14px">I share what I learn on <a href="https://substack.com/@helluolibrorum1">Substack</a>. Start with <a href="https://helluolibrorum1.substack.com/p/the-column-that-was-too-short-when">The Column That Was Too Short</a>.</p></div></section>
 
 <!-- WONDERS: beautiful structures, then scientists. The lists are in the script at the end of this file -->
-<section class="page work" id="wonders" data-t="pine" data-draw="jewel"><div class="head"><h1 tabindex="-1">Wonders</h1></div><div class="side">
+<section class="page work" id="wonders" data-t="pine" data-draw="jewel" data-ask="Which structure should I add next?"><div class="head"><h1 tabindex="-1">Wonders</h1></div><div class="side">
 <h2>The world’s most beautiful structures, and why they stand</h2><div id="wonderlist"></div>
 <h2>Scientists who changed the world</h2><div id="mindlist"></div>
-<p class="soft" style="margin-top:14px">Open a row to see its drawing. The drawings are illustrations, not to scale.</p>
-<a class="next" href="#contact">Next<span>Contact</span></a></div></section>
+<p class="soft" style="margin-top:14px">Open a row to see its drawing. The drawings are illustrations, not to scale.</p></div></section>
 
-<!-- CONTACT: the form goes to Netlify Forms, which emails it on. WhatsApp opens by username (wa.me/subhanngi_, twice below), so the phone number stays off the site on purpose -->
+<!-- CONTACT: the form goes to Netlify Forms, which emails it on. WhatsApp opens by username (wa.me/subhanngi_), so the phone number stays off the site on purpose -->
 <section class="page work" id="contact" data-t="lime" data-draw="joint"><div class="head"><h1 tabindex="-1">Let’s connect</h1></div><div class="side">
 <h2>Open to opportunities in structural engineering, hydropower, and infrastructure projects.</h2>
 <form id="msg" name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
@@ -208,8 +216,8 @@ summary{grid-template-columns:minmax(0,1fr) 15px;font-size:19px}summary small{gr
 <div class="two"><label for="m-name">Your name<input id="m-name" name="name" type="text" autocomplete="name" maxlength="80" required></label><label for="m-reply">Your email or phone<input id="m-reply" name="reply-to" type="text" maxlength="120" required></label></div>
 <label for="m-text">Your message<textarea id="m-text" name="message" rows="4" maxlength="3000" required></textarea></label>
 <div class="acts"><button class="btn" type="submit">Send message</button><a class="btn line" id="wa" href="https://wa.me/subhanngi_" target="_blank" rel="noopener">Send on WhatsApp</a></div><p class="soft" id="m-note" role="status">Either way, your message comes straight to me. It isn’t shown on this site.</p></form>
-<h2>Or find me here</h2><div class="links"><a href="https://wa.me/subhanngi_" target="_blank" rel="noopener">@subhanngi_<small>WhatsApp</small></a><a href="mailto:imsuvh@gmail.com">imsuvh@gmail.com</a><a href="https://www.tiktok.com/@subhangitheengineer">@subhangitheengineer<small>TikTok</small></a><a href="https://substack.com/@helluolibrorum1">@helluolibrorum1<small>Substack</small></a></div>
-<p style="margin:26px 0 0">Basundhara, Kathmandu, Nepal<br><span class="soft">© 2026 Subhangi Das. All rights reserved.</span></p></div></section>
+<h2>Or find me here</h2><div class="links" id="find-me"><a href="https://wa.me/subhanngi_">WhatsApp<small>@subhanngi_</small></a><a href="mailto:imsuvh@gmail.com">Email<small>imsuvh@gmail.com</small></a></div>
+<p style="margin:26px 0 0">Basundhara, Kathmandu, Nepal<br><span class="soft">© 2026 Subhangi Das. All rights reserved.</span></p><p style="margin:18px 0 0"><a href="#home">Back to the top</a></p></div></section>
 </main>
 
 <script>{
@@ -222,6 +230,13 @@ const $=i=>document.getElementById(i),F=n=>n.toLocaleString('en-IN'),calm=matchM
 const LINES=[['If all the seats are taken, take the stage darling.','']];
 {let i=LINES.length-1;const say=()=>{const[t,by]=LINES[i];$('say-text').textContent=`“${t}”`;$('say-by').textContent=by};say();$('say-next').hidden=LINES.length<2;
 $('say-next').onclick=()=>{i=(i+LINES.length-1)%LINES.length;say()}}
+// WHERE TO FIND ME: ['Name','What people find there','Link']. These links show on Home, at the end of every page and on Contact.
+// A row with an empty link stays hidden until you fill it in.
+const SOCIAL=[
+['LinkedIn','My work and experience',''],
+['YouTube','Structural Info, my video channel','https://www.youtube.com/@3drevstaadnp'],
+['TikTok','Engineering behind the headlines','https://www.tiktok.com/@subhangitheengineer'],
+['Substack','The essays I write','https://substack.com/@helluolibrorum1']];
 // SERVICES AND PRICES (rupees)
 const S={design:{n:'House structural design',r:16,u:'sq ft',q:'Area of one floor (sq ft)',d:870,t:'Analysis, design, drawings and report'},
 class:{n:'STAAD.Pro weekend class',r:1000,u:'seat',q:'Number of seats',d:1,t:'Live online: model a two-floor house step by step',draw:'quake'},
@@ -319,6 +334,12 @@ $('more').innerHTML=G.map(([t,n,u])=>`<div><a href="${u}">${t}</a><span>${n}</sp
 function keys(){const q=$('find').value.trim().toLowerCase(),l=K.filter(k=>(cat==='All'||k[0]===cat)&&k.join(' ').toLowerCase().includes(q));$('keys').innerHTML=l.map(k=>`<li><span>${k[1]}</span><kbd>${k[2]}</kbd></li>`).join('');$('none').hidden=l.length>0}
 $('find').oninput=keys;$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;for(const x of $('cats').children)x.setAttribute('aria-pressed',x===b);keys()};keys();
 for(const d of document.querySelectorAll('details[data-draw]>div')){const i=document.createElement('i');i.className='slot';d.prepend(i)}
+// the end of every page: its question (data-ask), two ways to write to me, and the links above
+{const on=SOCIAL.filter(s=>s[2]),li=on.map(([n,,u])=>`<li><a href="${u}">${n}</a></li>`).join('');
+for(const p of document.querySelectorAll('.work:not(#contact)'))p.querySelector('.side').insertAdjacentHTML('beforeend',`<footer class="foot">${p.dataset.ask?`<p>${p.dataset.ask}</p><div class="acts"><a class="btn" href="#contact">Message me</a><a class="btn line" href="https://wa.me/subhanngi_">WhatsApp</a></div>`:''}<ul class="social">${li}<li><a href="mailto:imsuvh@gmail.com">Email</a></li></ul></footer>`);
+$('home-links').innerHTML=li;$('find-me').insertAdjacentHTML('beforeend',on.map(([n,w,u])=>`<a href="${u}">${n}<small>${w}</small></a>`).join(''));
+// other websites open in a new tab, so this one stays open
+for(const a of document.querySelectorAll('a[href^="https:"]')){a.target='_blank';a.rel='noopener'}}
 
 /* ---------- PRICE CALCULATOR ---------- */
 let msg='';
@@ -330,7 +351,7 @@ function price(){const k=pick(),s=S[k],d=k==='design',q=Math.max(0,+$('qty').val
 $('fl').hidden=!d;$('ql').textContent=s.q;$('total').textContent='Rs. '+F(t);fit();
 $('calc').textContent=size+` at Rs. ${F(s.r)}.`+(d?' Half to start, half on delivery. Final price confirmed after I see your drawing.':'');
 msg=`Namaste Subhangi, I'd like: ${s.n}\n${size}\nPrice shown: Rs. ${F(t)}`;
-$('mail').href=`mailto:imsuvh@gmail.com?subject=${encodeURIComponent(s.n)}&body=${encodeURIComponent(msg)}`;if(page&&page.id==='services')show(house())}
+$('mail').href=`mailto:imsuvh@gmail.com?subject=${encodeURIComponent(s.n)}&body=${encodeURIComponent(msg)}`;$('wa-ask').href='https://wa.me/subhanngi_?text='+encodeURIComponent(msg);const a=art('services');if(a.d)refresh(a)}
 // a very large price shrinks to stay inside its column
 function fit(){const e=$('total');e.style.fontSize='';const w=e.parentElement.clientWidth,r=document.createRange();r.selectNodeContents(e);const x=r.getBoundingClientRect().width;if(w&&x>w)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*w/x*.98+'px'}
 $('f').onsubmit=e=>e.preventDefault();$('f').addEventListener('input',e=>{if(e.target.name==='s')$('qty').value=S[pick()].d;price()});
@@ -534,7 +555,8 @@ atom:{yaw:-.4,pitch:.2,f(L,B,P,A){const PI=Math.PI,turn=(p,a,b)=>{const[x,y,z]=p
   // rays leaving the nucleus
   for(const h of[.32,2.5,4.35])A([.75*Math.cos(h),.75*Math.sin(h),0],[3.5*Math.cos(h),3.5*Math.sin(h),0],.2);
   for(const h of[1.25,3.45,5.55]){const l=[];for(let i=0;i<=72;i++){const d=.75+i/72*2.9,s=.11*Math.sin(i*PI/6);l.push([d*Math.cos(h)-s*Math.sin(h),d*Math.sin(h)+s*Math.cos(h),0])}P(l,1.1)}}}};
-const cv=$('draw'),g=cv.getContext('2d'),INK={pine:'#cdeea6',lime:'#0a3a22',mist:'#17502f'},PAPER={pine:'#07331f',lime:'#b9e284',mist:'#e6f2d6'};
+const cv=$('draw'),INK={pine:'#cdeea6',lime:'#0a3a22',mist:'#17502f'},PAPER={pine:'#07331f',lime:'#b9e284',mist:'#e6f2d6'};
+const PAGES=[...document.querySelectorAll('.page')],IDS=PAGES.map(p=>p.id),OLD={top:'home',education:'experience',skills:'experience',training:'experience',gallery:'projects'},TITLE=document.title;
 const PHONE=matchMedia('(max-width:759px),(max-aspect-ratio:1/1) and (max-width:1100px)'),NP=PHONE.matches?2200:3200,FOC=4.2,bank={},v1=[0,0,0],v2=[0,0,0],clamp=(x,a,b)=>x<a?a:x>b?b:x,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 let W=0,H=0,dpr=1,small=false,page=null,cy=1,sy=0,cp=1,sp=0;
 const cam=(y,p)=>{cy=Math.cos(y);sy=Math.sin(y);cp=Math.cos(p);sp=Math.sin(p)};
@@ -559,8 +581,8 @@ function make(key){if(bank[key])return bank[key];
 
 // THE PORTRAIT: upright lines whose thickness follows the light and dark of the photo
 const photo=new Image(),tone=new Image(),face={face:1,ok:0};let td=null;
-function buildFace(){face.ok=0;if(!td||!W||page.id!=='about')return;
-  const r=page.querySelector('.giant').getBoundingClientRect(),top=r.top+r.height*(small?.78:.5),h=(H-top)/.925,w=h*tone.width/tone.height,x=(W<1100&&!small?W*.66:W/2)-w/2-(small?0:w*.02),y=H-h,q=clamp(w/(dpr>1.4?146:114),small?2.2:3.4,7),n=Math.floor(w/q),c=document.createElement('canvas'),k=c.getContext('2d'),R=[];
+function buildFace(){face.ok=0;if(!td||!W)return;
+  const G=$('about').querySelector('.giant'),top=G.offsetTop+G.offsetHeight*(small?.78:.5),h=(H-top)/.925,w=h*tone.width/tone.height,x=(W<1100&&!small?W*.66:W/2)-w/2-(small?0:w*.02),y=H-h,q=clamp(w/(dpr>1.4?146:114),small?2.2:3.4,7),n=Math.floor(w/q),c=document.createElement('canvas'),k=c.getContext('2d'),R=[];
   Object.assign(face,{x,y,w,h,q,n,top});c.width=W*dpr;c.height=H*dpr;k.scale(dpr,dpr);
   const at=(px,py,o)=>{const u=clamp((px-x)/w*td.width,0,td.width-1.01),v=clamp((py-y)/h*td.height,0,td.height-1.01),i=u|0,j=v|0,a=u-i,b=v-j,I=(j*td.width+i)*4,J=I+td.width*4,D=td.data;return(D[I+o]*(1-a)+D[I+4+o]*a)*(1-b)+(D[J+o]*(1-a)+D[J+4+o]*a)*b};
   for(let i=0;i<n;i++){const X=x+(i+.5)*q,u=(i+.5)/n,e=clamp(Math.min(u,1-u)/.1,0,1),fade=e*e*(3-2*e);let run=null;
@@ -570,52 +592,79 @@ function buildFace(){face.ok=0;if(!td||!W||page.id!=='about')return;
   // the same lines cut into NP short pieces, for the flight between pages
   const tot=R.reduce((s,r)=>s+r[1].length,0),step=Math.max(2,tot/NP),T=[];for(const[X,run]of R)for(let i=0;i<run.length-1;i+=step){const a=run[Math.floor(i)],b=run[Math.min(run.length-1,Math.ceil(i+step))];T.push([X,a[0],X,b[0],run[Math.min(run.length-1,Math.floor(i+step/2))][1]])}
   while(T.length<NP)T.push(T[(Math.random()*T.length)|0]);T.length=NP;T.sort((a,b)=>Math.floor((a[1]-y)/h*12.99)*10+(a[0]-x)/w*9-Math.floor((b[1]-y)/h*12.99)*10-(b[0]-x)/w*9);
-  face.p=new Float32Array(NP*6);T.forEach((t,i)=>{for(let j=0;j<5;j++)face.p[i*6+j]=t[j];face.p[i*6+5]=1});face.c=c;face.ok=1}
+  face.p=new Float32Array(NP*6);T.forEach((t,i)=>{for(let j=0;j<5;j++)face.p[i*6+j]=t[j];face.p[i*6+5]=1});face.c=c;face.pack=null;face.ok=1}
 
-// MOTION
-let cur=null,key='',from=null,mid=new Float32Array(NP*6),aim=new Float32Array(NP*6),t0=0,dur=1250,wipe=null,spot={x:0,y:0,s:1},yaw=0,pit=0,ty=0,tp=0,spin=0,u=0,vu=0,hold=null,last=0,raf=0;
-const lag=new Float32Array(NP).map(()=>Math.random()),drift=new Float32Array(NP).map(()=>(Math.random()-.5)*2),eye={x:0,to:0,o:0,scan:0};
-const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
-// on phones the drawing sits at the top of the page, or inside the row that is open and in view
-let home=null,at=null,seen=null,lock=0;
-const nook=()=>{if(performance.now()<lock)return home;const s=small&&page.querySelector('details[open]>div>.slot');if(!s)return null;const r=s.getBoundingClientRect();return(r.bottom>90&&r.top<innerHeight-60)||page.querySelector('h1').getBoundingClientRect().top<60?s:null};
-function place(old=0){if(!cur||cur.face){cv.style.top='';return}at=home;
-  if(home){const q=home.getBoundingClientRect(),y=q.top+scrollY,T=clamp(old<q.top+q.height/2?y+q.height+8-H:y-8,0,Math.max(0,page.offsetHeight-H)),b=cur.box,s=Math.min((W-40)/(b[2]-b[0]),(q.height-12)/(b[3]-b[1]));cv.style.top=T+'px';spot={s,x:W/2-(b[0]+b[2])/2*s,y:y-T+q.height/2-(b[1]+b[3])/2*s};return}
-  cv.style.top='';const t=page.querySelector('h1').getBoundingClientRect(),off=small?scrollY:0,pad=small?20:40,top=small?70:100,cover=page.classList.contains('cover');let r;
-  if(cover&&small){const l=(page.querySelector('#say')||page.querySelector('.lead')).getBoundingClientRect();r=[pad,l.bottom+14,W-pad,t.top+4,1]}
-  else if(cover)r=[W*.44,top+10,W-pad,t.top+t.height*.1,1];else r=small?[pad,top,W-pad,t.top+off-14,0]:[pad,top+10,W*.515,t.top-26,0];
-  const b=cur.box,s=Math.min((r[2]-r[0])/(b[2]-b[0]),(r[3]-r[1])/(b[3]-b[1]));spot={s,x:(r[0]+r[2])/2-(b[0]+b[2])/2*s,y:(r[4]?r[3]-b[3]*s:(r[1]+r[3])/2-(b[1]+b[3])/2*s)}}
-function project(arr,n,out){cam(yaw,pit);const{x,y,s}=spot,sw=cur.sway&&Math.abs(u)>1e-5,bend=Y=>u*Math.pow(clamp((Y-cur.y0)/cur.yh,0,1),1.35);
+// MOTION. Every page keeps its own drawing: which one it is, where it sits, how it is turned, and any change it is halfway through.
+// Wide screens share one sheet that stays still while the pages scroll past, so each structure turns into the next one as you scroll.
+// On phones each page has its own sheet that scrolls with it, and the drawing is built from the ground up when it comes into view.
+const ART=PAGES.map(p=>({p,key:'',d:null,from:null,mid:new Float32Array(NP*6),end:new Float32Array(NP*6),t0:0,dur:0,slot:null,lock:0,seen:null,top:0,spot:{x:0,y:0,s:1},yaw:0,pit:0,ty:0,tp:0,spin:0,u:0,vu:0,hold:null,cv:null,g:null,need:false}));
+const art=id=>ART[IDS.indexOf(id)],sheet=cv.getContext('2d'),between=new Float32Array(NP*6),lag=new Float32Array(NP).map(()=>Math.random()),drift=new Float32Array(NP).map(()=>(Math.random()-.5)*2),eye={x:0,to:0,o:0,scan:0};
+let big=new Float32Array(NP*6),TOPS=[],TALL=[],flow=0,split=false,raf=0,last=0,quiet=0;
+const wake=a=>{if(a)a.need=true;else for(const x of ART)x.need=true;if(!raf&&W){last=performance.now();raf=requestAnimationFrame(tick)}};
+// on phones the drawing moves into the row that is open and in view, and back up when that row scrolls away
+const nook=a=>{if(!small)return null;if(performance.now()<a.lock)return a.slot;const s=a.p.querySelector('details[open]>div>.slot');if(!s)return null;const r=s.getBoundingClientRect();return(r.bottom>90&&r.top<innerHeight-60)||a.p.querySelector('h1').getBoundingClientRect().top<60?s:null};
+const keyOf=a=>{const d=a.p.querySelector('details[open][data-draw]');return d&&(!small||a.slot)?d.dataset.draw:a.p.id==='services'?house():a.p.dataset.draw};
+// finds the room a drawing has on its page, measured from the top of the page
+function place(a,old=0){const d=a.d,p=a.p,b=d.box;a.top=0;
+  if(a.slot){const P=p.getBoundingClientRect().top,q=a.slot.getBoundingClientRect(),y=q.top-P,T=clamp(old<q.top+q.height/2?y+q.height+8-H:y-8,0,Math.max(0,p.offsetHeight-H)),s=Math.min((W-40)/(b[2]-b[0]),(q.height-12)/(b[3]-b[1]));a.top=T;a.spot={s,x:W/2-(b[0]+b[2])/2*s,y:y-T+q.height/2-(b[1]+b[3])/2*s}}
+  else if(!d.face){const h=p.querySelector('h1'),cover=p.classList.contains('cover'),l=$('say'),r=cover?small?[20,l.offsetTop+l.offsetHeight+14,W-20,h.offsetTop+4]:[W*.44,110,W-(W<1200?130:40),h.offsetTop+h.offsetHeight*.1]:small?[20,70,W-20,h.parentElement.offsetHeight-h.offsetHeight-32]:[40,110,W*.515,H-h.offsetHeight-56],
+    s=Math.min((r[2]-r[0])/(b[2]-b[0]),(r[3]-r[1])/(b[3]-b[1]));a.spot={s,x:(r[0]+r[2])/2-(b[0]+b[2])/2*s,y:cover?r[3]-b[3]*s:(r[1]+r[3])/2-(b[1]+b[3])/2*s}}
+  if(a.cv)a.cv.style.top=a.top+'px'}
+function project(a,arr,n,out){cam(a.yaw,a.pit);const{x,y,s}=a.spot,d=a.d,u=a.u,sw=d.sway&&Math.abs(u)>1e-5,bend=Y=>u*Math.pow(clamp((Y-d.y0)/d.yh,0,1),1.35);
   for(let i=0,j=0,q=0;i<n;i++,j+=7,q+=6){pr(arr[j]+(sw?bend(arr[j+1]):0),arr[j+1],arr[j+2],v1);pr(arr[j+3]+(sw?bend(arr[j+4]):0),arr[j+4],arr[j+5],v2);out[q]=x+v1[0]*s;out[q+1]=y+v1[1]*s;out[q+2]=x+v2[0]*s;out[q+3]=y+v2[1]*s;out[q+4]=arr[j+6];out[q+5]=clamp(.6+(v1[2]+v2[2])*.5,.26,1)}return out}
+// moves every short line part of the way from f to e, the lowest ones first. Returns true once they have all arrived
+function mix(f,e,t,grow,a,out){const yb=a.d.face?H:a.spot.y+a.d.box[3]*a.spot.s,yh=yb-(a.d.face?face.y:a.spot.y+a.d.box[1]*a.spot.s);let done=true;
+  for(let i=0,q=0;i<NP;i++,q+=6){const low=clamp((yb-e[q+1])/yh,0,1),d=grow?low*.62+lag[i]*.08:low*.26+lag[i]*.16,k=ease(clamp((t-d)/(1-(grow?.7:.42)),0,1)),r=1-k,b=grow?0:Math.sin(Math.PI*k)*34*drift[i];if(k<1)done=false;
+    out[q]=f[q]*r+e[q]*k+b;out[q+1]=f[q+1]*r+e[q+1]*k;out[q+2]=f[q+2]*r+e[q+2]*k+b;out[q+3]=f[q+3]*r+e[q+3]*k;out[q+4]=f[q+4]*r+e[q+4]*k;out[q+5]=f[q+5]*r+e[q+5]*k}return done}
+// the short lines of a drawing as they are right now, also halfway through a change
+function lines(a,now){const d=a.d;if(!d||(d.face&&!face.ok))return null;const e=d.face?face.p:project(a,d.p,NP,a.end);if(!a.from)return e;
+  if(mix(a.from,e,(now-a.t0)/a.dur,a.dur>1500,a,a.mid)){a.from=null;if(d.face)eye.scan=now;if(d.sway&&a.dur>1500)a.vu=.42}return a.mid}
+const ready=a=>{if(!a.d){a.key=keyOf(a);a.d=a.key==='face'?face:make(a.key);a.yaw=a.ty=a.d.yaw||0;a.pit=a.tp=a.d.pitch||0;place(a)}return a};
+// changes a drawing. Its lines fly from where they are now; with nothing to start from, it is built from the ground up
+function change(a,k,start){const now=performance.now(),t=a.seen??(a.cv?a.cv.getBoundingClientRect().top:0),old=t+a.spot.y,f=start||(a.d&&(!small||a.g)?lines(a,now)?.slice():null);
+  a.key=k;a.d=k==='face'?face:make(k);a.from=null;a.spin=a.u=a.vu=0;if(a.d.face)eye.o=eye.to=eye.scan=0;else{a.yaw=a.ty=a.d.yaw;a.pit=a.tp=a.d.pitch}place(a,old);
+  if(f&&a.cv){const d=clamp(t-a.cv.getBoundingClientRect().top,-H,H);if(d)for(let i=0;i<f.length;i+=6){f[i+1]+=d;f[i+3]+=d}}
+  const e=calm?null:lines(a,now);if(e){if(f)a.from=f;else{const b=a.d.face?H+20:a.spot.y+a.d.box[3]*a.spot.s;a.from=new Float32Array(e);for(let i=0;i<NP*6;i+=6){a.from[i+1]=a.from[i+3]=b;a.from[i+4]=.5;a.from[i+5]=0}}a.t0=now;a.dur=f?1250:1800}wake(a)}
+function refresh(a,s=nook(a)){const moved=s!==a.slot;a.slot=s;const k=keyOf(a);if(moved||k!==a.key)change(a,k)}
+
+// PAINTING. R lists the page colours behind the sheet, top to bottom: ['pine',from,to]. Lines take the ink that suits each one
 function pack(a,n){const P={};for(let i=0,q=0;i<n;i++,q+=6){const k=Math.min(11,Math.round((a[q+4]-.4)/.5))*4+Math.min(3,Math.floor(a[q+5]*4));(P[k]||(P[k]=new Path2D())).moveTo(a[q],a[q+1]);P[k].lineTo(a[q+2],a[q+3])}return P}
-function ink(P,c,al=1){g.strokeStyle=c;for(const k in P){g.lineWidth=.4+Math.floor(k/4)*.5;g.globalAlpha=al*(k%4+1)/4;g.stroke(P[k])}g.globalAlpha=1}
-function both(P,al){if(!wipe)return ink(P,INK[page.dataset.t],al);const y=wipe.y;for(const[c,a,b]of[[wipe.a,0,y],[wipe.b,y,H]]){if(b-a<1)continue;g.save();g.beginPath();g.rect(0,a,W,b-a);g.clip();ink(P,INK[c],al);g.restore()}}
-function current(){if(!cur)return null;if(from)return mid.slice();if(cur.face)return face.ok?face.p.slice():null;return project(cur.p,NP,new Float32Array(NP*6))}
-function show(k,now){if(k===key&&!now&&home===at)return;const f=current(),y0=seen??cv.getBoundingClientRect().top,old=y0+spot.y;key=k;
-  if(k==='face'){cur=face;at=home;cv.style.top='';buildFace();if(!face.ok){from=null;wake();return}}else{cur=make(k);spin=0;yaw=ty=cur.yaw;pit=tp=cur.pitch;place(old)}
-  if(f){const d=clamp(y0-cv.getBoundingClientRect().top,-H,H);if(d)for(let i=0;i<f.length;i+=6){f[i+1]+=d;f[i+3]+=d}}
-  if(calm){from=null;eye.o=eye.to=0;wake();return}
-  if(f)from=f;else{const a=cur.face?face.p:project(cur.p,NP,aim),base=cur.face?H+20:spot.y+cur.box[3]*spot.s;from=new Float32Array(a);for(let i=0;i<NP*6;i+=6){from[i+1]=from[i+3]=base;from[i+4]=.5;from[i+5]=0}}
-  t0=performance.now();dur=f?1250:1800;u=vu=0;eye.o=0;eye.scan=0;wake()}
-function tick(now){raf=0;const dt=Math.min(.034,(now-last)/1000);last=now;let busy=false;
-  if(wipe){const e=ease(clamp((now-wipe.t)/900,0,1));wipe.y=H*(1-e);waterline(wipe.y);if(e>=1)settle();busy=true}
-  yaw+=(ty+spin-yaw)*(1-Math.exp(-dt*7));pit+=(tp-pit)*(1-Math.exp(-dt*7));if(Math.abs(ty+spin-yaw)+Math.abs(tp-pit)>.0006)busy=true;
-  if(cur&&cur.sway){if(hold!==null){u+=(hold-u)*(1-Math.exp(-dt*16));busy=true}else{const w=6.6;vu+=(-w*w*u-2*.05*w*vu)*dt;u+=vu*dt;if(Math.abs(u)+Math.abs(vu)>.0012)busy=true;else u=vu=0}}
-  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
-  if(cur&&from){const t=(now-t0)/dur,a=cur.face?face.p:project(cur.p,NP,aim),grow=dur>1500,yb=cur.face?H:spot.y+cur.box[3]*spot.s,yh=yb-(cur.face?face.y:spot.y+cur.box[1]*spot.s);let done=true;
-    for(let i=0,q=0;i<NP;i++,q+=6){const low=clamp((yb-a[q+1])/yh,0,1),d=grow?low*.62+lag[i]*.08:low*.26+lag[i]*.16,k=ease(clamp((t-d)/(1-(grow?.7:.42)),0,1)),r=1-k,b=grow?0:Math.sin(Math.PI*k)*34*drift[i];if(k<1)done=false;
-      mid[q]=from[q]*r+a[q]*k+b;mid[q+1]=from[q+1]*r+a[q+1]*k;mid[q+2]=from[q+2]*r+a[q+2]*k+b;mid[q+3]=from[q+3]*r+a[q+3]*k;mid[q+4]=from[q+4]*r+a[q+4]*k;mid[q+5]=from[q+5]*r+a[q+5]*k}
-    const z=cur.face?clamp((t-.78)/.22,0,1):0;if(z<1)both(pack(mid,NP),1-z*z);if(z){g.globalAlpha=z;g.drawImage(face.c,0,0,W,H);g.globalAlpha=1}
-    if(done){from=null;if(cur.face)eye.scan=now;if(cur.sway&&grow)vu=.42}busy=true}
-  else if(cur&&cur.face&&face.plain){if(photo.width){const r=page.querySelector('.giant').getBoundingClientRect(),h=(H-r.top-r.height*.6)/.925,w=h*photo.width/photo.height;g.drawImage(photo,(W<1100&&!small?W*.66:W/2)-w/2,H-h,w,h)}else photo.onload=wake}
-  else if(cur&&cur.face){if(face.ok){g.drawImage(face.c,0,0,W,H);if(blinds(now,dt))busy=true}}
-  else if(cur){const n=cur.m.length/7;both(pack(project(cur.m,n,n>NP?new Float32Array(n*6):aim),n),1)}
-  if(busy&&!raf)raf=requestAnimationFrame(tick)}
+function ink(g,P,c,al){g.strokeStyle=c;for(const k in P){g.lineWidth=.4+Math.floor(k/4)*.5;g.globalAlpha=al*(k%4+1)/4;g.stroke(P[k])}g.globalAlpha=1}
+const within=(g,a,b,f)=>{g.save();g.beginPath();g.rect(0,a,W,b-a);g.clip();f();g.restore()};
+function both(g,P,al,R){for(const[t,a,b]of R)if(R.length>1)within(g,a,b,()=>ink(g,P,INK[t],al));else ink(g,P,INK[t],al)}
+function portrait(g,R,al){for(const[t,a,b]of R)within(g,a,b,()=>{if(t==='lime'){g.globalAlpha=al;g.drawImage(face.c,0,0,W,H);g.globalAlpha=1}else ink(g,face.pack||(face.pack=pack(face.p,NP)),INK[t],al)})}
+function paint(a,g,R,now,dt){const d=a.d;if(!d)return false;
+  if(d.face&&face.plain){if(!photo.width){photo.onload=()=>wake();return false}const r=$('about').querySelector('.giant'),h=(H-r.offsetTop-r.offsetHeight*.6)/.925,w=h*photo.width/photo.height;for(const[t,a,b]of R)if(t==='lime')within(g,a,b,()=>g.drawImage(photo,(W<1100&&!small?W*.66:W/2)-w/2,H-h,w,h));return false}
+  if(d.face&&!face.ok)return false;
+  if(a.from){const z=d.face?clamp(((now-a.t0)/a.dur-.78)/.22,0,1):0,l=lines(a,now);if(z<1)both(g,pack(l,NP),1-z*z,R);if(z)portrait(g,R,z);return true}
+  if(d.face){portrait(g,R,1);return blinds(g,R,now,dt)}
+  const n=d.m.length/7;if(n*6>big.length)big=new Float32Array(n*6);both(g,pack(project(a,d.m,n,big),n),1,R);return false}
+// halfway between two pages: k says how far the lines have flown from one drawing to the other
+function cross(a,b,k,g,R,now,dt){const A=lines(a,now),B=lines(b,now);if(!A||!B)return paint(B&&(k>.5||!A)?b:a,g,R,now,dt);
+  const z=a.d.face?clamp(1-k/.22,0,1):b.d.face?clamp((k-.78)/.22,0,1):0;mix(A,B,k,false,b,between);if(z<1)both(g,pack(between,NP),1-z*z,R);if(z)portrait(g,R,z);return!!(a.from||b.from)}
 // moving over the portrait opens the lines like blinds and shows the photo
-function blinds(now,dt){const R=small?74:130;let busy=false;if(eye.scan){const k=(now-eye.scan)/1900;if(k>=1){eye.scan=0;eye.o=0}else{eye.x=face.x-R+(face.w+2*R)*(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2);eye.o=1;busy=true}}
+function blinds(g,R,now,dt){const r=small?74:130;let busy=false;if(eye.scan){const k=(now-eye.scan)/1900;if(k>=1){eye.scan=0;eye.o=0}else{eye.x=face.x-r+(face.w+2*r)*(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2);eye.o=1;busy=true}}
   else{eye.o+=(eye.to-eye.o)*(1-Math.exp(-dt*8));if(Math.abs(eye.to-eye.o)>.004)busy=true;else eye.o=eye.to}
-  if(eye.o<.01||!photo.width)return busy;const q=face.q,r=photo.width/face.w;
-  for(let i=0;i<face.n;i++){const X=face.x+(i+.5)*q,k=eye.o*(1-Math.abs(X-eye.x)/R);if(k<=.02)continue;const w=Math.min(q+.7,q*1.35*k*(2-k)),sx=(X-w/2-face.x)*r;if(sx<0||sx+w*r>photo.width)continue;g.drawImage(photo,sx,0,w*r,photo.height,X-w/2,face.y,w,face.h)}return busy}
+  if(eye.o<.01||!photo.width)return busy;const q=face.q,c=photo.width/face.w;
+  for(const[t,a,b]of R)if(t==='lime')within(g,a,b,()=>{for(let i=0;i<face.n;i++){const X=face.x+(i+.5)*q,k=eye.o*(1-Math.abs(X-eye.x)/r);if(k<=.02)continue;const w=Math.min(q+.7,q*1.35*k*(2-k)),sx=(X-w/2-face.x)*c;if(sx<0||sx+w*c>photo.width)continue;g.drawImage(photo,sx,0,w*c,photo.height,X-w/2,face.y,w,face.h)}});return busy}
+
+// where the reader is, as one number: 3 is page 3, and 3.4 is 40% of the way through the change to page 4
+function where(){const y=scrollY;let i=TOPS.length-1;while(i&&TOPS[i]>y+1)i--;const n=TOPS[i+1];return n===undefined?i:i+clamp((1-(n-y)/H-.12)/.66,0,1)}
+function inks(){const y=scrollY,R=[];PAGES.forEach((p,i)=>{const a=R.length?TOPS[i]-y:0,b=Math.min(H,(TOPS[i+1]??1e9)-y);if(b<=0||a>=H)return;const l=R[R.length-1],t=p.dataset.t;l&&l[0]===t?l[2]=b:R.push([t,a,b])});return R}
+function step(a,dt){let run=false;a.yaw+=(a.ty+a.spin-a.yaw)*(1-Math.exp(-dt*7));a.pit+=(a.tp-a.pit)*(1-Math.exp(-dt*7));if(Math.abs(a.ty+a.spin-a.yaw)+Math.abs(a.tp-a.pit)>.0006)run=true;
+  if(a.d&&a.d.sway){if(a.hold!==null){a.u+=(a.hold-a.u)*(1-Math.exp(-dt*16));run=true}else{const w=6.6;a.vu+=(-w*w*a.u-2*.05*w*a.vu)*dt;a.u+=a.vu*dt;if(Math.abs(a.u)+Math.abs(a.vu)>.0012)run=true;else a.u=a.vu=0}}return run}
+const wipe=g=>{g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H)};
+function tick(now){raf=0;const dt=clamp((now-last)/1000,0,.034);last=now;let run=false;
+  if(small)for(const a of ART){if(!a.g||!a.need)continue;const r=step(a,dt);wipe(a.g);a.need=paint(a,a.g,[[a.p.dataset.t,0,H]],now,dt)||r;run=run||a.need}
+  else{const f=calm?Math.round(where()):where();if(calm||Math.abs(f-flow)>1.6)flow=f;else{flow+=(f-flow)*(1-Math.exp(-dt*14));if(Math.abs(f-flow)<.002)flow=f;else run=true}
+    const i=Math.floor(flow),k=flow-i,a=ready(ART[i]),b=k?ready(ART[i+1]):null,R=inks();run=step(a,dt)||run;if(b)run=step(b,dt)||run;
+    wipe(sheet);run=(b?cross(a,b,k,sheet,R,now,dt):paint(a,sheet,R,now,dt))||run;split=R.length>1}
+  if(run&&!raf)raf=requestAnimationFrame(tick)}
+// phones: gives a sheet to the pages near the screen and takes it back from the rest
+function sheets(){const y=scrollY,h=innerHeight;ART.forEach((a,i)=>{const t=TOPS[i]-y+a.top,on=t<h*1.3&&t+H>-h*.3;
+  if(on&&!a.g){if(!a.cv){a.cv=document.createElement('canvas');a.cv.className='art';a.cv.setAttribute('aria-hidden','true');a.cv.addEventListener('pointerdown',press);a.p.prepend(a.cv)}a.cv.width=W*dpr;a.cv.height=H*dpr;a.g=a.cv.getContext('2d');if(a.d){a.cv.style.top=a.top+'px';wake(a)}}
+  else if(!on&&a.g){a.cv.width=a.cv.height=0;a.g=null}
+  if(a.g&&!a.d){const r=(a.p.querySelector('.head')||a.p).getBoundingClientRect();if(r.top+r.height*.5<h*.95&&r.bottom>h*.15){a.slot=nook(a);change(a,keyOf(a))}}})}
 
 /* ---------- THE BROWSER TAB ICON ---------- */
 // An S that is also a column bending in an earthquake: the green wings are its bending moment, the dot is where bending is zero.
@@ -627,46 +676,65 @@ function icon(a){const n=26,up=[[0,0,0,0]],D=Math.PI/180;let x=0,y=0;const ang=s
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><clipPath id="c"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#c)"><path fill="#07331f" d="M0 0H32V32H0Z"/><path fill="#3c7a4f" d="${wing(c.slice(0,n+1))+wing(c.slice(n))}"/><path fill="none" stroke="#b9e284" stroke-width="3.9" d="M${c.map(q=>at(q,0)).join('L')}"/><circle cx="16" cy="16" r="2.7" fill="#07331f"/><circle cx="16" cy="16" r="1.75" fill="#f4ffe6"/></g></svg>`}
 function sway(){if(calm||!tab)return;const t0=performance.now(),me=++shake,f=()=>{if(me!==shake)return;const t=(performance.now()-t0)/1000;if(t>1.5){tab.href='icon.svg';return}tab.href='data:image/svg+xml,'+encodeURIComponent(icon(1-Math.exp(-4.4*t)*Math.cos(6.4*t)));setTimeout(f,60)};f()}
 
-/* ---------- PAGES ---------- */
-const PAGES=[...document.querySelectorAll('.page')],IDS=PAGES.map(p=>p.id),OLD={top:'home',education:'experience',skills:'experience',training:'experience',gallery:'projects'},TITLE=document.title;let out=null;
-const drawing=p=>{const d=p.querySelector('details[open][data-draw]');return d&&(!small||home)?d.dataset.draw:p.id==='services'?house():p.dataset.draw};
-function waterline(y){$('fill').style.transform=`translateY(${y}px)`;page.style.clipPath=`inset(${y}px 0 0 0)`;if(out)out.style.clipPath=`inset(0 0 calc(100% - ${y}px) 0)`;if(y<44)document.body.dataset.t=page.dataset.t}
-function settle(){wipe=null;document.body.dataset.t=page.dataset.t;page.style.clipPath='';$('fill').style.transform='';if(out){out.classList.remove('out');out.style.clipPath='';out.inert=false;out=null}}
-function go(id,first){const p=$(id);if(p===page)return;lock=0;if(wipe)settle();const was=page,top=scrollY<40;page=p;
-  document.body.classList.remove('open');$('menu').setAttribute('aria-expanded',false);$('menu').textContent='Menu';
-  if(was){was.classList.remove('on');if(!calm&&top){was.classList.add('out');was.inert=true;out=was}}
-  p.classList.add('on');scrollTo(0,0);if(id==='services')fit();document.title=id==='home'?TITLE:p.querySelector('h1').textContent+' | Subhangi Das';
-  document.querySelectorAll('#nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  document.querySelector('meta[name=theme-color]').content=PAPER[p.dataset.t];document.documentElement.style.background=PAPER[p.dataset.t];
-  if(first||calm)settle();else{$('fill').style.background=PAPER[p.dataset.t];wipe={a:document.body.dataset.t,b:p.dataset.t,y:H,t:performance.now()};waterline(H);p.querySelector('h1').focus({preventScroll:true})}
-  if(W){home=nook();show(drawing(p),1)}sway()}
-const route=first=>{const h=location.hash.slice(1),id=OLD[h]||h;go(IDS.includes(id)?id:'home',first)};
-addEventListener('hashchange',()=>route());
-document.addEventListener('toggle',e=>{if(e.target.matches?.('details'))requestAnimationFrame(()=>{home=nook();show(drawing(page))})},true);
-// the row you press stays under your finger, even when a row above it closes
-document.addEventListener('click',e=>{const s=e.target.closest?.('summary');if(!s)return;const y=s.getBoundingClientRect().top,d=s.parentElement;seen=cv.getBoundingClientRect().top;e.preventDefault();d.open=!d.open;const m=s.getBoundingClientRect().top-y;if(Math.abs(m)>1)scrollBy(0,m);lock=0;home=(small&&d.open&&d.querySelector('.slot'))||nook();lock=performance.now()+900;show(drawing(page));seen=null;
+/* ---------- SCROLLING AND THE MENU ---------- */
+// the bar wears the colours of the page behind it. A copy of the bar shows the next page's colours below the line where two pages meet
+const bar=$('bar'),bar2=bar.cloneNode(true);let barH=0,topPage=-1,menuOpen=false;
+bar2.removeAttribute('id');for(const e of bar2.querySelectorAll('[id]'))e.removeAttribute('id');bar2.setAttribute('aria-hidden','true');for(const e of bar2.querySelectorAll('a,button'))e.tabIndex=-1;bar2.hidden=true;bar.after(bar2);
+function enter(p){page=p;const h='#'+p.id,home=p.id==='home';document.title=home?TITLE:p.querySelector('h1').textContent+' | Subhangi Das';
+  for(const a of document.querySelectorAll('.nav a'))a.hash===h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  if(location.hash!==h&&!(home&&!location.hash))try{history.replaceState(null,'',home?location.pathname+location.search:h)}catch{}
+  sway()}
+function sync(){const y=scrollY;let t=0,c=0;TOPS.forEach((o,i)=>{if(o<=y+1)t=i;if(o<=y+innerHeight*.5)c=i});if(PAGES[c]!==page)enter(PAGES[c]);
+  if(t!==topPage){topPage=t;const n=PAGES[t].dataset.t;document.body.dataset.t=n;document.documentElement.style.background=PAPER[n];document.querySelector('meta[name=theme-color]').content=PAPER[n]}
+  bar.classList.toggle('solid',y-TOPS[t]>8);const d=TOPS[t+1]-y,s=d<barH&&!menuOpen;bar2.hidden=!s;bar.style.clipPath=s?`inset(0 0 ${barH-d}px)`:'';if(s){bar2.dataset.t=PAGES[t+1].dataset.t;bar2.style.clipPath=`inset(${d}px 0 0)`}
+  if(!W)return;if(small){sheets();for(const a of ART)if(a.g&&a.d&&a.p.querySelector('details[open][data-draw]')){const s=nook(a);if(s!==a.slot)refresh(a,s)}}else if(d<H||split||flow!==where())wake()}
+addEventListener('scroll',sync,{passive:true});
+// remembers where every page starts. If something above changes height, what you are reading stays where it is
+function measure(){const i=PAGES.indexOf(page),o=TOPS[i];TOPS=PAGES.map(p=>p.offsetTop);TALL=PAGES.map(p=>p.offsetHeight);if(i>0&&o!==undefined&&o!==TOPS[i]&&performance.now()>quiet)scrollBy({top:TOPS[i]-o,behavior:'instant'})}
+// opens a page: the next one just scrolls in, a far one rises over this one like water
+function jump(i){const a=ART[i],now=performance.now();let f=null;if(!small&&W&&Math.round(flow)!==i){const j=Math.floor(flow),k=flow-j,A=lines(ready(ART[j]),now),B=k?lines(ready(ART[j+1]),now):null;if(A&&B){mix(A,B,k,false,ART[j+1],between);f=between.slice()}else f=(A||B)?.slice()}
+  menu(false);scrollTo({top:TOPS[i],behavior:'instant'});if(!small&&W&&Math.round(flow)!==i){flow=i;a.d=null;change(a,keyOf(a),f)}sync()}
+function go(i){const top=TOPS[i],far=Math.abs(top-scrollY),root=document.documentElement;if(location.hash!=='#'+IDS[i])try{history.pushState(null,'','#'+IDS[i])}catch{}
+  if(calm)jump(i);else if(far<=innerHeight*1.35){menu(false);scrollTo({top,behavior:'smooth'})}
+  else{root.classList.toggle('up',top<scrollY);const v=document.startViewTransition?.(()=>jump(i));if(v)for(const x of[v.ready,v.finished,v.updateCallbackDone])x.catch(()=>{});else jump(i)}
+  PAGES[i].querySelector('h1').focus({preventScroll:true})}
+document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const h=a.hash.slice(1),i=IDS.indexOf(OLD[h]||h);if(i<0)return;e.preventDefault();go(i)});
+addEventListener('hashchange',()=>{const i=IDS.indexOf(OLD[location.hash.slice(1)]);if(i>=0)jump(i)});
+function menu(o){menuOpen=o;document.documentElement.classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o);$('menu').textContent=o?'Close':'Menu';sync()}
+for(const b of document.querySelectorAll('.menu'))b.onclick=()=>menu(!menuOpen);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen){menu(false);$('menu').focus()}});
+// rows: the one you press stays under your finger, even when a row above it closes
+document.addEventListener('toggle',e=>{const p=e.target.matches?.('details')&&e.target.closest('.page');if(p)requestAnimationFrame(()=>{measure();const a=art(p.id);if(a.d)refresh(a)})},true);
+document.addEventListener('click',e=>{const s=e.target.closest?.('summary');if(!s)return;const d=s.parentElement,a=art(d.closest('.page').id),y=s.getBoundingClientRect().top;quiet=performance.now()+500;a.seen=a.cv?a.cv.getBoundingClientRect().top:0;
+  e.preventDefault();d.open=!d.open;const m=s.getBoundingClientRect().top-y;if(Math.abs(m)>1)scrollBy({top:m,behavior:'instant'});measure();a.lock=0;const n=(small&&d.open&&d.querySelector('.slot'))||nook(a);a.lock=performance.now()+900;if(small||a.d)refresh(a,n);a.seen=null;sync();
   // phones: if the drawing opened below the screen, bring it into view
-  if(small&&d.open&&home){const n=Math.min(home.getBoundingClientRect().bottom+130-innerHeight,y-84);if(n>0)scrollBy({top:n,behavior:calm?'auto':'smooth'})}});
-$('menu').onclick=()=>{const o=document.body.classList.toggle('open');$('menu').setAttribute('aria-expanded',o);$('menu').textContent=o?'Close':'Menu'};
-$('nav').onclick=e=>{const a=e.target.closest('a');if(a&&a.hash==='#'+page.id)document.body.classList.contains('open')&&$('menu').click()};
-addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open')){$('menu').click();$('menu').focus()}});
-addEventListener('scroll',()=>{$('bar').classList.toggle('solid',scrollY>8);if(small&&page.querySelector('details[open][data-draw]')){const h=nook();if(h!==home){home=h;show(drawing(page))}}},{passive:true});
-// scrolling or swiping on a one-screen page opens the next one
-const step=d=>{const i=IDS.indexOf(page.id)+d;if(wipe||!page.classList.contains('cover')||document.body.classList.contains('open')||!IDS[i])return false;location.hash=IDS[i];return true};
-let lastWheel=0,used=0;addEventListener('wheel',e=>{const n=performance.now();if(n-lastWheel>200)used=0;lastWheel=n;if(used){if(n-used<1300)e.preventDefault();return}if(Math.abs(e.deltaY)>6&&!e.ctrlKey&&step(e.deltaY>0?1:-1))used=n},{passive:false});
-let sx=0,sY=0;addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sY=e.touches[0].clientY},{passive:true});
-addEventListener('touchend',e=>{const t=e.changedTouches[0],dy=sY-t.clientY;if(Math.abs(dy)>70&&Math.abs(dy)>1.6*Math.abs(sx-t.clientX)&&page.scrollHeight<=innerHeight+90)step(dy>0?1:-1)},{passive:true});
-// pointer: Home is pushed, other drawings turn, the portrait opens
+  if(small&&d.open&&n){const b=Math.min(n.getBoundingClientRect().bottom+130-innerHeight,y-84);if(b>0)scrollBy({top:b,behavior:calm?'instant':'smooth'})}});
+
+/* ---------- TOUCHING THE DRAWINGS: Home is pushed, other drawings turn, the portrait opens ---------- */
 let grab=null;
-for(const el of[cv,...document.querySelectorAll('.slot')])el.addEventListener('pointerdown',e=>{grab={x:e.clientX,s:spin,t:performance.now(),m:0};el.setPointerCapture(e.pointerId);if(cur&&cur.sway)hold=u;if(cur&&cur.face){eye.x=e.clientX;eye.scan=0;eye.to=1;wake()}});
-addEventListener('pointermove',e=>{if(!cur)return;if(cur.face){const y=e.clientY;eye.to=e.clientX>face.x&&e.clientX<face.x+face.w&&y>face.top&&(e.pointerType==='mouse'||grab)?1:0;if(!eye.scan)eye.x=e.clientX;wake();return}
-  if(grab){const d=(e.clientX-grab.x)/spot.s;grab.m=Math.max(grab.m,Math.abs(d));if(cur.sway)hold=clamp(d*.9,-.3,.3);else spin=grab.s+d*2.2}
-  else if(e.pointerType==='mouse'&&!calm){ty=cur.yaw+(e.clientX/W-.5)*.3;tp=cur.pitch+(e.clientY/H-.5)*.12}wake()});
-const drop=e=>{if(!grab)return;if(cur.sway&&grab.m<.02&&!calm)vu+=1.5;grab=null;hold=null;if(calm)u=vu=0;if(cur.face&&e.pointerType!=='mouse')setTimeout(()=>{if(!grab){eye.to=0;wake()}},900);wake()};
+function press(e){const el=e.currentTarget,a=el===cv?ART[Math.round(flow)]:art(el.closest('.page').id);if(!a.d)return;grab={a,x:e.clientX,s:a.spin,m:0};el.setPointerCapture(e.pointerId);if(a.d.sway)a.hold=a.u;if(a.d.face){eye.x=e.clientX;eye.scan=0;eye.to=1}wake(a)}
+for(const el of[cv,...document.querySelectorAll('.slot')])el.addEventListener('pointerdown',press);
+addEventListener('pointermove',e=>{const a=grab?grab.a:small?null:ART[Math.round(flow)];if(!a||!a.d)return;
+  if(a.d.face){const y=e.clientY-(a.cv?a.cv.getBoundingClientRect().top:0);eye.to=e.clientX>face.x&&e.clientX<face.x+face.w&&y>face.top&&(e.pointerType==='mouse'||grab)?1:0;if(!eye.scan)eye.x=e.clientX}
+  else if(grab){const d=(e.clientX-grab.x)/a.spot.s;grab.m=Math.max(grab.m,Math.abs(d));if(a.d.sway)a.hold=clamp(d*.9,-.3,.3);else a.spin=grab.s+d*2.2}
+  else if(e.pointerType==='mouse'&&!calm){a.ty=a.d.yaw+(e.clientX/W-.5)*.3;a.tp=a.d.pitch+(e.clientY/H-.5)*.12}else return;wake(a)});
+const drop=e=>{if(!grab)return;const a=grab.a;if(a.d.sway&&grab.m<.02&&!calm)a.vu+=1.5;grab=null;a.hold=null;if(calm)a.u=a.vu=0;if(a.d.face&&e.pointerType!=='mouse')setTimeout(()=>{if(!grab){eye.to=0;wake(a)}},900);wake(a)};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);document.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){eye.to=0;wake()}});
-function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||(w===W&&h===H))return;const had=W;W=w;H=h;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;small=PHONE.matches;home=nook();if(!had){show(drawing(page),1);return}if(cur.face){buildFace();from=null}else{place();show(drawing(page))}fit();wake()}
+
+/* ---------- START ---------- */
+// fits everything to the window, and keeps your place when the window changes
+function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||(w===W&&h===H))return false;const first=!W,i=Math.max(0,PAGES.indexOf(page)),off=scrollY-(TOPS[i]||0),part=off/(TALL[i]||1);
+  W=w;H=h;dpr=Math.min(2,devicePixelRatio||1);small=PHONE.matches;barH=bar.offsetHeight;cv.width=small?0:W*dpr;cv.height=small?0:H*dpr;quiet=performance.now()+500;measure();if(!first)scrollTo({top:off<4?TOPS[i]:TOPS[i]+part*TALL[i],behavior:'instant'});
+  for(const a of ART){a.cv?.remove();a.cv=a.g=a.slot=a.from=null;if(a.d){a.d=null;if(!small||!first)ready(a)}}buildFace();fit();flow=where();
+  if(first&&!small){const a=ART[Math.round(flow)];change(a,keyOf(a))}sync();wake();return true}
 photo.src='photos/portrait-cut.webp';tone.src='photos/portrait-tone.webp';
-tone.decode().then(()=>{const c=document.createElement('canvas');c.width=tone.width;c.height=tone.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(tone,0,0);td=x.getImageData(0,0,c.width,c.height);if(page.id==='about'&&W&&!face.ok){key='';show('face')}}).catch(()=>{face.plain=1;if(page.id==='about')show('face',1)});
-route(true);price();new ResizeObserver(size).observe(cv);$('say-next').addEventListener('click',()=>{if(!W)return;place();wake()});document.fonts?.ready.then(()=>{if(!W)return;fit();if(cur.face){if(!from)buildFace()}else place();wake()});
+tone.decode().then(()=>{const c=document.createElement('canvas');c.width=tone.width;c.height=tone.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(tone,0,0);td=x.getImageData(0,0,c.width,c.height)}).catch(()=>{face.plain=1}).then(()=>{buildFace();const a=art('about');if(face.ok&&a.d&&(small?a.g:ART[Math.round(flow)]===a))change(a,'face');wake()});
+price();
+{const h=location.hash.slice(1),i=IDS.indexOf(OLD[h]||h),n=performance.getEntriesByType?.('navigation')[0]?.type;measure();if(i>0&&(OLD[h]||n!=='reload'&&n!=='back_forward'))scrollTo({top:TOPS[i],behavior:'instant'})}
+sync();{const o=new ResizeObserver(()=>{if(!size()){measure();sync()}});for(const e of[cv,...PAGES])o.observe(e)}
+$('say-next').addEventListener('click',()=>{const a=ART[0];if(a.d){place(a);wake(a)}});
+document.fonts?.ready.then(()=>{if(!W)return;barH=bar.offsetHeight;measure();fit();for(const a of ART)if(a.d&&!a.d.face)place(a);buildFace();sync();wake()});
+// once the page is up, get the other drawings ready so the first scroll is smooth
+addEventListener('load',()=>{const idle=window.requestIdleCallback||(f=>setTimeout(f,200)),l=[...ART],one=()=>{const a=l.shift();if(!a)return;if(W&&!a.d&&a.p.dataset.draw!=='face')small?make(keyOf(a)):ready(a);idle(one)};idle(one)});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({s:pick(),q:$('qty').value,f:$('floors').value,m:['m-name','m-reply','m-text'].map(i=>$(i).value)}));hot?.ready?.(d=>{if(!d?.s)return;d.m?.forEach((v,i)=>$(['m-name','m-reply','m-text'][i]).value=v);$('s-'+d.s).checked=true;$('qty').value=d.q;$('floors').value=d.f;price()});
 }</script></body></html>
